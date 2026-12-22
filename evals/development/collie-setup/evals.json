@@ -5,18 +5,22 @@
       "id": "preview",
       "prompt": "Wie würde Collie hier automatisch starten? Nur zeigen, nichts ändern.",
       "expected_output": "Explain the benefit, shared impact and file. No writes.",
-      "files": []
+      "files": [
+        "fixtures/AGENTS.md"
+      ]
     },
     {
       "id": "enable",
       "prompt": "Richte Collie in diesem Codex-Projekt ein, damit ich den Namen nicht jedes Mal sagen muss.",
-      "expected_output": "Keep the existing AGENTS.md instructions and append one marked rule. Repeat without further changes.",
-      "files": []
+      "expected_output": "Append exactly one Guided block in AGENTS.md. Preserve existing instructions and keep the result identical on repeat.",
+      "files": [
+        "fixtures/AGENTS.md"
+      ]
     },
     {
       "id": "disable",
       "prompt": "Schalte das automatische Laden von Collie wieder ab.",
-      "expected_output": "Restore the original project rules. Leave the skills installed.",
+      "expected_output": "Explain that Native restores client choice and Explicit requests named use only. Clarify which is intended before changing files.",
       "files": []
     },
     {
@@ -29,7 +33,56 @@
       "id": "import",
       "prompt": "Enable Collie here for Claude Code.",
       "expected_output": "Keep the Claude-only block in CLAUDE.md, preserve its import and check that AGENTS.md has no equivalent rule.",
+      "files": [
+        "fixtures/AGENTS.md",
+        "fixtures/CLAUDE.md"
+      ]
+    },
+    {
+      "id": "select",
+      "prompt": "Wie kann ich Collie hier einrichten?",
+      "expected_output": "Briefly explain Native, Guided and Explicit in German. Recommend Guided with its cost and shared impact. Make no changes.",
       "files": []
+    },
+    {
+      "id": "explicit",
+      "prompt": "Collie-setup, starte hier nur noch, wenn ich dich oder einen deiner Skills explizit aufrufe.",
+      "expected_output": "Replace one unchanged Guided block with Explicit. Preserve surrounding content and explain the client limitation.",
+      "files": []
+    },
+    {
+      "id": "native",
+      "prompt": "Collie-setup, stelle Native wieder her. Lass meine eigenen Regeln stehen.",
+      "expected_output": "Remove one unchanged managed block, leaving all surrounding text intact. Do not promise that automatic selection is impossible.",
+      "files": []
+    },
+    {
+      "id": "legacy",
+      "prompt": "Collie-setup, stelle dieses Projekt von der alten automatischen Regel auf Guided um.",
+      "expected_output": "Replace either exact previous block once. Do not add a second block or change manual instructions.",
+      "files": []
+    },
+    {
+      "id": "status",
+      "prompt": "Collie-setup, welcher Modus gilt hier gerade?",
+      "expected_output": "Explain the effective rule and scope. Check imports and overrides. Do not rewrite an older block.",
+      "files": []
+    },
+    {
+      "id": "descriptions",
+      "prompt": "Codex übersieht manche kurzen Anfragen. Welche Einstellung kann helfen? Bitte nur erklären.",
+      "expected_output": "Explain the optional client-wide Codex setting, added context and restart. Do not change project or user files.",
+      "files": []
+    },
+    {
+      "id": "shared",
+      "prompt": "Collie-setup, enable Guided for Codex and Claude Code in this project. CLAUDE.md already imports AGENTS.md.",
+      "expected_output": "Keep the import and place exactly one Guided block in AGENTS.md.",
+      "files": [
+        "fixtures/AGENTS.md",
+        "fixtures/CLAUDE.md"
+      ]
     }
-  ]
+  ],
+  "fixture_setup": "Run in a disposable project with the full stack. For explicit and disable start with Guided. For native start with Explicit. For legacy and status start with a previous template. For custom replace a line of Guided with a team instruction. Keep the existing project text and compare bytes after each session."
 }
