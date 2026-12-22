@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check whether an implementation actually meets a requirement, reproduce a claimed result, or identify gaps in test evidence. Use for acceptance checks on a specific change or artifact.
+description: Check whether evidence demonstrates a specific acceptance criterion. Reproduce a claimed result or identify missing tests. Use review to inspect a patch for defects or decide whether to merge it.
 ---
 
 # Verify behavior

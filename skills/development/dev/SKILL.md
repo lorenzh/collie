@@ -1,6 +1,6 @@
 ---
 name: dev
-description: Implement a feature, fix a bug, refactor code, or trace how a subsystem works. Use for development tasks from understanding the code through checking the result.
+description: Implement a feature, fix a bug with a known cause, or trace how existing code works. For a behavior-preserving restructuring use refactor. For local cleanup use simplify. For unexplained failures use debug.
 ---
 
 # Development
