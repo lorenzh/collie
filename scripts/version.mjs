@@ -1,7 +1,6 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 
-const files = ['package.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json',
-  '.grok-plugin/plugin.json', 'skills/.grok-plugin/plugin.json'];
+const files = ['package.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json'];
 const docs = files.map(file => JSON.parse(readFileSync(file, 'utf8')));
 const current = docs[0].version;
 const next = process.argv[2] ?? current;

@@ -9,8 +9,7 @@ import {fileURLToPath} from 'node:url';
 test('version updates all manifests and rejects invalid or older releases', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'collie-version-'));
   t.after(() => rmSync(cwd, {recursive: true, force: true}));
-  const files = ['package.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json',
-    '.grok-plugin/plugin.json', 'skills/.grok-plugin/plugin.json'];
+  const files = ['package.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json'];
   for (const file of files) {
     mkdirSync(join(cwd, dirname(file)), {recursive:true});
     copyFileSync(file, join(cwd, file));
