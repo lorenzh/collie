@@ -66,10 +66,25 @@ code{font-family:ui-monospace,'Cascadia Code',Consolas,monospace}
 .options,.filters,label{display:none}
 .ready .options,.ready .filters,.ready label{display:flex}
 .ready .command strong{display:none}
-.guide{display:grid;grid-template-columns:42% 49%;justify-content:space-between;padding:104px 0}
+.guide{display:grid;grid-template-columns:46% 47%;justify-content:space-between;padding:104px 0}
 .eyebrow{margin-bottom:16px}
-.guide p{margin:20px 0}
-blockquote{font:italic 450 25px/1.4 Fraunces,Georgia,serif;border-left:3px solid var(--accent);padding-left:22px;letter-spacing:-.025em;margin:28px 0 18px}
+.choices{display:none;flex-wrap:wrap;gap:7px;margin:24px 0}
+.ready .choices{display:flex}
+.choices button{font-size:14px;font-weight:650;padding:8px 9px;border:1px solid #becdbc;border-radius:22px}
+.choices button:hover{border-color:var(--ink)}
+.choices button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.ready .prompts h3{display:none}
+.flow{margin-top:22px;font-size:15px}
+.flow>span{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
+.flow div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow a{padding:3px 9px;background:var(--mint);border-radius:5px;font:14px/1.6 ui-monospace,monospace}
+.flow a:hover{text-decoration:underline}
+.flow div span{color:#567761}
+blockquote:before{content:'“'}
+blockquote:after{content:'”'}
+:lang(de) blockquote:before{content:'„'}
+:lang(de) blockquote:after{content:'“'}
+blockquote{font:italic 450 25px/1.4 Fraunces,Georgia,serif;border-left:3px solid var(--accent);padding-left:22px;letter-spacing:-.025em;margin:24px 0 12px}
 .example{margin-left:25px;padding:6px 0}
 .questions{border-top:1px solid var(--line);align-self:start}
 details{border-bottom:1px solid var(--line)}
@@ -135,6 +150,9 @@ pre{font-size:13px;line-height:1.7;align-self:center}
 .questions{margin-top:39px}
 summary{font-size:17px;padding:18px 0}
 blockquote{font-size:22px}
+.choices button{padding:8px 11px}
+.flow div{gap:5px}
+.flow a{font-size:13px;padding:3px 6px}
 .heading,.list{display:block}
 label{margin-top:20px}
 input{width:100%}

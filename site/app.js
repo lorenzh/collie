@@ -11,6 +11,16 @@ function install(i) {
 }
 options.forEach((b, i) => b.onclick = () => install(i));
 install(0);
+
+const choices = all('.choices button');
+const prompts = all('.prompts article');
+function showExample(index) {
+  select(choices, index);
+  prompts.forEach((item, i) => item.hidden = index !== i);
+}
+choices.forEach((button, i) => button.onclick = () => showExample(i));
+showExample(0);
+
 const input = get('input');
 const filters = all('.filters button');
 let active = 0;
@@ -39,8 +49,8 @@ document.addEventListener('keydown', e => {
 });
 let timeout;
 for (const b of all('.copy')) b.onclick = async () => {
-  const source = b.closest('.code')?.querySelector('code') || get('blockquote');
-  const value = source.textContent.replace(/^“|”$/g,'');
+  const source = b.closest('.code')?.querySelector('code') || b.closest('article').querySelector('blockquote');
+  const value = source.textContent;
   const status = get('#status');
   try {
     await navigator.clipboard.writeText(value);
@@ -48,10 +58,6 @@ for (const b of all('.copy')) b.onclick = async () => {
   } catch {
     const range = document.createRange();
     range.selectNodeContents(source);
-    if (source.tagName === 'BLOCKQUOTE') {
-      range.setStart(source.firstChild,1);
-      range.setEnd(source.firstChild, source.textContent.length - 1);
-    }
     const selection = getSelection();
     selection.removeAllRanges();
     selection.addRange(range);

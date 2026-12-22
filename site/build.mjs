@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync } from 'node:fs';
-import { groups, commands } from './catalog.mjs';
+import { groups, commands, examples } from './catalog.mjs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const repo = 'https://github.com/lorenzh/collie';
@@ -24,7 +24,17 @@ const html = de => {
   const labels = [t('Install','Installation'), t('Docs','Doku'), 'Skills'];
   const info = t('A set of 24 open-source skills for Claude Code and Codex. Describe what you want to build. Collie helps your agent plan, code and check the result.', '24 Open-Source-Skills für Claude Code und Codex. Beschreibe deine Idee. Collie hilft deinem Agenten bei der Planung, der Umsetzung und beim Testen.');
   const copy = t('Copy','Kopieren');
-  const example = t('Collie, my shopping cart shows €4 when I add two €4 items. Find the cause, fix it and show me how you checked the total.', 'Collie, mein Warenkorb zeigt 4 € an, obwohl ich zwei Artikel für je 4 € hinzufüge. Finde die Ursache, behebe sie und zeig mir, wie du die Summe geprüft hast.');
+  const prompts = examples.map(({label, prompt, skills}) => {
+    const links = skills.map(name => {
+      if (!paths.has(name)) throw Error('Unknown example skill ' + name);
+      return `<a href="${repo}/blob/main/${paths.get(name)}">${name}</a>`;
+    });
+    return `<article><h3>${t(...label)}</h3>
+      <blockquote>${t(...prompt)}</blockquote>
+      <button class="copy example">${icon('copy')}<span>${t('Copy example','Beispiel kopieren')}</span></button>
+      <div class="flow"><span>${t('Possible workflow','Möglicher Ablauf')}</span>
+      <div>${links.join('<span aria-hidden="true"> → </span>')}</div></div></article>`;
+  });
   const topics = [
     [t('How do I start?','Wie fange ich an?'), t('Choose one installation method above. Open your project in a new agent session and start with “Collie”. If you are unsure, ask “Collie-help, how do I ask for an explanation without changing files?”','Wähle oben einen Installationsweg. Öffne dein Projekt in einer neuen Sitzung und beginne mit „Collie“. Bei Unsicherheit hilft „Collie-help, wie bitte ich um eine Erklärung ohne Dateiänderungen?“')],
     [t('What is a skill?','Was ist ein Skill?'), t('A skill is a set of instructions your coding agent can read for one task. Collie picks a starting point and brings in specialists when useful. You can also name a skill directly, such as “audit” for a read-only assessment.','Ein Skill ist eine Anleitung für eine bestimmte Aufgabe. Collie sucht einen passenden Einstieg und zieht bei Bedarf Spezialisten hinzu. Du kannst einen Skill direkt nennen, etwa „audit“ für eine Analyse ohne Änderungen.')],
@@ -57,9 +67,11 @@ const html = de => {
 <div class="console"><div class="options">${commands.map(([n],i)=>`<button aria-pressed="${!i}">${n}</button>`).join('')}</div>
 ${commands.map(([n,code,en,ger],i)=>`<div class="command" data-for="${i}"><strong>${n}</strong><div class="code"><pre><code>${code}</code></pre><button class="copy" aria-label="${copy}">${icon('copy')}<span>${copy}</span></button></div><p>${t(en,ger)}</p></div>`).join('')}
 </div></div></section>
-<section class="wrap guide" id="docs"><div><div class="eyebrow">${t('Field guide','Anleitung')}</div><h2>${t('Your first request','Deine erste Frage')}</h2>
-<p>${t('Tell Collie what happened, what you expected and how far to go. Here’s one to try.','Erzähle Collie, was passiert ist, was du erwartet hast und wie weit der Agent gehen darf. Ein Beispiel zum Ausprobieren.')}</p>
-<blockquote>“${example}”</blockquote><button class="copy example" aria-label="${copy}">${icon('copy')}<span>${t('Copy example','Beispiel kopieren')}</span></button></div>
+<section class="wrap guide" id="docs"><div><div class="eyebrow">${t('Field guide','Anleitung')}</div><h2>${t('See Collie in action','Collie in Aktion')}</h2>
+<div class="choices" role="group" aria-label="${t('Choose an example','Beispiel auswählen')}">
+${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${t(...label)}</button>`).join('')}
+</div>
+<div class="prompts" aria-live="polite">${prompts.join('')}</div></div>
 <div class="questions">${topics.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 <section id="skills"><div class="wrap"><div class="eyebrow">${t('Skill library','Skill-Bibliothek')}</div><div class="heading"><h2>${t('Meet the 24 skills','Alle 24 Skills')}</h2><label>${icon('search')}<input type="search" aria-label="${t('Search skills','Skills suchen')}" placeholder="${t('Search skills','Skills suchen')}"></label></div>
 <div class="filters">${groups.map(([en,ger],i)=>`<button aria-pressed="${i===0}">${t(en,ger)}</button>`).join('')}</div>

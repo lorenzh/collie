@@ -40,3 +40,46 @@ export const commands = [
   ['Claude Code', '/plugin marketplace add lorenzh/collie\n/plugin install collie@lorenzh-collie', 'Enter each line separately in Claude Code. Then run /reload-plugins.', 'Jede Zeile einzeln in Claude Code eingeben. Danach /reload-plugins ausführen.'],
   ['Codex', 'codex plugin marketplace add lorenzh/collie\ncodex plugin add collie@lorenzh-collie', 'Run both commands in your terminal, then start a new Codex session.', 'Beide Befehle im Terminal ausführen und eine neue Codex-Sitzung starten.']
 ];
+
+export const examples = [
+  {
+    label: ['Architecture', 'Architektur'],
+    prompt: [
+      'Collie, where do dependencies between modules make changes risky? Trace one example through the code. Compare two ways to reduce that risk and recommend a first step.',
+      'Collie, welche Abhängigkeiten zwischen Modulen machen Änderungen riskant? Zeig mir ein Beispiel im Code. Vergleiche zwei Lösungswege und empfehle einen ersten Schritt.'
+    ],
+    skills: ['audit', 'architect', 'impact']
+  },
+  {
+    label: ['Development', 'Entwicklung'],
+    prompt: [
+      'Collie, we want to notify customers when their order ships. Find the right place to trigger the notification and plan a first implementation that avoids duplicates on retries.',
+      'Collie, wir möchten Kunden beim Versand ihrer Bestellung benachrichtigen. Wo sollte die Benachrichtigung ausgelöst werden? Plane eine erste Umsetzung, die doppelte Nachrichten bei Wiederholungen verhindert.'
+    ],
+    skills: ['dev', 'architect', 'impact']
+  },
+  {
+    label: ['Refactoring', 'Refactoring'],
+    prompt: [
+      'Collie, our cart and checkout calculate discounts separately. Check whether the rules match. Extract only the shared logic and use regression tests to show that totals stay the same.',
+      'Collie, Warenkorb und Kasse berechnen Rabatte getrennt. Prüfe, ob die Regeln übereinstimmen. Lagere nur die gemeinsame Logik aus und belege mit Regressionstests, dass die Summen gleich bleiben.'
+    ],
+    skills: ['refactor', 'simplify', 'verify']
+  },
+  {
+    label: ['Planning', 'Planung'],
+    prompt: [
+      'Collie, review our open issues. Which three would help users most relative to the effort involved? Suggest an order based on dependencies and explain what you would defer.',
+      'Collie, prüfe unsere offenen Issues. Welche drei bringen im Verhältnis zum Aufwand den größten Nutzen? Berücksichtige Abhängigkeiten bei der Reihenfolge und begründe, was du zurückstellen würdest.'
+    ],
+    skills: ['triage', 'assess', 'roadmap']
+  },
+  {
+    label: ['Release', 'Release'],
+    prompt: [
+      'Collie, review the changes since our last release. Which workflows could break? Check the tests and documentation, then tell me what still blocks the release. Do not publish anything.',
+      'Collie, prüfe die Änderungen seit dem letzten Release. Welche Abläufe könnten betroffen sein? Kontrolliere Tests und Doku und sag mir, was die Freigabe noch blockiert. Veröffentliche nichts.'
+    ],
+    skills: ['impact', 'review', 'verify']
+  }
+];
