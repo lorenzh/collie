@@ -1,31 +1,52 @@
 ---
 name: collie-setup
-description: Manage the Collie rule in AGENTS.md or CLAUDE.md. Use when someone wants to preview, enable, check, disable or remove automatic Collie activation for a project.
+description: Preview, check or change how Collie starts in a project. Use for automatic activation, switching between Native, Guided and Explicit, or removing a Collie rule from AGENTS.md or CLAUDE.md.
 ---
 
 # Set up Collie for one project
 
-Explain briefly in the user's language. The benefit is starting without knowing skill names. The tradeoff is that a shared project rule can affect teammates and add context to new tasks. Installing the skills alone leaves project rules unchanged.
+Answer briefly in the user's language. Explain that shared project rules affect teammates. Installation alone leaves project files untouched.
 
-## Check the project
+## Choose a mode
 
-Identify the requested project root and client. For Codex or Grok use AGENTS.md. For Claude Code read CLAUDE.md and any imported AGENTS.md before editing. Keep Claude-only changes in CLAUDE.md. If shared setup is requested and CLAUDE.md imports AGENTS.md, place the rule in AGENTS.md once. Inspect applicable overrides, imports and existing Collie instructions first. Avoid duplicate rules and flag conflicts. Stay inside the project. Leave global settings, trust, permissions and unrelated instructions alone.
+- **Native** leaves selection to the client. Remove the managed block. The client can still choose skills automatically.
+- **Guided** recommends a matching skill even for short software requests. Use this for a request to enable automatic activation. It can cost extra time and tokens.
+- **Explicit** asks the agent to wait for a direct request. Use this for “only when I ask”. This is an instruction, not a client lock.
 
-Check whether the client can see collie, collie-help and prose, allowing for plugin prefixes. If missing, explain what needs installing before enabling. Removal does not require the other skills.
+For “remove the rule” or “undo setup”, use Native. For ambiguous requests to disable automatic use, explain the difference between Native and Explicit and ask which they want. For a general setup question, recommend Guided and offer the other choices. Preview, status and advice never write files. When the user has chosen, state the target and effect and proceed.
 
-## Apply the requested scope
+## Find the effective rule
 
-For a question, preview or status check, leave files unchanged. Show the proposed file and effect before editing. If the user already requested activation, proceed. Otherwise wait for a decision.
+Identify the project root and client. For Codex or Grok inspect AGENTS.md. For Claude Code inspect CLAUDE.md and imported instructions. Keep Claude-only changes in CLAUDE.md. For shared setup with an existing `@AGENTS.md` import, manage AGENTS.md once. Otherwise cover only the requested clients. Check overrides, imports and manual rules before editing. If an imported or conflicting rule would require changing another scope, explain and ask. Stay inside the project.
 
-To enable, append this block once to the effective file, creating it if needed. Start the opening marker on the next line without inserting a blank separator. If an equivalent rule already applies, leave it alone.
+Check the installed skills and plugin prefixes. For Guided, verify collie, collie-help and prose are available. Explain missing prerequisites before enabling. Removal needs no installation.
+
+## Apply one block
+
+Append the selected block verbatim on the next line without a blank separator. Create a file only for a new rule. On a switch replace an exact managed block in place. For Native remove the exact block including its closing line ending. Leave an equivalent rule alone. Preserve imports, surrounding text, spacing and line endings.
+
+Only these two templates and the [previous templates](references/legacy.md) are managed. Compare the entire block. For edited text, incomplete markers or multiple blocks, leave the file untouched and ask before changing it. Never silently remove manual instructions or migrate a previous template during a status check.
+
+### Guided
 
 ```markdown
 <!-- collie-setup:start -->
-For a new software project, an app idea or an unclear development task, read the installed collie skill before answering, even if the user does not name it. For questions about using Collie, read collie-help instead. Skip this rule for unrelated requests.
+For software tasks, check the installed Collie skills before answering. Read the one that directly matches the request, even if the user does not name it. Use collie for app ideas or unclear development tasks and collie-help for questions about the stack. Skip unrelated requests.
 Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
 <!-- collie-setup:end -->
 ```
 
-To disable, compare the entire marked block with the template first. Remove only an exact match. The previous template ending at “Skip this rule for unrelated requests.” with the same markers is also valid. Remove the closing marker’s line ending with the block. Preserve the surrounding text and spacing. Preserve manual rules and report any that still apply. Treat incomplete markers, multiple blocks or any edited wording as user content. Leave it intact, explain the difference and ask before changing it.
+### Explicit
 
-Read back the result and check that other content is intact. Report the file changed or why nothing changed. To verify activation, start a fresh session with an unnamed project question. Only claim success when both collie and prose loads are observed. Never start paid sessions just for setup.
+```markdown
+<!-- collie-setup:start -->
+Use Collie or its skills only when the user explicitly asks for Collie or names a Collie skill. Then follow that skill's instructions, including any required helpers. Otherwise answer without Collie.
+Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
+<!-- collie-setup:end -->
+```
+
+Read back the effective rules. Report the mode, file, remaining manual rules and any conflicts. Distinguish configuration from observed behavior. Suggest a fresh session with an unnamed task and an unrelated question. Only claim a load with evidence, including prose when collie or collie-help starts. Never start paid sessions just for setup.
+
+## Optional Codex advice
+
+If asked about missed matches, explain that Codex CLI can omit descriptions. In versions supporting it, users can set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex. This affects other projects and adds context. Keep it separate from project setup. Never change global settings, trust or permissions.

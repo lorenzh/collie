@@ -57,28 +57,47 @@ Ask [project-setup](skills/development/project-setup/SKILL.md) to check whether 
 
 Read-only checks need no new worktree. Once work is complete and its push is verified, Collie removes its own clean temporary checkout. It keeps branches and reports any checkout left for safety.
 
-### Starting Collie automatically
+<a id="starting-collie-automatically"></a>
 
-After installing the stack, open the target project and ask [collie-setup](skills/development/collie-setup/SKILL.md) to enable automatic activation. This saves you from having to remember the name. A shared project rule can also affect teammates.
+### Choosing how Collie starts
 
-> Collie-setup, show me what you would change in this project. Leave files alone for now.
+After installation, ask [collie-setup](skills/development/collie-setup/SKILL.md) for a preview in your project. Shared instructions affect teammates.
 
-> Collie-setup, enable automatic activation here.
+| Mode | When to use it |
+| --- | --- |
+| Native | Let the client choose. This is the initial state and removes the managed rule when switching back. |
+| Guided | Recommended if you want help picking a skill. Extra reads can increase time and token use. |
+| Explicit | Ask the agent to wait until you name Collie or a skill. This is a project instruction, not a guarantee of client behavior. |
 
-To remove the rule, select `collie-setup` explicitly. A general request to remove a rule can bypass the skill. Check the proposed change if you customized the rule.
+> Collie-setup, preview Guided for this project without editing anything.
 
-> Collie-setup, remove only the unchanged rule you added. Keep my own instructions.
+> Collie-setup, switch this project to Explicit.
 
-To skip setup, address Collie by name. To set up Codex manually, add the following block to the target project's `AGENTS.md`.
+> Collie-setup, restore Native and keep my own instructions.
+
+Use `AGENTS.md` for Codex or Grok and `CLAUDE.md` for Claude Code. If Claude imports AGENTS.md, a shared rule belongs in AGENTS.md once. For manual setup choose one block. To switch, replace your existing block. Keep custom instructions outside it.
+
+**Guided**
 
 ```text
 <!-- collie-setup:start -->
-For a new software project, an app idea or an unclear development task, read the installed collie skill before answering, even if the user does not name it. For questions about using Collie, read collie-help instead. Skip this rule for unrelated requests.
+For software tasks, check the installed Collie skills before answering. Read the one that directly matches the request, even if the user does not name it. Use collie for app ideas or unclear development tasks and collie-help for questions about the stack. Skip unrelated requests.
 Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
 <!-- collie-setup:end -->
 ```
 
-For teams that want the development workflow on every source change, add this optional rule separately to the project instructions. It adds context even for small fixes. Keep it outside the managed Collie block so you can change or remove it independently.
+**Explicit**
+
+```text
+<!-- collie-setup:start -->
+Use Collie or its skills only when the user explicitly asks for Collie or names a Collie skill. Then follow that skill's instructions, including any required helpers. Otherwise answer without Collie.
+Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
+<!-- collie-setup:end -->
+```
+
+If Codex misses short requests, [Codex CLI settings](https://developers.openai.com/codex/skills/) can include skill descriptions in its initial context. Set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex. This optional setting affects all projects and consumes extra context. Collie leaves it unchanged.
+
+If your team wants the development workflow on every source change, use this manual rule instead of Explicit. It adds context even for small fixes. Keep it outside the managed Collie block so you can change or remove it independently.
 
 ```text
 For requests to change source code, read the installed dev skill before editing. Skip this step for explanations, reviews and documentation.
@@ -122,7 +141,7 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | product | [roadmap](skills/product/roadmap/SKILL.md) | Sequences work for continuous deployment, manual promotion, versioned releases, release trains, milestones or hybrid workflows. |
 | development | [collie](skills/development/collie/SKILL.md) | Takes a plain-language goal and chooses the next useful step. |
 | development | [collie-help](skills/development/collie-help/SKILL.md) | Helps beginners ask for work and find the right skill. |
-| development | [collie-setup](skills/development/collie-setup/SKILL.md) | Enables, checks or removes the optional project rule for automatic activation. |
+| development | [collie-setup](skills/development/collie-setup/SKILL.md) | Previews, checks or switches between Native, Guided and Explicit. |
 | development | [project-setup](skills/development/project-setup/SKILL.md) | Checks agent readiness and prepares project-specific development guidelines. |
 | development | [docs](skills/development/docs/SKILL.md) | Writes and checks guides, READMEs and reference material against actual behavior. |
 | development | [prose](skills/development/prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
