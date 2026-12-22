@@ -1,6 +1,5 @@
 const all = selector => [...document.querySelectorAll(selector)];
 const get = selector => document.querySelector(selector);
-const de = document.documentElement.lang === 'de';
 const options = all('.options button');
 function select(buttons, selected) {
   buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)));
@@ -54,17 +53,16 @@ for (const b of all('.copy')) b.onclick = async () => {
   const status = get('#status');
   try {
     await navigator.clipboard.writeText(value);
-    status.textContent = de ? 'Kopiert!' : 'Copied!';
+    status.textContent = 'Copied!';
   } catch {
     const range = document.createRange();
     range.selectNodeContents(source);
     const selection = getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    status.textContent = de ? 'Markiert. Bitte manuell kopieren.' : 'Selected. Copy manually.';
+    status.textContent = 'Selected. Copy manually.';
   }
   clearTimeout(timeout);
   timeout = setTimeout(() => status.textContent = '', 2000);
 };
-get('.lang').onclick = e => { e.currentTarget.hash = location.hash; };
 document.body.classList.add('ready');

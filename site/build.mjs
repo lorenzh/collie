@@ -5,7 +5,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const repo = 'https://github.com/lorenzh/collie';
 const version = JSON.parse(readFileSync('../package.json')).version;
 const paths = new Map([...readFileSync('../README.md', 'utf8').matchAll(/^\| [a-z-]+ \| \[([a-z-]+)\]\((skills\/[^)]+)\)/gm)].map(m => [m[1], m[2]]));
-const ids = groups.flatMap(g => g[2].map(x => x[0]));
+const ids = groups.flatMap(g => g[1].map(x => x[0]));
 if (ids.length !== paths.size || new Set(ids).size !== ids.length) throw Error('Skill index mismatch');
 for (const name of ids) if (!paths.has(name) || !existsSync('../' + paths.get(name))) throw Error(name);
 const symbols = {
@@ -19,67 +19,66 @@ const symbols = {
 };
 const icon = n => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${symbols[n]}</svg>`;
 const logo = '<a class="brand" href="#top"><img width="46" height="46" src="mark.svg" alt="">Collie</a>';
-const html = de => {
-  const t = (en, german) => de ? german : en;
-  const labels = [t('Install','Installation'), t('Docs','Doku'), 'Skills'];
-  const info = t('A set of 24 open-source skills for Claude Code and Codex. Describe what you want to build. Collie helps your agent plan, code and check the result.', '24 Open-Source-Skills für Claude Code und Codex. Beschreibe deine Idee. Collie hilft deinem Agenten bei der Planung, der Umsetzung und beim Testen.');
-  const copy = t('Copy','Kopieren');
+const html = () => {
+  const labels = ['Install', 'Docs', 'Skills'];
+  const info = 'A set of 24 open-source skills for Claude Code and Codex. Describe what you want to build. Collie helps your agent plan, code and check the result.';
+  const copy = 'Copy';
   const prompts = examples.map(({label, prompt, project, result, skills}) => {
     const links = skills.map(name => {
       if (!paths.has(name)) throw Error('Unknown example skill ' + name);
       return `<a href="${repo}/blob/main/${paths.get(name)}">${name}</a>`;
     });
-    return `<article><h3>${t(...label)}</h3>
-      <blockquote>${t(...prompt)}</blockquote>
-      <button class="copy example">${icon('copy')}<span>${t('Copy example','Beispiel kopieren')}</span></button>
+    return `<article><h3>${label}</h3>
+      <blockquote>${prompt}</blockquote>
+      <button class="copy example">${icon('copy')}<span>Copy example</span></button>
       <div class="outcome">
-        <strong>${t('Test result','Ergebnis im Test')} · ${project}</strong>
-        <p>${t(...result)}</p>
+        <strong>Test result · ${project}</strong>
+        <p>${result}</p>
       </div>
-      <div class="flow"><span>${t('Related skills','Passende Skills')}</span>${links.join('')}</div></article>`;
+      <div class="flow"><span>Related skills</span>${links.join('')}</div></article>`;
   });
   const topics = [
-    [t('How do I start?','Wie fange ich an?'), t('Choose one installation method above. Open your project in a new agent session and start with “Collie”. If you are unsure, ask “Collie-help, how do I ask for an explanation without changing files?”','Wähle oben einen Installationsweg. Öffne dein Projekt in einer neuen Sitzung und beginne mit „Collie“. Bei Unsicherheit hilft „Collie-help, wie bitte ich um eine Erklärung ohne Dateiänderungen?“')],
-    [t('What is a skill?','Was ist ein Skill?'), t('A skill is a set of instructions your coding agent can read for one task. Collie picks a starting point and brings in specialists when useful. You can also name a skill directly, such as “audit” for a read-only assessment.','Ein Skill ist eine Anleitung für eine bestimmte Aufgabe. Collie sucht einen passenden Einstieg und zieht bei Bedarf Spezialisten hinzu. Du kannst einen Skill direkt nennen, etwa „audit“ für eine Analyse ohne Änderungen.')],
-    [t('Can Collie start automatically?','Kann Collie automatisch starten?'), t('Ask “Collie-setup, preview automatic activation for this project.” Review the proposed rule in CLAUDE.md or AGENTS.md. If it looks right, ask Collie-setup to enable it. Shared project rules also affect teammates.','Frage „Collie-setup, zeig mir eine Vorschau für den automatischen Start.“ Prüfe die Regel in CLAUDE.md oder AGENTS.md und bitte Collie-setup dann um die Aktivierung. Geteilte Projektregeln gelten auch für dein Team.')],
-    [t('How can I keep changes small?','Wie bleiben Änderungen überschaubar?'), t('Ask for a plan first. Try “Find one maintainability problem in the checkout flow. Explain the tradeoff and wait before editing.” For parallel work, ask project-setup about Git worktrees. Each worktree keeps a separate copy of the files.','Bitte zuerst um einen Plan. Zum Beispiel „Finde ein Wartungsproblem im Bestellablauf. Erkläre Vor- und Nachteile und warte vor Änderungen.“ Für parallele Arbeit kann project-setup Git-Worktrees einrichten. Jeder Worktree hat eine eigene Arbeitskopie.')],
-    [t('What if the skills are missing?','Was tun, wenn Skills fehlen?'), t('Restart the session in the project where you installed Collie. Check the plugin list or run npx skills list in the project folder. Use one installation method per client. Remove duplicates only after saving local changes.','Starte eine neue Sitzung im richtigen Projekt. Prüfe die Plugin-Liste oder führe npx skills list im Projektordner aus. Nutze pro Client einen Installationsweg. Sichere lokale Änderungen, bevor du doppelte Skills entfernst.')],
-    [t('How do I update or disable Collie?','Wie aktualisiere oder deaktiviere ich Collie?'), t('For a skills CLI install, run npx skills update. For a plugin, refresh its marketplace and update Collie in the client. Before uninstalling, ask collie-setup to remove only its unchanged activation block. Check the diff if you customized it.','Bei einer CLI-Installation nutze npx skills update. Bei Plugins aktualisiere den Marktplatz und das Plugin im Client. Bitte collie-setup vor der Deinstallation, nur den unveränderten Aktivierungsblock zu entfernen. Prüfe bei eigenen Anpassungen die Änderungen.')]
+    ['How do I start?', 'Choose one installation method above. Open your project in a new agent session and start with “Collie”. If you are unsure, ask “Collie-help, how do I ask for an explanation without changing files?”'],
+    ['What is a skill?', 'A skill is a set of instructions your coding agent can read for one task. Collie picks a starting point and brings in specialists when useful. You can also name a skill directly, such as “audit” for a read-only assessment.'],
+    ['Can Collie start automatically?', 'Ask “Collie-setup, preview automatic activation for this project.” Review the proposed rule in CLAUDE.md or AGENTS.md. If it looks right, ask Collie-setup to enable it. Shared project rules also affect teammates.'],
+    ['How can I keep changes small?', 'Ask for a plan first. Try “Find one maintainability problem in the checkout flow. Explain the tradeoff and wait before editing.” For parallel work, ask project-setup about Git worktrees. Each worktree keeps a separate copy of the files.'],
+    ['What if the skills are missing?', 'Restart the session in the project where you installed Collie. Check the plugin list or run npx skills list in the project folder. Use one installation method per client. Remove duplicates only after saving local changes.'],
+    ['How do I update or disable Collie?', 'For a skills CLI install, run npx skills update. For a plugin, refresh its marketplace and update Collie in the client. Before uninstalling, ask collie-setup to remove only its unchanged activation block. Check the diff if you customized it.']
   ];
   return `<!doctype html>
-<html lang="${t('en','de')}"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Collie — ${t('Your coding companion','Dein Coding-Begleiter')}</title>
+<title>Collie — Your coding companion</title>
 <meta name="description" content="${info}"><meta name="theme-color" content="#fcf9ef">
-<link rel="icon" href="mark.svg"><link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="de" href="de.html">
+<link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body id="top"><a class="skip" href="#main">${t('Skip to content','Zum Inhalt')}</a>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
 <header class="wrap">${logo}
 <nav id="links">${labels.map((v,i)=>`<a href="#${['install','docs','skills'][i]}">${v}</a>`).join('')}</nav>
-<div class="tools"><a class="lang" href="${t('de','index')}.html" hreflang="${t('de','en')}" aria-label="${t('Deutsch','English')}">${t('DE','EN')}</a>
+<div class="tools">
 <a class="github" href="${repo}" aria-label="GitHub">${icon('github')}<span>GitHub</span>${icon('link')}</a>
-<button id="menu" aria-label="${t('Menu','Menü')}" aria-expanded="false" aria-controls="links">${icon('menu')}</button></div></header>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">${icon('menu')}</button></div></header>
 <main id="main">
 <section class="hero wrap"><div class="intro">
 <a class="version" href="${repo}/releases/tag/v${version}"><span></span>Open source <i>/</i> v${version}</a>
-<h1>${t('Your coding','Dein Coding-')}<br><em>${t('companion','Begleiter')}<b>.</b></em></h1>
-<p>${info}</p><div class="actions"><a class="primary" href="#install">${t('Get started','Loslegen')} ${icon('down')}</a>
-<a class="textlink" href="#docs">${icon('book')} ${t('Read the docs','Zur Doku')}</a></div>
-</div><img class="art" src="hills.svg" alt="${t('A border collie watching a butterfly in the hills','Ein Border Collie beobachtet einen Schmetterling in den Hügeln')}" width="780" height="580"></section>
-<section id="install"><div class="wrap installer"><div><h2>${t('Install Collie','Collie installieren')}</h2><p>${t('Pick one method per agent.','Wähle einen Weg pro Agent.')}</p></div>
+<h1>Your coding<br><em>companion<b>.</b></em></h1>
+<p>${info}</p><div class="actions"><a class="primary" href="#install">Get started ${icon('down')}</a>
+<a class="textlink" href="#docs">${icon('book')} Read the docs</a></div>
+</div><img class="art" src="hills.svg" alt="A border collie watching a butterfly in the hills" width="780" height="580"></section>
+<section id="install"><div class="wrap installer"><div><h2>Install Collie</h2><p>Pick one method per agent.</p></div>
 <div class="console"><div class="options">${commands.map(([n],i)=>`<button aria-pressed="${!i}">${n}</button>`).join('')}</div>
-${commands.map(([n,code,en,ger],i)=>`<div class="command" data-for="${i}"><strong>${n}</strong><div class="code"><pre><code>${code}</code></pre><button class="copy" aria-label="${copy}">${icon('copy')}<span>${copy}</span></button></div><p>${t(en,ger)}</p></div>`).join('')}
+${commands.map(([n,code,en],i)=>`<div class="command" data-for="${i}"><strong>${n}</strong><div class="code"><pre><code>${code}</code></pre><button class="copy" aria-label="${copy}">${icon('copy')}<span>${copy}</span></button></div><p>${en}</p></div>`).join('')}
 </div></div></section>
-<section class="wrap guide" id="docs"><div><div class="eyebrow">${t('Field guide','Anleitung')}</div><h2>${t('See Collie in action','Collie in Aktion')}</h2>
-<div class="choices" role="group" aria-label="${t('Choose an example','Beispiel auswählen')}">
-${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${t(...label)}</button>`).join('')}
+<section class="wrap guide" id="docs"><div><div class="eyebrow">Field guide</div><h2>See Collie in action</h2>
+<div class="choices" role="group" aria-label="Choose an example">
+${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${label}</button>`).join('')}
 </div>
 <div class="prompts" aria-live="polite">${prompts.join('')}</div></div>
 <div class="questions">${topics.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
-<section id="skills"><div class="wrap"><div class="eyebrow">${t('Skill library','Skill-Bibliothek')}</div><div class="heading"><h2>${t('Meet the 24 skills','Alle 24 Skills')}</h2><label>${icon('search')}<input type="search" aria-label="${t('Search skills','Skills suchen')}" placeholder="${t('Search skills','Skills suchen')}"></label></div>
-<div class="filters">${groups.map(([en,ger],i)=>`<button aria-pressed="${i===0}">${t(en,ger)}</button>`).join('')}</div>
-<div class="list">${groups.map(([en,ger,items],i)=>items.map(([name,a,b])=>`<a data-group="${i}" href="${repo}/blob/main/${paths.get(name)}"><div><strong>${name}</strong>${icon('link')}</div><p>${t(a,b)}</p></a>`).join('')).join('')}</div>
-<p class="empty" role="status" hidden>${t('No matching skills. Try a different search.','Kein Treffer. Versuche einen anderen Suchbegriff.')}</p>
+<section id="skills"><div class="wrap"><div class="eyebrow">Skill library</div><div class="heading"><h2>Meet the 24 skills</h2><label>${icon('search')}<input type="search" aria-label="Search skills" placeholder="Search skills"></label></div>
+<div class="filters">${groups.map(([en],i)=>`<button aria-pressed="${i===0}">${en}</button>`).join('')}</div>
+<div class="list">${groups.map(([en,items],i)=>items.map(([name,a])=>`<a data-group="${i}" href="${repo}/blob/main/${paths.get(name)}"><div><strong>${name}</strong>${icon('link')}</div><p>${a}</p></a>`).join('')).join('')}</div>
+<p class="empty" role="status" hidden>No matching skills. Try a different search.</p>
 </div></section></main>
 <footer class="wrap">${logo}<span>© 2026 Lorenz Hilpert</span><a href="${repo}/blob/main/LICENSE">MIT</a><a href="${repo}/releases">Releases</a><a href="${repo}/issues">Issues</a></footer>
 <div id="status" role="status" aria-live="polite"></div></body></html>`;
@@ -87,8 +86,10 @@ ${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${t(...label)}</but
 const assets = ['mark.svg','hills.svg','fonts','style.css','app.js'];
 mkdirSync('dist', {recursive:true});
 for (const a of assets) cpSync(a,'dist/'+a,{recursive:true});
-for (const lang of ['en','de']) {
-  const page = html(lang==='de');
-  for (const [,id] of page.matchAll(/href="#([^"]+)"/g)) if (!page.includes('id="'+id+'"')) throw Error('Dead link '+id);
-  writeFileSync('dist/'+(lang==='de'?'de':'index')+'.html',page);
-}
+const page = html();
+for (const [,id] of page.matchAll(/href="#([^"]+)"/g)) if (!page.includes('id="'+id+'"')) throw Error('Dead link '+id);
+if (page.includes('hreflang') || !page.includes('<html lang="en">')) throw Error('Expected English only');
+writeFileSync('dist/index.html', page);
+writeFileSync('dist/de.html', `<!doctype html><html lang="en"><meta charset="utf-8"><title>Redirecting…</title>
+<script>location.replace((location.protocol==='file:'?'index.html':'./')+location.search+location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=./"></noscript><a href="./">Continue in English</a></html>`);
