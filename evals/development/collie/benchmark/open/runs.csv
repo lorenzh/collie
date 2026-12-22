@@ -1,0 +1,39 @@
+client,variant,task,observed,seconds,new_input,cached,output,total,usd,checks,baseline,tests_exit,tests_on_base_exit,result
+claude,collie,check-7,verify,10.2,10015,48055,1047,59117,0.110639,,,,,ok
+claude,collie,check-8,verify,10.4,10425,48897,1063,60385,0.1144074,,,,,ok
+claude,collie,check-attrs,verify,19.7,23823,70052,2155,96030,0.2476544,,,,,ok
+claude,collie,check-click,verify,17.2,27444,52645,2103,82192,0.272109,,,,,ok
+claude,collie,impl-dotenv,collie dev prose,87.8,42380,269418,11904,323702,0.6309316,++++++++,+-------,0,1,pass
+claude,collie,impl-queue,collie dev prose,113.7,49954,176814,16405,243173,0.7630468,++++++++,--------,0,1,pass
+claude,collie,impl-small,collie dev prose,12.1,12712,88731,1192,102635,0.1432342,,,,,ok
+codex,collie,check-7,verify,15.1,4171,33325,247,37743,0.056578,,,,,ok
+codex,collie,check-8,verify,14.1,4215,33313,221,37749,0.0558852,,,,,ok
+codex,collie,check-attrs,verify,16.4,5131,34196,325,39652,0.0677264,,,,,ok
+codex,collie,check-click,verify,14.2,4654,33890,219,38763,0.059548,,,,,ok
+codex,collie,impl-dotenv,collie dev prose,47.0,10736,83275,1481,95492,0.178438,++++++++,+-------,0,1,pass
+codex,collie,impl-queue,collie dev prose,64.7,11882,141460,2004,155346,0.2318,++++++++,--------,0,1,pass
+codex,collie,impl-small,collie dev prose,17.3,5704,47940,282,53926,0.076088,,,,,ok
+claude,final,check-attrs,verify,18.9,20122,58646,2279,81047,0.2182532,,,,,ok
+claude,final,check-click,verify,15.8,20468,34870,1969,57307,0.210074,,,,,ok
+claude,final,impl-small,collie dev prose,9.5,12095,52409,932,65436,0.1258498,,,,,ok
+codex,final,check-attrs,verify,19.9,5207,46898,356,52461,0.0746552,,,,,ok
+codex,final,check-click,verify,16.4,4667,33308,307,38282,0.0629392,,,,,ok
+codex,final,impl-small,collie dev prose,18.3,5733,47927,288,53948,0.0765548,,,,,ok
+claude,plain,impl-dotenv,,74.5,33090,76872,9748,119710,0.4750144,++++++++,+-------,0,1,pass
+claude,plain,impl-queue,,85.6,36515,148963,12529,198007,0.5724446,++++++++,--------,0,1,pass
+codex,plain,impl-dotenv,,54.9,9585,70563,1940,82088,0.1825052,++++++++,+-------,0,1,pass
+codex,plain,impl-queue,,61.0,8786,100065,2156,111007,0.196554,++++++++,--------,0,1,pass
+claude,previous,check-attrs,verify,19.0,16919,54542,2181,73642,0.1898484,,,,,ok
+claude,previous,check-click,verify,17.0,15989,56979,2014,74982,0.1795558,,,,,ok
+claude,previous,impl-dotenv,collie dev prose,72.6,38230,136676,9960,184866,0.5323272,++++++++,+-------,0,1,pass
+claude,previous,impl-queue,collie dev prose,92.5,44441,178695,13357,236493,0.658359,++++++++,--------,0,1,pass
+claude,previous,impl-small,collie dev prose,11.5,20288,87867,1089,109244,0.2016094,,,,,ok
+codex,previous,check-attrs,verify,18.2,5074,46804,300,52178,0.0713136,,,,,ok
+codex,previous,check-click,verify,14.7,4611,33244,216,38071,0.0588256,,,,,ok
+codex,previous,impl-dotenv,collie dev prose,47.2,8706,80742,1478,90926,0.1610648,++++++++,+-------,0,1,pass
+codex,previous,impl-queue,collie dev prose,60.6,10451,120245,1921,132617,0.208546,++++++++,--------,0,1,pass
+codex,previous,impl-small,collie dev prose,21.0,5964,62404,260,68628,0.0830736,,,,,ok
+claude,pstack,impl-dotenv,architect poteto-mode,106.1,65398,265053,15184,345635,0.8798186,++++++++,+-------,0,1,pass
+claude,pstack,impl-queue,architect poteto-mode,71.8,52161,231303,9955,293419,0.6625926,++++++++,--------,0,1,pass
+codex,pstack,impl-dotenv,architect poteto-mode,62.7,18153,156237,2095,176485,0.2915188,++++++++,+-------,0,1,pass
+codex,pstack,impl-queue,architect poteto-mode,50.7,15591,103190,1716,120497,0.234644,++++++++,--------,0,1,pass

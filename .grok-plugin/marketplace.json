@@ -1,0 +1,15 @@
+{
+  "name": "lorenzh-collie",
+  "owner": {
+    "name": "Lorenz Hilpert"
+  },
+  "plugins": [
+    {
+      "name": "collie",
+      "description": "A development companion for planning, implementing, checking and shipping software.",
+      "category": "productivity",
+      "source": "./skills",
+      "homepage": "https://github.com/lorenzh/collie"
+    }
+  ]
+}

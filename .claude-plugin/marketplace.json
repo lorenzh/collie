@@ -1,0 +1,13 @@
+{
+  "name": "lorenzh-collie",
+  "owner": {
+    "name": "Lorenz Hilpert"
+  },
+  "plugins": [
+    {
+      "name": "collie",
+      "source": "./",
+      "description": "Plan, implement, verify and ship software with Collie."
+    }
+  ]
+}

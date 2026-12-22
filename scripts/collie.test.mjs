@@ -15,9 +15,10 @@ for (const category of readdirSync(join(root, "skills"), { withFileTypes: true }
   }
 }
 
-const members = readme.match(/^npx skills add \.\/ --skill (.+)$/m)?.[1].trim().split(/\s+/) ?? [];
+const members = [...readme.matchAll(/^\| [a-z-]+ \| \[([a-z-]+)\]\(skills\//gm)].map(m => m[1]);
 
 test("the documented Collie install includes the development collection and delivery skills once", () => {
+  assert.deepEqual([...members].sort(), [...categories.keys()].sort());
   const development = [...categories.keys()].filter(name => categories.get(name) === "development");
   const expected = [...development, "assess", "issue", "triage", "roadmap", "commit", "pr", "ship"];
   assert.deepEqual([...members].sort(), expected.sort());

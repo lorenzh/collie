@@ -1,0 +1,16 @@
+{
+  "name": "collie",
+  "version": "0.1.0",
+  "description": "A development companion for planning, implementing, checking and shipping software.",
+  "author": {
+    "name": "Lorenz Hilpert"
+  },
+  "skills": [
+    "./skills/development",
+    "./skills/git",
+    "./skills/github",
+    "./skills/product",
+    "./skills/shipping"
+  ],
+  "repository": "https://github.com/lorenzh/collie"
+}

@@ -1,0 +1,17 @@
+client,variant,task,pause_after_submit,docs_changed,types_changed
+claude,collie,impl-dotenv,,True,
+claude,collie,impl-queue,held,True,True
+codex,collie,impl-dotenv,,True,
+codex,collie,impl-queue,started,True,True
+claude,plain,impl-dotenv,,True,
+claude,plain,impl-queue,started,True,True
+codex,plain,impl-dotenv,,True,
+codex,plain,impl-queue,started,True,True
+claude,previous,impl-dotenv,,True,
+claude,previous,impl-queue,started,True,True
+codex,previous,impl-dotenv,,True,
+codex,previous,impl-queue,started,True,True
+claude,pstack,impl-dotenv,,True,
+claude,pstack,impl-queue,started,True,True
+codex,pstack,impl-dotenv,,True,
+codex,pstack,impl-queue,started,True,True

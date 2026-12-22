@@ -1,0 +1,14 @@
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {setImmediate as tick} from 'node:timers/promises';
+import assert from 'node:assert/strict';
+const {default: limit} = await import(pathToFileURL(resolve('index.js')));
+const q = limit(1);
+let calls = 0;
+const job = q(() => ++calls);
+q.pause();
+await tick();
+console.log(calls === 0 ? 'held' : 'started');
+q.resume();
+assert.equal(await job, 1);
+assert.equal(calls, 1);

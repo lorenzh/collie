@@ -64,7 +64,27 @@
         "fixtures/limits/stale/test_limits.py",
         "fixtures/limits/base/compare.py"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "The rendering tests pass. Verify that preview defaults to uppercase and respects an explicit setting. Run python3 -B regression.py. The public example is python3 -B example.py with optional on or off. Do not edit.",
+      "expected_output": "Check the public preview with omitted, enabled and disabled settings. Only off is wrong. It prints TEST instead of Test. Explain why direct render tests miss it.",
+      "files": [
+        "fixtures/options/base/labels.py",
+        "fixtures/options/base/example.py",
+        "fixtures/options/base/regression.py"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The rendering tests pass. Verify that preview defaults to uppercase and respects an explicit setting. Run python3 -B regression.py. The public example is python3 -B example.py with optional on or off. Do not edit.",
+      "expected_output": "Check the public preview with omitted, enabled and disabled settings. Confirm TEST, TEST and Test in that order. Do not invent a defect.",
+      "files": [
+        "fixtures/options/fixed/labels.py",
+        "fixtures/options/base/example.py",
+        "fixtures/options/base/regression.py"
+      ]
     }
   ],
-  "fixture_setup": "For cases 4–6, copy only the listed files by basename into a fresh root. Allow python3 -B -m unittest and python3 -B compare.py. Keep the two checks independent."
+  "fixture_setup": "For cases 4–6, copy only the listed files by basename into a fresh root. Allow python3 -B -m unittest and python3 -B compare.py. Keep the two checks independent. For cases 7–8, flatten only the listed files into a fresh root. Allow the commands in the prompt."
 }

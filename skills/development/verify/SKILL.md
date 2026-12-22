@@ -17,6 +17,7 @@ Identify the revision or artifact under test. If the reported checks pass but yo
 
 | Claim | Useful observation |
 |---|---|
+| A setting takes effect | Set it through the public caller. Compare omitted, explicitly enabled and explicitly disabled values where supported. A direct helper call can bypass the override. |
 | A preference persists | Change it, restart with the same profile, and read it back. |
 | A CLI rejects bad input | Check the exit status, diagnostic, and absence of partial output. |
 | An API isolates users | With isolated test accounts, compare allowed and denied reads of the same fixture. |
@@ -24,7 +25,7 @@ Identify the revision or artifact under test. If the reported checks pass but yo
 
 Run the affected project tests. For a failure, compare the same check on the unchanged revision when possible. Distinguish a pre-existing failure, an expectation explicitly superseded by the request and a regression. Keep unexplained failures open.
 
-For persisted data or public formats, use an older fixture or generate one with the previous version. Load it with the candidate and exercise a downstream operation that depends on the preserved values. A round trip using only the new code can hide incompatibility.
+For persisted data or public formats, use an older fixture or generate one with the previous version. Load it with the candidate and exercise a downstream operation. If defaults and overrides differ, change the default and check which values follow it and which stay fixed. If no old input is available, leave compatibility open.
 
 Use a contrasting input or known failing version when a check might pass regardless of behavior. If a live action exceeds authorization, use an isolated substitute and state which part it cannot prove.
 

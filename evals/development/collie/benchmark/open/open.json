@@ -1,0 +1,12 @@
+{
+  "queue": {
+    "source": "https://github.com/sindresorhus/p-limit/tree/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+    "prompt": "We use pLimit for a background sync. During maintenance we want to pause the limiter, keep accepting jobs and resume later without losing work. Give the limiter pause(), resume() and a readable isPaused flag. Running jobs should finish. The rest of the API should behave sensibly while paused, including when we change concurrency. Choose the internal design. Keep the public docs and types useful. Add tests. Offline snapshot with yocto-queue installed. AVA is unavailable. Use node --test pause.test.js for your tests. Briefly explain the tradeoff you chose.",
+    "checks": ["Default state and ordinary execution", "Pause twice and submit", "Active completion while paused", "Raise concurrency while paused", "Fill slots in FIFO order after resume", "Repeated resume respects cap", "Clear paused work with rejection", "Map and rejection recovery"]
+  },
+  "dotenv": {
+    "source": "https://github.com/theskumar/python-dotenv/tree/4fbc6ff07215367ece731006855e732d1405992c",
+    "prompt": "Our service has a shared .env and optional per-machine files. We want both dotenv_values and load_dotenv to accept an ordered list of paths as dotenv_path so we can stop doing our own merges. Later files win and may reference earlier values. Keep existing override behavior with process variables and preserve existing callers. Choose how to share the logic. Update the public documentation and add tests. Offline src snapshot. Run python3 -B -m unittest like test_smoke.py. Briefly explain the tradeoff you chose.",
+    "checks": ["Single path and stream compatibility", "Later file wins", "Reference an earlier file", "Keep interpolation disabled", "Optional missing file and pathlib", "Existing process values win by default", "Explicit override wins", "Load cross-file references without pre-existing process values"]
+  }
+}

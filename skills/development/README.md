@@ -54,4 +54,4 @@ Run this from a local checkout to install the development skills for your user.
 npx skills add ./skills/development --skill '*' -g
 ```
 
-The full lorenzh plugin includes this collection. Choose one installation method to avoid duplicate skills.
+The full Collie plugin includes this collection. Choose one installation method to avoid duplicate skills.
