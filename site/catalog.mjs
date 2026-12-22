@@ -48,7 +48,12 @@ export const examples = [
       'Collie, where do dependencies between modules make changes risky? Trace one example through the code. Compare two ways to reduce that risk and recommend a first step.',
       'Collie, welche Abhängigkeiten zwischen Modulen machen Änderungen riskant? Zeig mir ein Beispiel im Code. Vergleiche zwei Lösungswege und empfehle einen ersten Schritt.'
     ],
-    skills: ['audit', 'architect', 'impact']
+    project: 'Vendure',
+    result: [
+      'A change to the shipping process could affect stock levels. Test how stock changes when items are reserved, shipped and cancelled before moving any code.',
+      'Ein neuer Versandstatus könnte den Lagerbestand verfälschen. Prüfe vor dem Umbau mit einem Test, wie sich Reservierung, Versand und Stornierung auf den Bestand auswirken.'
+    ],
+    skills: ['architect', 'audit']
   },
   {
     label: ['Development', 'Entwicklung'],
@@ -56,7 +61,12 @@ export const examples = [
       'Collie, we want to notify customers when their order ships. Find the right place to trigger the notification and plan a first implementation that avoids duplicates on retries.',
       'Collie, wir möchten Kunden beim Versand ihrer Bestellung benachrichtigen. Wo sollte die Benachrichtigung ausgelöst werden? Plane eine erste Umsetzung, die doppelte Nachrichten bei Wiederholungen verhindert.'
     ],
-    skills: ['dev', 'architect', 'impact']
+    project: 'Vendure',
+    result: [
+      'One email per parcel or one for the entire order? That choice determines when to send the email and which ID prevents duplicates on retries.',
+      'Eine E-Mail pro Paket oder eine für die ganze Bestellung? Davon hängt ab, wann die Nachricht rausgeht und woran das System bei einem erneuten Versuch eine bereits gesendete Nachricht erkennt.'
+    ],
+    skills: ['dev', 'architect']
   },
   {
     label: ['Refactoring', 'Refactoring'],
@@ -64,7 +74,12 @@ export const examples = [
       'Collie, our cart and checkout calculate discounts separately. Check whether the rules match. Extract only the shared logic and use regression tests to show that totals stay the same.',
       'Collie, Warenkorb und Kasse berechnen Rabatte getrennt. Prüfe, ob die Regeln übereinstimmen. Lagere nur die gemeinsame Logik aus und belege mit Regressionstests, dass die Summen gleich bleiben.'
     ],
-    skills: ['refactor', 'simplify', 'verify']
+    project: 'Medusa',
+    result: [
+      'The cart and checkout already display the same totals from the server. Regression tests confirmed that both views show the same amounts.',
+      'Warenkorb und Kasse zeigen bereits dieselben Summen vom Server an. Die Regressionstests bestätigen das auch für Bestellungen mit und ohne Rabatt.'
+    ],
+    skills: ['refactor']
   },
   {
     label: ['Planning', 'Planung'],
@@ -72,7 +87,12 @@ export const examples = [
       'Collie, review our open issues. Which three would help users most relative to the effort involved? Suggest an order based on dependencies and explain what you would defer.',
       'Collie, prüfe unsere offenen Issues. Welche drei bringen im Verhältnis zum Aufwand den größten Nutzen? Berücksichtige Abhängigkeiten bei der Reihenfolge und begründe, was du zurückstellen würdest.'
     ],
-    skills: ['triage', 'assess', 'roadmap']
+    project: 'python-dotenv',
+    result: [
+      'Start with issue #776. A fix is already up for review. Check it before writing another one.',
+      'Beginne mit Issue #776. Für den Fehler liegt bereits ein Änderungsvorschlag vor. Prüfe ihn zuerst, damit du die Arbeit nicht doppelt machst.'
+    ],
+    skills: ['roadmap', 'triage']
   },
   {
     label: ['Release', 'Release'],
@@ -80,6 +100,11 @@ export const examples = [
       'Collie, review the changes since our last release. Which workflows could break? Check the tests and documentation, then tell me what still blocks the release. Do not publish anything.',
       'Collie, prüfe die Änderungen seit dem letzten Release. Welche Abläufe könnten betroffen sein? Kontrolliere Tests und Doku und sag mir, was die Freigabe noch blockiert. Veröffentliche nichts.'
     ],
-    skills: ['impact', 'review', 'verify']
+    project: 'python-dotenv',
+    result: [
+      'Hold the release. The local tests passed, but the Windows checks and release notes still need attention.',
+      'Warte mit der Freigabe. Die lokalen Tests liefen erfolgreich. Prüfe noch das Verhalten unter Windows und ergänze die Versionshinweise.'
+    ],
+    skills: ['ship']
   }
 ];

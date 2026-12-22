@@ -74,12 +74,12 @@ code{font-family:ui-monospace,'Cascadia Code',Consolas,monospace}
 .choices button:hover{border-color:var(--ink)}
 .choices button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 .ready .prompts h3{display:none}
-.flow{margin-top:22px;font-size:15px}
-.flow>span{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
-.flow div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.outcome{margin:20px 0 14px;padding:15px 19px;background:var(--mint);border-radius:12px}
+.outcome strong{font-size:14px}
+.outcome p{margin-top:5px;color:var(--ink);font-size:16px;line-height:1.55}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .flow a{padding:3px 9px;background:var(--mint);border-radius:5px;font:14px/1.6 ui-monospace,monospace}
 .flow a:hover{text-decoration:underline}
-.flow div span{color:#567761}
 blockquote:before{content:'“'}
 blockquote:after{content:'”'}
 :lang(de) blockquote:before{content:'„'}
@@ -151,7 +151,7 @@ pre{font-size:13px;line-height:1.7;align-self:center}
 summary{font-size:17px;padding:18px 0}
 blockquote{font-size:22px}
 .choices button{padding:8px 11px}
-.flow div{gap:5px}
+.flow{gap:5px}
 .flow a{font-size:13px;padding:3px 6px}
 .heading,.list{display:block}
 label{margin-top:20px}

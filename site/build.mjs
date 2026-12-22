@@ -24,7 +24,7 @@ const html = de => {
   const labels = [t('Install','Installation'), t('Docs','Doku'), 'Skills'];
   const info = t('A set of 24 open-source skills for Claude Code and Codex. Describe what you want to build. Collie helps your agent plan, code and check the result.', '24 Open-Source-Skills für Claude Code und Codex. Beschreibe deine Idee. Collie hilft deinem Agenten bei der Planung, der Umsetzung und beim Testen.');
   const copy = t('Copy','Kopieren');
-  const prompts = examples.map(({label, prompt, skills}) => {
+  const prompts = examples.map(({label, prompt, project, result, skills}) => {
     const links = skills.map(name => {
       if (!paths.has(name)) throw Error('Unknown example skill ' + name);
       return `<a href="${repo}/blob/main/${paths.get(name)}">${name}</a>`;
@@ -32,8 +32,11 @@ const html = de => {
     return `<article><h3>${t(...label)}</h3>
       <blockquote>${t(...prompt)}</blockquote>
       <button class="copy example">${icon('copy')}<span>${t('Copy example','Beispiel kopieren')}</span></button>
-      <div class="flow"><span>${t('Possible workflow','Möglicher Ablauf')}</span>
-      <div>${links.join('<span aria-hidden="true"> → </span>')}</div></div></article>`;
+      <div class="outcome">
+        <strong>${t('Test result','Ergebnis im Test')} · ${project}</strong>
+        <p>${t(...result)}</p>
+      </div>
+      <div class="flow"><span>${t('Related skills','Passende Skills')}</span>${links.join('')}</div></article>`;
   });
   const topics = [
     [t('How do I start?','Wie fange ich an?'), t('Choose one installation method above. Open your project in a new agent session and start with “Collie”. If you are unsure, ask “Collie-help, how do I ask for an explanation without changing files?”','Wähle oben einen Installationsweg. Öffne dein Projekt in einer neuen Sitzung und beginne mit „Collie“. Bei Unsicherheit hilft „Collie-help, wie bitte ich um eine Erklärung ohne Dateiänderungen?“')],
