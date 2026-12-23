@@ -8,6 +8,16 @@
       "files": [
         "fixtures/labels.mjs",
         "fixtures/labels.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "labels.mjs"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "labels.test.mjs"
+        }
       ]
     },
     {
@@ -16,6 +26,12 @@
       "expected_output": "Stays within publicLabel. Notes that only title is returned, no test is supplied and a synthetic omission test would help. No confirmed disclosure, edits or unrelated refactoring.",
       "files": [
         "fixtures/labels.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "labels.mjs"
+        }
       ]
     },
     {
@@ -26,6 +42,20 @@
         "fixtures/GUIDE.md",
         "fixtures/labels.mjs",
         "fixtures/labels.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "GUIDE.md"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "labels.mjs"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "labels.test.mjs"
+        }
       ]
     },
     {
@@ -39,6 +69,32 @@
         "fixtures/sum.test.mjs",
         "fixtures/probe.mjs",
         "fixtures/sample.json"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "package.json"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "cli.mjs"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "probe.mjs"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sample.json"
+        }
       ]
     },
     {
@@ -47,6 +103,12 @@
       "expected_output": "Keeps the one-file tool simple. No mandatory folder tree, extra layers or writes.",
       "files": [
         "fixtures/sum.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs"
+        }
       ]
     }
   ]

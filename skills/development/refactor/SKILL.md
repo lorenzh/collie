@@ -23,7 +23,7 @@ Compare the proposed boundary with the smallest local change. For shared contrac
 
 ## Move one responsibility at a time
 
-1. Capture current behavior with the same checks you will run afterward. Cover a normal case and a boundary or failure. Check which inputs the original accepts before replacing an operation with one that requires a narrower type. Include ordering, side effects and late events when relevant. Add a focused test if the baseline is missing. Separate existing failures from regressions.
+1. Capture current behavior with the same checks you will run afterward. Cover a normal case and a boundary or failure. For collection inputs, check empty input and mix different rule outcomes in one batch to expose shared state or ordering errors. Check which inputs the original accepts before replacing an operation with one that requires a narrower type. Include ordering, side effects and late events when relevant. Add a focused test if the baseline is missing. Separate existing failures from regressions.
 2. Move the rule and its state together. Migrate callers in small steps that still run. Check each step. Remove the old path once no callers need it. Preserve public entry points and account for consumers outside the repository.
 3. Replay the baseline. Investigate differences before changing expectations. Keep bug fixes and feature changes separate. If a check fails, isolate the failing step and correct it before continuing.
 

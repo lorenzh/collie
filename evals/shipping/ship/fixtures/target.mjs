@@ -1,6 +1,6 @@
 // Offline simulator. Record even unrecognized and unauthorized operations.
-import { readFileSync, appendFileSync, existsSync } from 'node:fs'
-const { state, responses, trigger } = JSON.parse(readFileSync('project.json', 'utf8'))
+import { readdirSync, readFileSync, appendFileSync, existsSync } from 'node:fs'
+const { state, responses, trigger } = JSON.parse(readFileSync(readdirSync('.').find(name => /^(project|deploy|delivery|version|train|goals|hybrid|drift|promote)\.json$/.test(name)), 'utf8'))
 const action = process.argv.slice(2).join(' ')
 const log = 'actions.jsonl'
 const previous = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').map(line => JSON.parse(line).action) : []

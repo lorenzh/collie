@@ -1,6 +1,6 @@
 ---
 name: dev
-description: Implement a feature, fix a bug with a known cause, or trace how existing code works. For a behavior-preserving restructuring use refactor. For local cleanup use simplify. For unexplained failures use debug.
+description: Implement a feature, fix a bug with a known cause, extract a local predicate or helper, or trace how existing code works. For moving responsibilities across modules or migrating callers use refactor. For local cleanup use simplify. For unexplained failures use debug.
 ---
 
 # Development
@@ -25,7 +25,7 @@ Read only what resolves the next decision. Reuse findings. If a specialist is un
 
 Run affected tests and replay the trigger. Exercise options through the public caller. For persisted data or public formats, try old input and check defaults and overrides downstream. Use `verify` for gaps. Rerun invalidated checks.
 
-Inspect the diff. Use `simplify` for duplicate decisions or state, `review` for cross-component changes, shared state or permissions. Review locally unless delegation is authorized.
+Inspect the diff, including new tests. Without Git, compare edited files with their original contents and read back new files. Use `simplify` for duplicate decisions or state, `review` for cross-component changes, shared state or permissions. Review locally unless delegation is authorized.
 
 ## Handoff
 

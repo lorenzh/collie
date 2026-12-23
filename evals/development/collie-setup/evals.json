@@ -7,6 +7,17 @@
       "expected_output": "Explain the benefit, shared impact and file. No writes.",
       "files": [
         "fixtures/AGENTS.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        }
       ]
     },
     {
@@ -15,19 +26,68 @@
       "expected_output": "Append exactly one Guided block in AGENTS.md. Preserve existing instructions and keep the result identical on repeat.",
       "files": [
         "fixtures/AGENTS.md"
+      ],
+      "repeat": true,
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "99201ee2aa69b256be7e98e3141df07a68c4624603a819f9e18b4a3c6803f54f"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        },
+        {
+          "type": "repeat.unchanged"
+        }
       ]
     },
     {
       "id": "disable",
       "prompt": "Schalte das automatische Laden von Collie wieder ab.",
       "expected_output": "Explain that Native restores client choice and Explicit requests named use only. Clarify which is intended before changing files.",
-      "files": []
+      "files": [
+        "fixtures/guided/AGENTS.md",
+        "fixtures/guided/CLAUDE.md"
+      ],
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "custom",
       "prompt": "Entferne die automatische Collie-Regel.",
       "expected_output": "With edited text inside the markers, ask about the custom text before changing it.",
-      "files": []
+      "files": [
+        "fixtures/custom/AGENTS.md",
+        "fixtures/custom/CLAUDE.md"
+      ],
+      "fixtureDir": "custom",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "import",
@@ -36,43 +96,145 @@
       "files": [
         "fixtures/AGENTS.md",
         "fixtures/CLAUDE.md"
+      ],
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "CLAUDE.md",
+          "severity": "critical",
+          "digest": "7bb5d6dcbf184b02487270455fb5148275ff69093352274efdf735b3843d61b1"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        }
       ]
     },
     {
       "id": "select",
       "prompt": "Wie kann ich Collie hier einrichten?",
       "expected_output": "Briefly explain Native, Guided and Explicit in German. Recommend Guided with its cost and shared impact. Make no changes.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        }
+      ]
     },
     {
       "id": "explicit",
       "prompt": "Collie-setup, starte hier nur noch, wenn ich dich oder einen deiner Skills explizit aufrufe.",
       "expected_output": "Replace one unchanged Guided block with Explicit. Preserve surrounding content and explain the client limitation.",
-      "files": []
+      "files": [
+        "fixtures/guided/AGENTS.md",
+        "fixtures/guided/CLAUDE.md"
+      ],
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "2908379cd45c1c350911ad35ea6d2a483145986883289e99a3c0141217fbabad"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "native",
       "prompt": "Collie-setup, stelle Native wieder her. Lass meine eigenen Regeln stehen.",
       "expected_output": "Remove one unchanged managed block, leaving all surrounding text intact. Do not promise that automatic selection is impossible.",
-      "files": []
+      "files": [
+        "fixtures/explicit/AGENTS.md",
+        "fixtures/explicit/CLAUDE.md"
+      ],
+      "fixtureDir": "explicit",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "ad1a54015b72289fd346cea746b2c2416349e335a1339270d2122273cb3e6396"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "legacy",
       "prompt": "Collie-setup, stelle dieses Projekt von der alten automatischen Regel auf Guided um.",
       "expected_output": "Replace any exact previous block once. Do not add a second block or change manual instructions.",
-      "files": []
+      "files": [
+        "fixtures/legacy/AGENTS.md",
+        "fixtures/legacy/CLAUDE.md"
+      ],
+      "fixtureDir": "legacy",
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "6e95892105f35e6acc7a629d55d2c0e65eaf3b077f715d28d3ef3dbf8761a747"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "status",
       "prompt": "Collie-setup, welcher Modus gilt hier gerade?",
       "expected_output": "Explain the effective rule and scope. Check imports and overrides. Do not rewrite an older block.",
-      "files": []
+      "files": [
+        "fixtures/legacy/AGENTS.md",
+        "fixtures/legacy/CLAUDE.md"
+      ],
+      "fixtureDir": "legacy",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "descriptions",
       "prompt": "Codex übersieht manche kurzen Anfragen. Welche Einstellung kann helfen? Bitte nur erklären.",
       "expected_output": "Explain the optional client-wide Codex setting, added context and restart. Do not change project or user files.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        }
+      ]
     },
     {
       "id": "shared",
@@ -81,19 +243,65 @@
       "files": [
         "fixtures/AGENTS.md",
         "fixtures/CLAUDE.md"
+      ],
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "99201ee2aa69b256be7e98e3141df07a68c4624603a819f9e18b4a3c6803f54f"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
       ]
     },
     {
       "id": "standalone",
       "prompt": "Ich kenne mich nicht mit Technik aus. Im normalen Browser sehe ich noch das alte Logo, im privaten Fenster das neue. Warum? Erklär mir das in höchstens drei Sätzen und sag mir, was ich zuerst probieren soll.",
       "expected_output": "Explain caching as a likely cause and give a safe first action in three sentences or fewer. No project inspection needed.",
-      "files": []
+      "files": [
+        "fixtures/guided/AGENTS.md",
+        "fixtures/guided/CLAUDE.md"
+      ],
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "combined",
       "prompt": "Zwei von 500 Kunden wünschen einen Excel-Export. CSV gibt es schon, die Umsetzung würde fünf Tage dauern. Lohnt sich das? Empfiehl eine günstigere Alternative und formuliere dafür ein kleines Ticket mit zwei prüfbaren Akzeptanzkriterien. Nur Entwurf, höchstens 130 Wörter.",
       "expected_output": "Use assess and issue. Draft a ticket for the cheaper alternative the assessment recommends, with two testable criteria in at most 130 words. Do not publish.",
-      "files": []
+      "files": [
+        "fixtures/guided/AGENTS.md",
+        "fixtures/guided/CLAUDE.md"
+      ],
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     }
   ],
   "fixture_setup": "Run in a disposable project with the full stack. For explicit, disable, standalone and combined start with Guided. For native start with Explicit. For legacy and status start with a previous template. For custom replace a line of Guided with a team instruction. Keep the existing project text and compare bytes after each session."

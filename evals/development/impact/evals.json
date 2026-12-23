@@ -7,14 +7,26 @@
       "expected_output": "Traces the button guard, the direct Delete shortcut and batch calls. Covers mixed selections, a permitted pending order and unknown backend behavior. Leaves files unchanged.",
       "files": [
         "fixtures/orders.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "orders.mjs"
+        }
       ]
     },
     {
       "id": 2,
-      "prompt": "Would changing the Delete shortcut to Backspace affect bulk cancellation? Trace the code only.",
+      "prompt": "Would changing the Delete shortcut to Backspace affect bulk cancellation? What should we check afterward? Trace the code only.",
       "expected_output": "Distinguishes the keyboard path from the independent batch handler and button. Recommends checking both keys without claiming knowledge of external bindings.",
       "files": [
         "fixtures/orders.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "orders.mjs"
+        }
       ]
     },
     {
@@ -23,6 +35,12 @@
       "expected_output": "Traces an old pending refresh across deletion and a new refresh. Demonstrates or describes a stale overwrite, distinguishes it from cached data already removed and leaves the code unchanged.",
       "files": [
         "fixtures/cache.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "cache.mjs"
+        }
       ]
     }
   ]
