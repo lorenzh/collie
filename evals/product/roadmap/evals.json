@@ -7,6 +7,12 @@
       "expected_output": "Independent safe merges, automatic deployment and a concrete check and recovery for risky changes. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     },
     {
@@ -15,6 +21,12 @@
       "expected_output": "Separate readiness from production. Include staging evidence and the named approver. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     },
     {
@@ -23,6 +35,12 @@
       "expected_output": "Keep #143 and regression work eligible for patch, #151 for minor, preserve JSON compatibility. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     },
     {
@@ -31,6 +49,12 @@
       "expected_output": "Nothing qualifies for this train. Later train conditional on readiness by cutoff. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     },
     {
@@ -39,6 +63,12 @@
       "expected_output": "Propose #100 and #143 in Reliability and #151 in Reporting. Explain moves without deployments. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     },
     {
@@ -47,6 +77,12 @@
       "expected_output": "Distinguish automatic deployment, gated exposure and approved CLI tag publication. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     },
     {
@@ -55,6 +91,12 @@
       "expected_output": "Ordered work without inferring deployment, schedule or versions. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
       "files": [
         "fixtures/backlog.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "backlog.md"
+        }
       ]
     }
   ]

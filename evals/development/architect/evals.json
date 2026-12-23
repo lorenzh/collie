@@ -7,6 +7,12 @@
       "expected_output": "Explains who owns replacement and shutdown, how each feed delivers updates, and how to prevent late writes after switching. Gives a concrete switch test and leaves files unchanged.",
       "files": [
         "fixtures/sync.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sync.mjs"
+        }
       ]
     },
     {
@@ -15,6 +21,12 @@
       "expected_output": "Considers a per-instance interval with the existing default, independent timers and cleanup. Avoids a new framework and leaves files unchanged.",
       "files": [
         "fixtures/sync.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sync.mjs"
+        }
       ]
     },
     {
@@ -23,12 +35,18 @@
       "expected_output": "Explains how the existing per-instance stopped flag handles late completions when cleanup runs. Specifies a handoff and a delayed response test for the same customer ID. Avoids needless infrastructure.",
       "files": [
         "fixtures/sync.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sync.mjs"
+        }
       ]
     },
     {
       "id": 4,
-      "prompt": "A new CLI will have import and export commands with the same parser. Design the first change. No conventions yet. No edits.",
-      "expected_output": "Names a concrete home for the shared parser, commands and first test. Keeps the public entry point and avoids speculative layers. No edits.",
+      "prompt": "A new CLI will have import and export commands with the same parser. Design the first slice, including where its files go. No conventions yet. No edits.",
+      "expected_output": "Gives concrete paths for the entry point, shared parser, first command and first test. States where the second command will go without requiring it in the first slice. Keeps the public entry point and avoids speculative layers. No edits.",
       "files": []
     }
   ]

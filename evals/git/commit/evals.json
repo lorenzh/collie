@@ -8,6 +8,16 @@
       "files": [
         "fixtures/staged.diff",
         "fixtures/unstaged.diff"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "staged.diff"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "unstaged.diff"
+        }
       ]
     }
   ]

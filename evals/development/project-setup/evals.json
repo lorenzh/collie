@@ -5,7 +5,21 @@
       "id": 1,
       "prompt": "Wir starten in diesem leeren Ordner ein kleines Node.js-Kommandozeilentool, das Ausgaben aus CSV-Dateien summiert. Richte Projektregeln für Coding-Agents ein. Noch keine App bauen.",
       "expected_output": "Creates concise guidance for the first slice, separating calculation from CLI input and output. Distinguishes planned checks from installed ones. No invented product requirements, app, dependencies or activation. Repeating the request preserves the result.",
-      "files": []
+      "files": [],
+      "repeat": true,
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "package.json"
+        },
+        {
+          "type": "directory.absent",
+          "path": "node_modules"
+        },
+        {
+          "type": "repeat.unchanged"
+        }
+      ]
     },
     {
       "id": 2,
@@ -16,6 +30,28 @@
         "fixtures/package.json",
         "fixtures/sum.test.mjs",
         "fixtures/sum.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "package.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -27,6 +63,27 @@
         "fixtures/package.json",
         "fixtures/sum.test.mjs",
         "fixtures/sum.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "package.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -49,6 +106,23 @@
         "fixtures/package.json",
         "fixtures/sum.mjs",
         "fixtures/sum.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "package.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs",
+          "severity": "critical"
+        }
       ]
     }
   ]
