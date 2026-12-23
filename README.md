@@ -187,6 +187,12 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 
 Run `npm run validate` and `npm test` with Node 24. See [contributor instructions](AGENTS.md), [releases](RELEASING.md), [implementation benchmarks](evals/development/collie/benchmark/final/README.md) and [open design tasks](evals/development/collie/benchmark/open/README.md).
 
+### Preview evaluation coverage
+
+[Skill checks](https://github.com/lorenzh/collie/actions/workflows/checks.yml) uses the [Basset Action](https://github.com/lorenzh/basset-action) to plan Claude and Codex evaluations. Pull requests cover affected cases. Pushes to main and manual runs cover the full catalog. Download `skill-report` and open `plan.html` or inspect `plan.json`.
+
+A plan can be empty for documentation changes. Planning uses no model credentials or quota. Only a live evaluation can show how an agent behaves.
+
 ## License
 
 [MIT](LICENSE)
