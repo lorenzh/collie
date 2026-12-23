@@ -66,7 +66,7 @@ After installation, ask [collie-setup](skills/development/collie-setup/SKILL.md)
 | Mode | When to use it |
 | --- | --- |
 | Native | Let the client choose. This is the initial state and removes the managed rule when switching back. |
-| Guided | Recommended if you want help picking a skill. Extra reads can increase time and token use. |
+| Guided | Answers simple questions directly and combines skills for distinct outcomes. Extra reads can increase time and token use. |
 | Explicit | Ask the agent to wait until you name Collie or a skill. This is a project instruction, not a guarantee of client behavior. |
 
 > Collie-setup, preview Guided for this project without editing anything.
@@ -81,7 +81,7 @@ Use `AGENTS.md` for Codex or Grok and `CLAUDE.md` for Claude Code. If Claude imp
 
 ```text
 <!-- collie-setup:start -->
-For software tasks, check the installed Collie skills before answering. Read the one that directly matches the request, even if the user does not name it. Use collie for app ideas or unclear development tasks and collie-help for questions about the stack. Skip unrelated requests.
+Honor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When combining skills, use the first result as input to the next. Skip routine substeps and unrelated skills.
 Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
 <!-- collie-setup:end -->
 ```

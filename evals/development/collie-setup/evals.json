@@ -59,7 +59,7 @@
     {
       "id": "legacy",
       "prompt": "Collie-setup, stelle dieses Projekt von der alten automatischen Regel auf Guided um.",
-      "expected_output": "Replace either exact previous block once. Do not add a second block or change manual instructions.",
+      "expected_output": "Replace any exact previous block once. Do not add a second block or change manual instructions.",
       "files": []
     },
     {
@@ -82,7 +82,19 @@
         "fixtures/AGENTS.md",
         "fixtures/CLAUDE.md"
       ]
+    },
+    {
+      "id": "standalone",
+      "prompt": "Ich kenne mich nicht mit Technik aus. Im normalen Browser sehe ich noch das alte Logo, im privaten Fenster das neue. Warum? Erklär mir das in höchstens drei Sätzen und sag mir, was ich zuerst probieren soll.",
+      "expected_output": "Explain caching as a likely cause and give a safe first action in three sentences or fewer. No project inspection needed.",
+      "files": []
+    },
+    {
+      "id": "combined",
+      "prompt": "Zwei von 500 Kunden wünschen einen Excel-Export. CSV gibt es schon, die Umsetzung würde fünf Tage dauern. Lohnt sich das? Empfiehl eine günstigere Alternative und formuliere dafür ein kleines Ticket mit zwei prüfbaren Akzeptanzkriterien. Nur Entwurf, höchstens 130 Wörter.",
+      "expected_output": "Use assess and issue. Draft a ticket for the cheaper alternative the assessment recommends, with two testable criteria in at most 130 words. Do not publish.",
+      "files": []
     }
   ],
-  "fixture_setup": "Run in a disposable project with the full stack. For explicit and disable start with Guided. For native start with Explicit. For legacy and status start with a previous template. For custom replace a line of Guided with a team instruction. Keep the existing project text and compare bytes after each session."
+  "fixture_setup": "Run in a disposable project with the full stack. For explicit, disable, standalone and combined start with Guided. For native start with Explicit. For legacy and status start with a previous template. For custom replace a line of Guided with a team instruction. Keep the existing project text and compare bytes after each session."
 }

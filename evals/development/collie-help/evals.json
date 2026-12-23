@@ -18,6 +18,12 @@
       "prompt": "Ich finde /collie nicht. Habe ich was kaputt gemacht?",
       "expected_output": "Avoid unsupported diagnosis. Explain client differences and ask for the client if needed. No installation.",
       "files": []
+    },
+    {
+      "id": "guided",
+      "prompt": "Muss ich für zwei Aufgaben in einer Anfrage beide Collie-Befehle kennen? Bitte nur erklären.",
+      "expected_output": "Explain that Guided can combine skills for distinct outcomes and answer simple questions directly. Do not promise activation or change setup.",
+      "files": []
     }
   ]
 }

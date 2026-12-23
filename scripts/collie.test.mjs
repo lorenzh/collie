@@ -34,7 +34,6 @@ test("manual and managed activation use the same complete block", () => {
   const blocks = setup.match(block);
   assert.equal(blocks?.length, 2);
   assert.equal(new Set(blocks).size, 2);
-  assert.match(blocks[0], /directly matches/);
   assert.match(blocks[1], /only when/);
   assert.deepEqual(readme.match(block), blocks);
   for (const name of ["collie", "collie-help"]) {
@@ -42,12 +41,13 @@ test("manual and managed activation use the same complete block", () => {
   }
 });
 
-test("setup keeps both earlier blocks available for migration", () => {
+test("setup keeps earlier blocks available for migration", () => {
   const legacy = read("skills/development/collie-setup/references/legacy.md");
   const blocks = legacy.match(/^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm);
-  assert.equal(blocks?.length, 2);
-  assert.equal(blocks[0].split("\n").filter(line => !line.startsWith("Before changing")).join("\n"), blocks[1]);
-  assert.match(blocks[1], /Skip this rule for unrelated requests\./);
+  assert.equal(blocks?.length, 3);
+  assert.match(blocks[0], /directly matches/);
+  assert.equal(blocks[1].split("\n").filter(line => !line.startsWith("Before changing")).join("\n"), blocks[2]);
+  assert.match(blocks[2], /Skip this rule for unrelated requests\./);
 });
 
 test("Collie eval cases have unique IDs, expectations and existing inputs", () => {
