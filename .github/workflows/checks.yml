@@ -36,7 +36,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: lorenzh/basset-action@68d3dd9326fad5ee5fe204ec005440f16893c858 # v0.1.2
+      - uses: lorenzh/basset-action@f2d9b319f4fc654d857b7d785d115df2a68de2e5 # v0.2.1
         id: basset
         with:
           scope: ${{ github.event_name == 'pull_request' && 'affected' || 'all' }}
