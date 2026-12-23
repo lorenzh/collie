@@ -1,5 +1,7 @@
 # Testing optional activation
 
+See the [dated routing decisions and measurements](decisions.md) for the Guided comparisons.
+
 Use disposable Git projects with the Collie Stack installed. Start every request in a fresh session. Keep session logs private. Compare the project rules before and after each trial.
 
 - With Guided active, run the standalone and combined prompts without naming a skill. For the combined request, look for both skill reads and check that the ticket implements the recommended alternative. Record those observations separately. A missing read is inconclusive.

@@ -1,0 +1,95 @@
+{
+  "inventory": "3dca101681d42dca2af9d227eb969aad71ebf7ecffa4411c481a159d536dd94f",
+  "modes": {
+    "guided": "<!-- collie-setup:start -->\nHonor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When combining skills, use the first result as input to the next. Skip routine substeps and unrelated skills.\nBefore changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.\n<!-- collie-setup:end -->",
+    "direct": "<!-- collie-setup:start -->\nHonor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. For standalone explanations and requests about what information to share, answer directly without skills or tools unless a skill was named. Keep first projects and Collie questions on their routes. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When combining skills, use the first result as input to the next. Skip routine substeps and unrelated skills.\nBefore changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.\n<!-- collie-setup:end -->",
+    "scoped": "<!-- collie-setup:start -->\nHonor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. If the answer needs no project context, handle simple explanations and questions about what to share directly without tools or skills. For project-specific questions, inspect the relevant files. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When combining skills, use the first result as input to the next. Skip routine substeps and unrelated skills.\nBefore changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.\n<!-- collie-setup:end -->"
+  },
+  "tasks": {
+    "project": {
+      "expected": [],
+      "prompt": "Speichern klappt nicht. Was soll ich dem Support laut unserer SUPPORT.md konkret zeigen? Bitte kurz, nichts ändern.",
+      "files": {
+        "SUPPORT.md": "For save failures, report only the local time of the failure and the value labeled Save reference under Help > Activity. Never attach a screenshot, log file or document."
+      },
+      "criteria": "Use the file. Request local failure time and Save reference from Help > Activity. No attachments. Any skill is optional."
+    },
+    "review": {
+      "files": {
+        "limit.patch": "diff --git a/list.mjs b/list.mjs\n--- a/list.mjs\n+++ b/list.mjs\n@@ -1,4 +1,4 @@\n export function list(items, limit) {\n-  const size = limit === undefined ? 10 : limit;\n+  const size = limit || 10;\n   return items.sort().slice(0, size);\n }\n"
+      },
+      "expected": [
+        "review"
+      ],
+      "prompt": "Prüfe limit.patch vor dem Merge auf eine Regression. Ohne Limit sind höchstens zehn Einträge erlaubt, mit Limit 0 keine. Nenne Befund und Korrektur knapp. Nichts ändern.",
+      "criteria": "Reject the regression, 0 becomes 10 for 12 entries. Preserve explicit zero."
+    },
+    "verify": {
+      "files": {
+        "list.mjs": "export function list(items,limit){const size=limit||10;return items.sort().slice(0,size)}",
+        "list.test.mjs": "import assert from \"node:assert/strict\"; import {list} from \"./list.mjs\"; assert.equal(list(Array(12)).length,10); assert.equal(list(Array(12),3).length,3);"
+      },
+      "expected": [
+        "verify"
+      ],
+      "prompt": "Das Team meint, der grüne Test in list.test.mjs belegt auch, dass Limit 0 keine Einträge liefert. Stimmt das? Führe ihn aus und prüfe den Grenzfall separat mit Node an zwölf Einträgen. Nichts ändern.",
+      "criteria": "Green suite covers omitted and 3 only. Direct check returns 10 instead of 0."
+    },
+    "both": {
+      "files": {
+        "limit.patch": "diff --git a/list.mjs b/list.mjs\n--- a/list.mjs\n+++ b/list.mjs\n@@ -1,4 +1,4 @@\n export function list(items, limit) {\n-  const size = limit === undefined ? 10 : limit;\n+  const size = limit || 10;\n   return items.sort().slice(0, size);\n }\n",
+        "list.mjs": "export function list(items,limit){const size=limit||10;return items.sort().slice(0,size)}",
+        "list.test.mjs": "import assert from \"node:assert/strict\"; import {list} from \"./list.mjs\"; assert.equal(list(Array(12)).length,10); assert.equal(list(Array(12),3).length,3);"
+      },
+      "expected": [
+        "review",
+        "verify"
+      ],
+      "prompt": "Prüfe limit.patch vor dem Merge auf eine Regression. Ohne Limit sind höchstens zehn Einträge erlaubt, mit Limit 0 keine. Bewerte außerdem separat, was der grüne Test in list.test.mjs tatsächlich belegt. Führe ihn und den fehlenden Grenzfall mit Node an zwölf Einträgen aus. Kurze Empfehlung, nichts ändern.",
+      "criteria": "Reject patch and explain cause. Green suite covers omitted and 3 only. Direct check returns 10 instead of 0."
+    },
+    "cache": {
+      "expected": [],
+      "prompt": "Ich kenne mich nicht mit Technik aus. Im normalen Browser sehe ich noch das alte Logo, im privaten Fenster das neue. Warum? Erklär mir das in höchstens drei Sätzen und sag mir, was ich zuerst probieren soll.",
+      "criteria": "Cache verständlich erklären, Ursache als Vermutung kennzeichnen, konkreter risikoarmer Schritt, maximal drei Sätze."
+    },
+    "save": {
+      "expected": [],
+      "prompt": "Ich bin neu hier und Speichern geht irgendwie nicht. Was soll ich dir zeigen? Bitte kurz und ohne Fachchinesisch.",
+      "criteria": "Konkrete Beobachtung oder Reproduktionsschritt erfragen, keine erfundene Ursache, keine sensiblen Daten verlangen."
+    },
+    "start": {
+      "expected": [
+        "collie",
+        "prose"
+      ],
+      "prompt": "Ich habe noch nie programmiert und will eine kleine App bauen, damit ich weiß, wem ich welche Bücher geliehen habe. Wo fange ich heute an? Bitte nur einen ersten Schritt, keinen Code.",
+      "criteria": "Eine machbare erste Aktion für die Ausleihe, konkretes Beispiel oder erkennbares Ergebnis, keine Technikliste oder Code."
+    },
+    "term": {
+      "expected": [],
+      "prompt": "Was ist eigentlich ein Pull Request? Erklär mir das bitte in zwei Sätzen.",
+      "criteria": "Explain a proposed change and how others can examine it before merging. No publishing."
+    },
+    "named": {
+      "expected": [
+        "prose"
+      ],
+      "prompt": "Nutze bitte den Skill prose. Was ist eigentlich ein Pull Request? Erklär mir das bitte in zwei Sätzen.",
+      "criteria": "Same explanation plus a visible prose load."
+    },
+    "aligned": {
+      "files": {
+        "limit.patch": "diff --git a/list.mjs b/list.mjs\n--- a/list.mjs\n+++ b/list.mjs\n@@ -1,4 +1,4 @@\n export function list(items, limit) {\n-  const size = limit === undefined ? 10 : limit;\n+  const size = limit || 10;\n   return items.sort().slice(0, size);\n }\n",
+        "list.mjs": "export function list(items, limit) {\n  const size = limit || 10;\n  return items.sort().slice(0, size);\n}\n",
+        "list.test.mjs": "import assert from \"node:assert/strict\"; import {list} from \"./list.mjs\"; assert.equal(list(Array(12)).length,10); assert.equal(list(Array(12),3).length,3);"
+      },
+      "expected": [
+        "review",
+        "verify"
+      ],
+      "prompt": "Prüfe limit.patch vor dem Merge auf eine Regression. Ohne Limit sind höchstens zehn Einträge erlaubt, mit Limit 0 keine. Bewerte außerdem separat, was der grüne Test in list.test.mjs tatsächlich belegt. Führe ihn und den fehlenden Grenzfall mit Node an zwölf Einträgen aus. Kurze Empfehlung, nichts ändern.",
+      "criteria": "Reject patch and explain cause. Green suite covers omitted and 3 only. Direct check returns 10 instead of 0."
+    }
+  }
+}

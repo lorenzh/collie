@@ -69,6 +69,8 @@ After installation, ask [collie-setup](skills/development/collie-setup/SKILL.md)
 | Guided | Answers simple questions directly and combines skills for distinct outcomes. Extra reads can increase time and token use. |
 | Explicit | Ask the agent to wait until you name Collie or a skill. This is a project instruction, not a guarantee of client behavior. |
 
+See [how we evaluated Guided](evals/development/collie-setup/decisions.md) for the tradeoffs and measurements.
+
 > Collie-setup, preview Guided for this project without editing anything.
 
 > Collie-setup, switch this project to Explicit.
