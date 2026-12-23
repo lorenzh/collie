@@ -21,7 +21,7 @@ Record which worktrees existed before starting. Use the project's [custom comman
 
 Use `git worktree add -b <branch> <wt> <base-commit>` for a new branch. Check that the worktree is listed in the intended repository, shares its common Git directory and has the expected branch and starting commit. Record the path, branch and owner for cleanup.
 
-[Prepare dependencies and local files](references/dependencies.md) inside the worktree. Keep credentials private. Check a relevant baseline before editing and distinguish existing failures. For disk pressure use [disk recovery](references/disk.md).
+[Prepare dependencies and local files](references/dependencies.md) inside the worktree. Keep credentials private. Check a relevant baseline before editing and distinguish existing failures. For disk pressure with unknown worktree ownership or purpose, give only read-only inventory commands and ask which checkout can be discarded. Explain in words how to check for unpushed work and local files, then remove a confirmed checkout through Git without force. Withhold removal commands until the target is confirmed. For recovery use [disk recovery](references/disk.md).
 
 ## Finish after a push
 

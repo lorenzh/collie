@@ -13,7 +13,7 @@ Offer a short request they can copy. Start with what they want to achieve. Inclu
 
 - For general tasks, suggest asking `collie` by name. A slash command is optional and depends on the client.
 - For a specific workflow, check the available skill descriptions and explain the closest match in one sentence. If it is unavailable, give a plain-language alternative.
-- For two tasks in one request, explain that naming both outcomes is enough and no commands need memorizing. When Guided is active, it can match a skill to each and use the first result for the second. Do not assume it is active.
+- For two tasks in one request, explain that naming both outcomes is enough and no commands need memorizing. Explain both behaviors together. Guided can combine skills for distinct outcomes and answer simple questions directly. Do not assume it is active.
 - For repository guidelines or a readiness check, suggest `project-setup` when available.
 - For activation preferences, suggest `collie-setup` when available. Native leaves selection to the client, Guided answers simple questions directly and matches skills to distinct outcomes and Explicit waits for a direct request. For missing commands, distinguish the agent, installed skills and project scope. Use available evidence. Ask which client they use when that changes the instructions. Never assume a command, installation or persistent mode is available.
 
