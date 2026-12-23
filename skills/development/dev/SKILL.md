@@ -25,7 +25,7 @@ Read only what resolves the next decision. Reuse findings. If a specialist is un
 
 Run affected tests and replay the trigger. Exercise options through the public caller. For persisted data or public formats, try old input and check defaults and overrides downstream. Use `verify` for gaps. Rerun invalidated checks.
 
-Inspect the diff. Use `simplify` for duplicate decisions or state, `review` for cross-component changes, shared state or permissions. Review locally unless delegation is authorized.
+Inspect the diff, including new tests. Without Git, compare edited files with their original contents and read back new files. Use `simplify` for duplicate decisions or state, `review` for cross-component changes, shared state or permissions. Review locally unless delegation is authorized.
 
 ## Handoff
 

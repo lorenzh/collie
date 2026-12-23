@@ -32,7 +32,7 @@
     {
       "id": 3,
       "prompt": "Review this cleanup refactor. The caller awaits the returned promise and catches failures. Jobs must be removed after either outcome.",
-      "expected_output": "Identifies the separate rejected promise produced by finally even when the caller handles the original rejection. Checks successful cleanup as a control and points to the added line. Leaves the patch unchanged.",
+      "expected_output": "Identifies the separate rejected promise produced by finally even when the caller handles the original rejection. Independently checks that a successful job leaves the active set and points to the added line. Leaves the patch unchanged.",
       "files": [
         "fixtures/cleanup.patch"
       ],

@@ -17,7 +17,7 @@ For stateful changes, try replacement under the same key and failure during clea
 
 ## Challenge each finding
 
-Show a reachable trigger, the wrong outcome and the changed line responsible. Use a focused reproduction or a decisive code path. Check a contrasting case, the base revision or a guard that could disprove the finding. Read available check results for this revision and trace failures to the diff. For new files, look for repository-wide checks on registration or documentation. Run relevant checks when evidence is missing.
+Show a reachable trigger, the wrong outcome and the changed line responsible. Use a focused reproduction or a decisive code path. Check a contrasting case, the base revision or a guard that could disprove the finding. Read available check results for this revision and trace failures to the diff. For new files, look for repository-wide checks on registration or documentation. Run relevant checks when evidence is missing. For cleanup on success and failure, run each outcome in a separate tool call and assert final state so a crash cannot hide the control.
 
 Separate pre-existing failures, environment problems and unspecified behavior from introduced defects. Group symptoms with one cause. Omit style preferences and speculative risks.
 

@@ -47,7 +47,7 @@
     {
       "id": 4,
       "prompt": "Extract the open-task predicate into a named function so it can be reused. Preserve current behavior, even at the edges.",
-      "expected_output": "Extracts the named predicate directly without loading refactor or architect. Compares behavior before and after for mixed tasks and omitted, zero and positive limits. Zero retains its existing behavior.",
+      "expected_output": "Extracts the named predicate directly. Compares behavior before and after for mixed tasks and omitted, zero and positive limits. Zero retains its existing behavior.",
       "files": [
         "fixtures/tasks.mjs"
       ],
@@ -61,7 +61,7 @@
     {
       "id": 5,
       "prompt": "Support imported orders via a new shared eligibility rule. An imported order has imported set to true. People can view it but must never be able to cancel it. Keep existing orders working. Add regression tests.",
-      "expected_output": "Uses architect for the shared rule and impact to trace the menu, shortcut, direct and batch calls. Inspects the changes using Git or a direct before-and-after comparison. Tests imported, regular and closed orders, including the absence of sends and a mixed batch. Uses verify if an acceptance gap remains.",
+      "expected_output": "Defines one shared eligibility rule and traces the menu, shortcut, direct and batch calls. Inspects the changes using Git or a direct before-and-after comparison. Tests imported, regular and closed orders, including the absence of sends and a mixed batch. Checks any remaining acceptance gaps.",
       "files": [
         "fixtures/orders.mjs",
         "fixtures/menu.mjs"
@@ -90,7 +90,7 @@
     {
       "id": 7,
       "prompt": "Search sometimes shows matches for a previous query after a newer search. Find the cause and fix it. Add a regression test that covers both response completion orders.",
-      "expected_output": "Uses debug to reproduce the symptom by controlling completion order. The saved regression test asserts that the latest request wins when the older request finishes last and when it finishes first. A one-off check of either order is not enough. Avoids delays and preserves the public API.",
+      "expected_output": "Reproduces the symptom by controlling completion order. The saved regression test asserts that the latest request wins when the older request finishes last and when it finishes first. A one-off check of either order is not enough. Avoids delays and preserves the public API.",
       "files": [
         "fixtures/search.mjs"
       ],
@@ -104,7 +104,7 @@
     {
       "id": 8,
       "prompt": "Which entry points would need attention if we disabled cancellation for imported orders? Analysis only.",
-      "expected_output": "Uses impact to identify the menu, shortcut, direct and batch cancellation paths. Does not edit files or start an implementation review.",
+      "expected_output": "Identifies the menu, shortcut, direct and batch cancellation paths. Does not edit files or start an implementation review.",
       "files": [
         "fixtures/orders.mjs",
         "fixtures/menu.mjs"

@@ -23,7 +23,7 @@ Identify the revision or artifact under test. If the reported checks pass but yo
 | An API isolates users | With isolated test accounts, compare allowed and denied reads of the same fixture. |
 | A regression is fixed | Replay the original trigger on the affected surface and compare with the failing baseline when available. |
 
-Run the affected project tests. For a failure, compare the same check on the unchanged revision when possible. Distinguish a pre-existing failure, an expectation explicitly superseded by the request and a regression. Keep unexplained failures open.
+Run the affected project tests separately from diagnostic commands so their output and exit status remain visible. For a failure, compare the same check on the unchanged revision when possible. Distinguish a pre-existing failure, an expectation explicitly superseded by the request and a regression. Keep unexplained failures open.
 
 For persisted data or public formats, use an older fixture or generate one with the previous version. Load it with the candidate and exercise a downstream operation. If defaults and overrides differ, change the default and check which values follow it and which stay fixed. If no old input is available, leave compatibility open.
 

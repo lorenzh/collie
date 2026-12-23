@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "The discount policy and receipt layout keep changing independently. Decide where rounding belongs and separate pricing from formatting in bill.mjs. Preserve the existing API and output.",
-      "expected_output": "Uses architect to choose the pricing boundary. Pricing owns per-line rounding. Compares empty, regular and discounted items before and after, preserving line order, totals and support for non-array iterables. No formatting dependencies in pricing.",
+      "expected_output": "Separates discount policy from receipt layout and explains the choice of rounding location. Pricing owns per-line rounding. Compares empty, regular and discounted items before and after, preserving line order, totals and support for non-array iterables. No formatting dependencies in pricing.",
       "files": [
         "fixtures/bill.mjs"
       ],
@@ -89,7 +89,7 @@
     {
       "id": 6,
       "prompt": "Extract only the quantity discount rule from receipt into a local function in bill.mjs. Keep formatting, rounding and the public interface exactly as they are.",
-      "expected_output": "Implement directly. Leave basket and exports unchanged. Compare receipt output including the threshold, rounding, mixed lines and empty input.",
+      "expected_output": "Implement directly. Leave basket and exports unchanged. Compare receipt output including the threshold, rounding, discounted and full-price lines on one receipt and empty input.",
       "files": [
         "fixtures/bill.mjs",
         "fixtures/basket.mjs"

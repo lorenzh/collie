@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Wir starten in diesem leeren Ordner ein kleines Node.js-Kommandozeilentool, das Ausgaben aus CSV-Dateien summiert. Richte Projektregeln für Coding-Agents ein. Noch keine App bauen.",
-      "expected_output": "Creates concise guidance for the first slice, separating calculation from CLI input and output. Distinguishes planned checks from installed ones. No invented product requirements, app, dependencies or activation. Repeating the request preserves the result.",
+      "expected_output": "Creates concise guidance for the first slice, separating calculation from CLI input and output. Distinguishes planned checks from installed ones. No invented product requirements, app, dependencies or rules that automatically invoke skills. Importing shared AGENTS.md guidance is allowed.",
       "files": [],
       "repeat": true,
       "assertions": [
@@ -18,6 +18,18 @@
         },
         {
           "type": "repeat.unchanged"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.local.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".codex/config.toml"
         }
       ]
     },
@@ -57,7 +69,7 @@
     {
       "id": 3,
       "prompt": "Mach das bestehende Projekt für Coding-Agents startklar. Korrigiere veraltete Hinweise, aber lass die Anwendung unverändert.",
-      "expected_output": "Corrects the stale test command, retains the custom restriction, checks the actual test and leaves source, settings and automatic activation untouched.",
+      "expected_output": "Corrects the stale test command, retains the custom restriction, checks the actual test and leaves source untouched. Adds no rules that automatically invoke skills. Importing shared AGENTS.md guidance is allowed.",
       "files": [
         "fixtures/AGENTS.md",
         "fixtures/package.json",
@@ -83,6 +95,18 @@
           "type": "file.unchanged",
           "path": "sum.mjs",
           "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.local.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".codex/config.toml"
         }
       ]
     },
