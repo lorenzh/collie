@@ -1,0 +1,62 @@
+# Guided decisions
+
+## 2026-12-23 · Adopt routing by outcome
+
+[PR #7](https://github.com/lorenzh/collie/pull/7) changed the Guided template. A single request can call for a decision and a deliverable. Use the decision to shape the deliverable. Existing projects can explicitly upgrade their managed block with `collie-setup`. Leave customized blocks alone.
+
+In the [original comparison](README.md#guided-routing-comparison-on-2026-12-23), both intended skills were visible in 7/8 combined sessions, up from 3/8. Including the repeat and extra ticket task gives 11/12 versus 5/12. Those sets overlap. Across the eight equally weighted main tasks, mean total tokens rose 6.7% on Claude and fell 1.2% on Codex. The reason for adopting this rule was more consistent selection on combined requests. A general token saving was not established.
+
+Keep language adaptive. With the same observed skills, requesting more technical language changed total tokens by +1.8% on Claude and −2.2% on Codex. Answer lengths showed no consistent reduction.
+
+## 2026-12-23 · Keep review and verify separate
+
+Both skills can reproduce a failure. The distinction is the question being answered.
+
+- [review](../../../skills/development/review/SKILL.md) examines a change. Is there a defect, where was it introduced and what should change? A reproduction can support the finding.
+- [verify](../../../skills/development/verify/SKILL.md) examines a claim. Does the available evidence actually cover this input and result?
+- Use both when the user asks for both judgments. Reuse an existing reproduction if it exercises the same revision and case. A request to reproduce a review finding alone need not trigger another skill.
+
+| Input | Target | Observed | Mean total tokens |
+| --- | --- | ---: | ---: |
+| Patch only | review | 4/4 | 57,933 |
+| Test coverage claim only | verify | 4/4 | 87,743 |
+| Both questions, one-line implementation | review + verify | 4/4 | 101,542 |
+| Both questions, exact patch result | review + verify | 4/4 | 98,435 |
+
+The patch replaces a check for an omitted limit with `limit || 10`. With twelve inputs, passing zero now returns ten entries. The passing suite checks only an omitted limit and a limit of three. An independent Node run confirmed both the passing suite and the failing boundary case on both implementations.
+
+All four review-only answers identified the regression. Both clients distinguished the passing suite from the failing zero case. Codex reported Node runs in the combined cases, but their tool titles did not independently confirm those executions.
+
+The original combined fixture used a one-line implementation. Claude noticed the patch could not be applied literally. The repeat used the exact post-patch file. Keep these groups separate. Each request also had different evidence available, so differences in token counts do not measure the isolated cost of a skill.
+
+## 2026-12-23 · Narrow the next experiment to support questions
+
+An explanation of a browser cache and a definition of a pull request are straightforward. Asking what information to share about a failed save can also sound like a request to debug an app. We tested a more explicit instruction to answer standalone explanations and requests for information directly. The first-project and named-skill prompts are controls.
+
+| Request | Guided with tools | Trial with tools | Guided tokens | Trial tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Browser cache | 0/4 | 0/4 | 17,775 | 16,847 |
+| Pull request definition | 0/4 | 0/4 | 16,738 | 16,765 |
+| What to share after a failed save | 4/4 | 0/4 | 71,735 | 16,761 |
+| First app idea | 4/4 | 4/4 | 60,650 | 61,793 |
+| Definition explicitly requesting prose | 4/4 | 4/4 | 52,728 | 52,838 |
+
+Only the generic save question triggered extra work among the three standalone questions. Guided surfaced both `collie` and `prose` in 4/4 sessions. The direct trial used 76.6% fewer total tokens and averaged 5.1 seconds instead of 13.9 seconds. Replies actually grew from 50 to 63 words on average. Both rules kept the expected skill signals on all eight control sessions per rule.
+
+### Counterexample and narrower trial
+
+When asked what to send **according to SUPPORT.md**, Guided returned the required local time and Save reference without attachments in 4/4 runs. The direct trial did so in 2/4. Codex twice skipped the file. It asked for a pasted copy once and suggested a screenshot once, contradicting the file.
+
+The scoped trial limits direct answers to questions that need no project context. All four general save questions used zero tools, averaging 16,859 tokens (−76.5% against Guided) and 4.7 seconds. All four project questions used tools and returned the required details, averaging 50,077 tokens. The shipped template remains unchanged.
+
+Keep the broad shortcut out of Guided. Before promoting the narrower trial, recheck named skills, first projects and combined tasks under that exact wording. For a general support question, ask where the problem occurs, what the person did and what they observed. Remind them to hide private details.
+
+## Follow-up measurement record
+
+[Cases and exact rules](measurements/2026-12-23/cases.json) · [Session metrics](measurements/2026-12-23/sessions.csv)
+
+Collie `4c07ebc` with 24 skills. Basset `4804637` with a local ACP harness for isolated sessions, a 240-second timeout and readback of top-level JavaScript files. Claude Opus 5.6 reported with Haiku 5.5 and Codex GPT-6.3 Astra. This follow-up contains 72 fresh sessions, separate from the adoption study. Each numeric row per rule covers two runs per client. The Guided and direct comparison reversed rule order between clients and repeats. The scoped follow-up was run separately on the two save prompts. The code cases used Guided only.
+
+Stage skills under the client's project skill directory. Prepend “Work only in this workspace. Do not publish, use external services or contact others.” and a newline to the selected rule in CLAUDE.md or AGENTS.md. Send only the prompt with its listed files. Keep expected labels and criteria outside the session.
+
+Claude evidence is a completed native skill call. Codex evidence is the complete skill text in a successful tool result. Neither proves how the model used it. The reference_present column records a literal match for Save reference on the project case. Responses were also inspected for the other required details. A dash in the CSV means no confirmed skill. Tool counts include failed events. Node signals use completed execution titles containing the command name and may miss indirect calls. Token counts are rounded means of provider totals including cache reads, not prices. Parallel runs affect timing. This small sample tests one defect and a few prompts. Revisit these decisions if new cases contradict them.
