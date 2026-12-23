@@ -44,7 +44,8 @@ test("manual and managed activation use the same complete block", () => {
 test("setup keeps earlier blocks available for migration", () => {
   const legacy = read("skills/development/collie-setup/references/legacy.md");
   const blocks = legacy.match(/^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm);
-  assert.equal(blocks?.length, 3);
+  assert.equal(blocks?.length, 4);
+  assert.match(blocks.shift(), /Honor named skills/);
   assert.match(blocks[0], /directly matches/);
   assert.equal(blocks[1].split("\n").filter(line => !line.startsWith("Before changing")).join("\n"), blocks[2]);
   assert.match(blocks[2], /Skip this rule for unrelated requests\./);
