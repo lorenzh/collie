@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "bin": { "add": "cli.mjs" },
+  "scripts": { "test": "node --test sum.test.mjs", "probe": "node probe.mjs" }
+}
