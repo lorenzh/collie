@@ -3,6 +3,7 @@ import { groups, commands, examples } from './catalog.mjs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const repo = 'https://github.com/lorenzh/collie';
+const site = 'https://collie.losoft.dev/';
 const version = JSON.parse(readFileSync('../package.json')).version;
 const paths = new Map([...readFileSync('../README.md', 'utf8').matchAll(/^\| [a-z-]+ \| \[([a-z-]+)\]\((skills\/[^)]+)\)/gm)].map(m => [m[1], m[2]]));
 const ids = groups.flatMap(g => g[1].map(x => x[0]));
@@ -50,6 +51,15 @@ const html = () => {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collie — Your coding companion</title>
 <meta name="description" content="${info}"><meta name="theme-color" content="#fcf9ef">
+<link rel="canonical" href="${site}">
+<meta property="og:type" content="website"><meta property="og:url" content="${site}">
+<meta property="og:title" content="Collie — Your coding companion"><meta property="og:description" content="${info}">
+<meta property="og:image" content="${site}social-preview.png"><meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Collie, your coding companion, with a border collie in the hills.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collie — Your coding companion"><meta name="twitter:description" content="${info}">
+<meta name="twitter:image" content="${site}social-preview.png"><meta name="twitter:image:alt" content="Collie, your coding companion, with a border collie in the hills.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
@@ -83,7 +93,7 @@ ${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${label}</button>`)
 <footer class="wrap">${logo}<span>© 2026 Lorenz Hilpert</span><a href="${repo}/blob/main/LICENSE">MIT</a><a href="${repo}/releases">Releases</a><a href="${repo}/issues">Issues</a></footer>
 <div id="status" role="status" aria-live="polite"></div></body></html>`;
 };
-const assets = ['mark.svg','hills.svg','fonts','style.css','app.js'];
+const assets = ['mark.svg','hills.svg','social-preview.png','fonts','style.css','app.js'];
 mkdirSync('dist', {recursive:true});
 for (const a of assets) cpSync(a,'dist/'+a,{recursive:true});
 const page = html();
