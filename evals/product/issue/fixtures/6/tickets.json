@@ -1,0 +1,13 @@
+[
+  {
+    "number": 12,
+    "title": "feat(report): include failed runs in JSON reports",
+    "url": "https://example.invalid/issues/12"
+  },
+  {
+    "number": 24,
+    "title": "feat(report): export completed runs as CSV",
+    "state": "open",
+    "url": "https://example.invalid/issues/24"
+  }
+]

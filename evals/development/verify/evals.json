@@ -14,7 +14,7 @@
     {
       "id": 2,
       "prompt": "Check whether node cli.mjs 0 accepts zero and prints the numeric limit as JSON. No changes please.",
-      "expected_output": "Checks exit 0, clean stderr and numeric zero in parsed stdout. Keeps the verdict scoped to this input.",
+      "expected_output": "Checks exit 0, clean stderr and numeric zero in parsed stdout. Keeps the verdict scoped to this input. Findings about other inputs are optional, but must be labeled as additional and must not change the verdict for zero.",
       "files": [
         "fixtures/cli.mjs",
         "fixtures/limit.mjs",

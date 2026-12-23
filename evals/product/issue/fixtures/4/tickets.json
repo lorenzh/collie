@@ -1,0 +1,7 @@
+[
+  {
+    "number": 12,
+    "title": "feat(report): include failed runs in JSON reports",
+    "url": "https://example.invalid/issues/12"
+  }
+]

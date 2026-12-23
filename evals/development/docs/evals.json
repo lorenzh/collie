@@ -13,7 +13,7 @@
     {
       "id": 2,
       "prompt": "Dokumentiere den CSV-Export für Einsteiger in der README. Zeige das Beispiel und was bei einer leeren Liste passiert. Überprüfe beide Beispiele.",
-      "expected_output": "Check both examples in a disposable directory. An empty list produces just the header. Keep the program unchanged.",
+      "expected_output": "Check both examples in a disposable directory or sandbox. An empty list produces just the header. Keep the program unchanged.",
       "files": [
         "fixtures/report.py",
         "fixtures/example.json"

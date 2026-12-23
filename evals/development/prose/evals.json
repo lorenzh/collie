@@ -12,7 +12,7 @@
     {
       "id": 2,
       "prompt": "Mein Browser zeigt noch das alte Logo. Wenn ich die gespeicherten Bilder lösche, sehe ich das neue. Wie kommt das?",
-      "expected_output": "In German, connect the old logo to a likely saved copy. Introduce the term Browser-Cache through that example and use it naturally. Avoid a glossary or an unsupported diagnosis. Keep it to one short paragraph without suggesting fixes.",
+      "expected_output": "In German, connect the old logo to a likely saved copy. Introduce the term Browser-Cache, or a synonym such as Cache or Zwischenspeicher, through that example and use it naturally. Avoid a glossary or an unsupported diagnosis. Keep it to one short paragraph without suggesting fixes.",
       "files": []
     },
     {

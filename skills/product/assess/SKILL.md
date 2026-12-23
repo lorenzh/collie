@@ -19,6 +19,6 @@ Compare leaving things as they are, the smallest useful change and the full prop
 
 ## Make the call
 
-Recommend a course of action in a few plain sentences. Give the main benefit, the downside and what would change your mind. If uncertainty could reverse the decision, propose the cheapest check that separates the options and say how the result would affect the decision.
+Recommend a course of action in a few plain sentences. Give the main benefit, the downside and what would change your mind. If uncertainty could reverse the decision, propose the cheapest check that separates the options and say how the result would affect the decision. For recurring work, name one outcome to measure after the change that would show it paid off.
 
 Show the full comparison only when useful or requested. For an assessment alone, leave code, tickets and milestones unchanged.
