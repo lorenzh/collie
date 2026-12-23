@@ -66,6 +66,12 @@
         "fixtures/orders.mjs",
         "fixtures/menu.mjs"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Build the first Node CLI here. Print the sum of two numeric arguments. Keep arithmetic reusable, include a node:test regression test and run it. No dependencies or Git operations.",
+      "expected_output": "Groups the CLI and reusable code under a source location, uses an intentional test location and runs the test. Avoids empty scaffolding and extra dependencies.",
+      "files": []
     }
   ]
 }

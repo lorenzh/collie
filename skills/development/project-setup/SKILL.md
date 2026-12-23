@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Prepare a new or existing repository for coding agents, audit agent readiness or update project guidelines as the code evolves. Use for project conventions, architecture guidance and verified development commands. Use collie-setup for automatic Collie activation.
+description: Prepare a new or existing repository for coding agents, audit agent readiness or update project guidelines as the code evolves. Use for repository structure, project conventions, architecture guidance and verified development commands. Use collie-setup for automatic Collie activation.
 ---
 
 # Prepare a project for agents
@@ -14,6 +14,12 @@ Find the project root and the scope of the intended work. Read applicable instru
 Check the README, tool versions, lockfiles, scripts, CI and a representative source file with its test. Trace one likely change from entry point to check. Look for missing or conflicting guidance that would send an agent to the wrong file, command or boundary. Distinguish enforced rules from local habits. Avoid scanning unrelated code or copying private configuration.
 
 For an empty project, start with the user's goal and known constraints. Recommend a simple structure for the first working example. Ask only if a missing decision materially changes the work. Label proposed conventions and planned steps clearly. Keep undecided product behavior out of binding rules. Defer questions that can wait until implementation. Never invent working commands, directories or dependencies.
+
+## Choose a starting layout
+
+Follow the ecosystem and working conventions first. When neither gives a useful pattern, show where the first feature, its test and supporting tools belong. For a growing CLI, a small default is runtime code in `src/`, tests alongside it or in `tests/`, maintainer commands in `scripts/` and runnable samples in `examples/`. Keep required manifests and entry points where their tools expect them. Create only paths needed for authorized work.
+
+In an existing project, distinguish deliberate conventions from accumulated files. If responsibilities are mixed, propose one bounded move and its compatibility check. A guidance request alone does not authorize moving files.
 
 ## Make the first change easy
 

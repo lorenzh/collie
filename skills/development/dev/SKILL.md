@@ -7,6 +7,8 @@ description: Implement a feature, fix a bug with a known cause, or trace how exi
 
 Check project instructions and nearby tests. Trace a real input from the public entry point to the decision. For explanations, show the decisive calls and value changes, then stop.
 
+Before adding files, check the framework and nearby examples. Without a clear convention, group runtime code, tests and tooling by purpose as they appear. Keep a single script simple. If the root already mixes unrelated roles, suggest a small cleanup separately and keep the feature focused.
+
 Before edits, respect worktree policy. Reuse an assigned checkout. Use `worktrees` for `worktrees.mode: always`, requested isolation or parallel writes. Leave the primary checkout untouched if required isolation fails.
 
 For a small local change with clear ownership, skip specialist skills unless a new risk appears or the user requests more. Reproduce, edit, check the public result and a nearby case, run affected tests and inspect the diff. Go straight to handoff.

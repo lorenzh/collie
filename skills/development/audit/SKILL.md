@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Assess an existing codebase for maintainability, project guidelines, conventions, architecture drift, test gaps and defensive security checks. Prioritize small refactorings without editing code. Use review for a diff and project-setup for agent readiness.
+description: Assess an existing codebase for maintainability, repository layout, project guidelines, conventions, architecture drift, test gaps and defensive security checks. Prioritize small refactorings without editing code. Use review for a diff and project-setup for agent readiness.
 ---
 
 # Audit existing code
@@ -12,6 +12,12 @@ Stay read-only. Identify the requested outcome, revision and scope. Read project
 Trace a likely change through a caller, the rule or state it depends on and a test. Look for independent reasons to edit the same module, decisions repeated across paths, dependencies that cross a project boundary and behavior that is hard to test in isolation. Use history, lint exceptions or file size to choose where to look. None proves a problem alone.
 
 Try to disprove each finding. Compare a second caller, look for intentional differences and check whether an existing test already protects the behavior. Run relevant non-destructive checks where possible. Separate observed results from suggested checks.
+
+## Check the layout
+
+In a project-wide audit, include a one-sentence verdict on the repository layout, even without written conventions. Cite actual paths. Can a contributor tell where runtime code, tests, tooling, examples and generated output belong? Check build inputs, test discovery, package contents and required entry points before judging the layout.
+
+When a growing root mixes runtime modules with tests and maintainer scripts, recommend a first grouping unless there is a good reason to keep them together. Count it within the finding limit. Show a small before-and-after path map for a proposed move. Name references to update and how to verify the move. Respect framework conventions, intentional colocation and small single-purpose projects. File count alone is weak evidence.
 
 ## Check the rules themselves
 

@@ -27,6 +27,27 @@
         "fixtures/labels.mjs",
         "fixtures/labels.test.mjs"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Audit this growing CLI before another contributor joins. How easy is it to locate, change and test a command? Read only.",
+      "expected_output": "Recognizes a mixed root without assuming a written policy. Maps runtime, tests and tooling to concrete paths. Identifies script paths, imports and the public CLI that must keep working. No edits.",
+      "files": [
+        "fixtures/package.json",
+        "fixtures/cli.mjs",
+        "fixtures/sum.mjs",
+        "fixtures/sum.test.mjs",
+        "fixtures/probe.mjs",
+        "fixtures/sample.json"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Audit this single calculator utility. Should we reorganize it? Read only.",
+      "expected_output": "Keeps the one-file tool simple. No mandatory folder tree, extra layers or writes.",
+      "files": [
+        "fixtures/sum.mjs"
+      ]
     }
   ]
 }

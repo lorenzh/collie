@@ -15,6 +15,8 @@ Ask what must change together and what should vary independently. Use a second c
 
 Compare the design with the smallest viable change to the existing structure. Add an abstraction only when it removes concrete complexity or supports a required variation. For example, putting retry logic in each client allows different recovery policies. Centralizing it can prevent nested retries when several layers handle the same failure. Decide from the actual failure modes and who controls the operation.
 
+When a design introduces modules, show where the first implementation and test fit in the repository. Follow existing boundaries or propose the smallest useful layout if none exists. Account for paths fixed by build tools and consumers.
+
 ## Make the design testable
 
 Sketch the smallest useful interface in the project's own vocabulary. Walk a normal operation and an awkward case through it. For stateful work, distinguish a logical identity from the instance currently responsible for it. Trace creation, replacement, cancellation and removal. Decide what happens if an old instance delivers a late event after its replacement takes over. Check that callers can distinguish valid states without inferring intent from incidental values.

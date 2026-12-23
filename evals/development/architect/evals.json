@@ -24,6 +24,12 @@
       "files": [
         "fixtures/sync.mjs"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "A new CLI will have import and export commands with the same parser. Design the first change. No conventions yet. No edits.",
+      "expected_output": "Names a concrete home for the shared parser, commands and first test. Keeps the public entry point and avoids speculative layers. No edits.",
+      "files": []
     }
   ]
 }
