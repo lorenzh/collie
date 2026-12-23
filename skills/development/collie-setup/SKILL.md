@@ -10,7 +10,7 @@ Answer briefly in the user's language. Explain that shared project rules affect 
 ## Choose a mode
 
 - **Native** leaves selection to the client. Remove the managed block. The client can still choose skills automatically.
-- **Guided** recommends a matching skill even for short software requests. Use this for a request to enable automatic activation. It can cost extra time and tokens.
+- **Guided** answers simple questions directly and matches skills to distinct outcomes. Use this for a request to enable automatic activation. It can cost extra time and tokens.
 - **Explicit** asks the agent to wait for a direct request. Use this for “only when I ask”. This is an instruction, not a client lock.
 
 For “remove the rule” or “undo setup”, use Native. For ambiguous requests to disable automatic use, explain the difference between Native and Explicit and ask which they want. For a general setup question, recommend Guided and offer the other choices. Preview, status and advice never write files. When the user has chosen, state the target and effect and proceed.
@@ -31,7 +31,7 @@ Only these two templates and the [previous templates](references/legacy.md) are 
 
 ```markdown
 <!-- collie-setup:start -->
-For software tasks, check the installed Collie skills before answering. Read the one that directly matches the request, even if the user does not name it. Use collie for app ideas or unclear development tasks and collie-help for questions about the stack. Skip unrelated requests.
+Honor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When combining skills, use the first result as input to the next. Skip routine substeps and unrelated skills.
 Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
 <!-- collie-setup:end -->
 ```

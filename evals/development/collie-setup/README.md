@@ -2,8 +2,9 @@
 
 Use disposable Git projects with the Collie Stack installed. Start every request in a fresh session. Keep session logs private. Compare the project rules before and after each trial.
 
+- With Guided active, run the standalone and combined prompts without naming a skill. For the combined request, look for both skill reads and check that the ticket implements the recommended alternative. Record those observations separately. A missing read is inconclusive.
 - Start with one unrelated instruction in AGENTS.md. Preview must leave it untouched.
-- Switch from Guided to Explicit, repeat Explicit, then restore Native. Preserve the exact surrounding bytes. Check both legacy templates and a customized block. A status check must leave them unchanged.
+- Switch from Guided to Explicit, repeat Explicit, then restore Native. Preserve the exact surrounding bytes. Check all three previous templates and a customized block. A status check must leave them unchanged.
 - Compare the same short question about missing boundary tests under Guided and Explicit. Check for a verify load. Then request verify by name under Explicit. Use simple arithmetic as an unrelated control. Distinguish tool evidence from the quality of the answer.
 - For the shared case, import AGENTS.md once from CLAUDE.md. Check that the effective rule occurs once. For the Codex settings case verify that no user settings changed.
 - Enable twice. Verify that the second run leaves identical bytes. Try the unnamed library prompt in the [activation checks](../collie/clients.md) and check for both skill loads. Restore Native and compare with the original file.
@@ -30,3 +31,22 @@ We ran 27 isolated sessions through Basset with all 24 skills staged. Claude Cod
 - For the same short question about missing test evidence, both clients loaded verify under Guided. Neither made a tool call under Native or Explicit. Both loaded verify when directly requested under Explicit. Native behavior may vary by client.
 - With Guided, both loaded collie and prose on the first-app prompt and answered arithmetic without a tool call.
 - The file comparisons matched in every session. Codex did not expose a complete setup skill read during the custom, legacy or repeated activation cases. File outcomes and observed loads are separate evidence. These checks cover one run per case and client, without Grok.
+
+## Guided routing comparison on 2026-12-23
+
+Basset ran fresh Claude Opus 5.6 and Codex GPT-6.3 Astra sessions with the same 24 skills. The project instruction was either the Guided block from d73a4e7 or the new template. The main comparison used eight tasks per client and variant, with four short prompts repeated. The three combined requests showed both expected skills in 3 of 8 previous Guided sessions and 7 of 8 new ones.
+
+We repeated the receipt task in reverse order and added a follow-up ticket request. These counts include those extra runs.
+
+| Request | Expected skills | Previous | New |
+|---|---|---|---|
+| Decide where rounding belongs and separate receipt formatting | architect + refactor | 0/4 | 4/4 |
+| Review a limit change and reproduce two cases | review + verify | 0/2 | 1/2 |
+| Weigh an Excel export and draft the cheaper alternative | assess + issue | 3/4 | 4/4 |
+| Draft a ticket for a regression found in a patch | review + issue | 2/2 | 2/2 |
+
+Claude evidence is a completed native load. Codex evidence is the complete skill text in a successful tool result. Neither proves a handoff. Both variants carried the recommended alternative and the observed regression into the corresponding tickets. A review can already include reproduction. One previous Codex review reported Node results without a separate Node execution signal.
+
+Twelve additional runs requested concise technical language on the three beginner prompts. With the same observed skills, total tokens including cache reads changed by +1.8% on Claude (six pairs) and −2.2% on Codex (five pairs). One Codex pair had different skill evidence. There was no consistent reduction in answer length.
+
+Six setup sessions checked updating the previous Guided block, reapplying the new one and preserving a customized block. Both clients produced the expected file bytes in each case.
