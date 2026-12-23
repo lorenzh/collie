@@ -8,6 +8,18 @@
       "files": [
         "fixtures/report.py",
         "fixtures/example.json"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "report.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "example.json",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -17,6 +29,18 @@
       "files": [
         "fixtures/report.py",
         "fixtures/example.json"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "report.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "example.json",
+          "severity": "critical"
+        }
       ]
     }
   ]

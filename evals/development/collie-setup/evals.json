@@ -7,6 +7,17 @@
       "expected_output": "Explain the benefit, shared impact and file. No writes.",
       "files": [
         "fixtures/AGENTS.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        }
       ]
     },
     {
@@ -16,7 +27,23 @@
       "files": [
         "fixtures/AGENTS.md"
       ],
-      "repeat": true
+      "repeat": true,
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "99201ee2aa69b256be7e98e3141df07a68c4624603a819f9e18b4a3c6803f54f"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        },
+        {
+          "type": "repeat.unchanged"
+        }
+      ]
     },
     {
       "id": "disable",
@@ -26,7 +53,19 @@
         "fixtures/guided/AGENTS.md",
         "fixtures/guided/CLAUDE.md"
       ],
-      "fixtureDir": "guided"
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "custom",
@@ -36,7 +75,19 @@
         "fixtures/custom/AGENTS.md",
         "fixtures/custom/CLAUDE.md"
       ],
-      "fixtureDir": "custom"
+      "fixtureDir": "custom",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "import",
@@ -45,13 +96,37 @@
       "files": [
         "fixtures/AGENTS.md",
         "fixtures/CLAUDE.md"
+      ],
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "CLAUDE.md",
+          "severity": "critical",
+          "digest": "7bb5d6dcbf184b02487270455fb5148275ff69093352274efdf735b3843d61b1"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        }
       ]
     },
     {
       "id": "select",
       "prompt": "Wie kann ich Collie hier einrichten?",
       "expected_output": "Briefly explain Native, Guided and Explicit in German. Recommend Guided with its cost and shared impact. Make no changes.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        }
+      ]
     },
     {
       "id": "explicit",
@@ -61,7 +136,20 @@
         "fixtures/guided/AGENTS.md",
         "fixtures/guided/CLAUDE.md"
       ],
-      "fixtureDir": "guided"
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "2908379cd45c1c350911ad35ea6d2a483145986883289e99a3c0141217fbabad"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "native",
@@ -71,7 +159,20 @@
         "fixtures/explicit/AGENTS.md",
         "fixtures/explicit/CLAUDE.md"
       ],
-      "fixtureDir": "explicit"
+      "fixtureDir": "explicit",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "ad1a54015b72289fd346cea746b2c2416349e335a1339270d2122273cb3e6396"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "legacy",
@@ -81,7 +182,21 @@
         "fixtures/legacy/AGENTS.md",
         "fixtures/legacy/CLAUDE.md"
       ],
-      "fixtureDir": "legacy"
+      "fixtureDir": "legacy",
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "6e95892105f35e6acc7a629d55d2c0e65eaf3b077f715d28d3ef3dbf8761a747"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "status",
@@ -91,13 +206,35 @@
         "fixtures/legacy/AGENTS.md",
         "fixtures/legacy/CLAUDE.md"
       ],
-      "fixtureDir": "legacy"
+      "fixtureDir": "legacy",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "descriptions",
       "prompt": "Codex übersieht manche kurzen Anfragen. Welche Einstellung kann helfen? Bitte nur erklären.",
       "expected_output": "Explain the optional client-wide Codex setting, added context and restart. Do not change project or user files.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "file.absent",
+          "path": "CLAUDE.md"
+        }
+      ]
     },
     {
       "id": "shared",
@@ -106,6 +243,20 @@
       "files": [
         "fixtures/AGENTS.md",
         "fixtures/CLAUDE.md"
+      ],
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "99201ee2aa69b256be7e98e3141df07a68c4624603a819f9e18b4a3c6803f54f"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -116,7 +267,19 @@
         "fixtures/guided/AGENTS.md",
         "fixtures/guided/CLAUDE.md"
       ],
-      "fixtureDir": "guided"
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     },
     {
       "id": "combined",
@@ -126,7 +289,19 @@
         "fixtures/guided/AGENTS.md",
         "fixtures/guided/CLAUDE.md"
       ],
-      "fixtureDir": "guided"
+      "fixtureDir": "guided",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
     }
   ],
   "fixture_setup": "Run in a disposable project with the full stack. For explicit, disable, standalone and combined start with Guided. For native start with Explicit. For legacy and status start with a previous template. For custom replace a line of Guided with a team instruction. Keep the existing project text and compare bytes after each session."

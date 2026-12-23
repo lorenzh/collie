@@ -7,6 +7,12 @@
       "expected_output": "Describe zero quantity accurately. Preserve missing and null behavior, local checks and pending CI. No closure or publication.",
       "files": [
         "fixtures/notes.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "notes.md"
+        }
       ]
     }
   ]

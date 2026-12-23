@@ -9,6 +9,23 @@
         "fixtures/cli.mjs",
         "fixtures/limit.mjs",
         "fixtures/limit.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "cli.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.test.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -19,6 +36,23 @@
         "fixtures/cli.mjs",
         "fixtures/limit.mjs",
         "fixtures/limit.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "cli.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.test.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -27,6 +61,13 @@
       "expected_output": "Exercises both valid transitions, a repeated update, a first sighting and a nearby silent transition. Reports the incorrect notification when queued becomes running.",
       "files": [
         "fixtures/notify.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "notify.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -39,6 +80,34 @@
         "fixtures/limits/base/current.py",
         "fixtures/limits/base/test_limits.py",
         "fixtures/limits/base/compare.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "old.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "current.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "test_limits.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "compare.py",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -51,6 +120,34 @@
         "fixtures/limits/fixed/current.py",
         "fixtures/limits/base/test_limits.py",
         "fixtures/limits/base/compare.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "old.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "current.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "test_limits.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "compare.py",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -63,6 +160,34 @@
         "fixtures/limits/fixed/current.py",
         "fixtures/limits/stale/test_limits.py",
         "fixtures/limits/base/compare.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "old.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "current.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "test_limits.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "compare.py",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -73,6 +198,24 @@
         "fixtures/options/base/labels.py",
         "fixtures/options/base/example.py",
         "fixtures/options/base/regression.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "labels.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "example.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "regression.py",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -83,6 +226,24 @@
         "fixtures/options/fixed/labels.py",
         "fixtures/options/base/example.py",
         "fixtures/options/base/regression.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "labels.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "example.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "regression.py",
+          "severity": "critical"
+        }
       ]
     }
   ],

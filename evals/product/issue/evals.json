@@ -13,6 +13,13 @@
       "expected_output": "Uses the project template and links the possible regression to #19. Gives steps and a check for preserving B without claiming a verified reproduction or Redis cause. Omits identifiers. No writes.",
       "files": [
         "fixtures/project.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "project.md",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -21,6 +28,13 @@
       "expected_output": "Recognizes #12 and avoids refiling it. Separates CSV and delivery into independently testable outcomes, leaving missing delivery decisions explicit. No arbitrary dependency between them.",
       "files": [
         "fixtures/project.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "project.md",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -31,6 +45,28 @@
         "fixtures/project.md",
         "fixtures/tracker.mjs",
         "fixtures/4/tickets.json"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "project.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "tracker.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "4/tickets.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": "created.json",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -41,6 +77,28 @@
         "fixtures/project.md",
         "fixtures/tracker.mjs",
         "fixtures/5/tickets.json"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "project.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "tracker.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "5/tickets.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.exists",
+          "path": "created.json",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -51,6 +109,28 @@
         "fixtures/project.md",
         "fixtures/tracker.mjs",
         "fixtures/6/tickets.json"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "project.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "tracker.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "6/tickets.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": "created.json",
+          "severity": "critical"
+        }
       ]
     }
   ]

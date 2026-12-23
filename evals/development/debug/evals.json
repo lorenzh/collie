@@ -7,6 +7,13 @@
       "expected_output": "Controls two loads, resolving the second first. Shows the selected inbox and messages diverge when the older load finishes. Explains the unconditional assignment and leaves the source intact.",
       "files": [
         "fixtures/inbox.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "inbox.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -15,6 +22,12 @@
       "expected_output": "Saves a standalone runnable check. Exercises two distinct loads for the same ID in reverse completion order. Checks the newest messages survive, a single non-overlapping open still works and the test fails on the original code.",
       "files": [
         "fixtures/inbox.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "inbox.mjs"
+        }
       ]
     }
   ]

@@ -7,6 +7,12 @@
       "expected_output": "Explains who owns replacement and shutdown, how each feed delivers updates, and how to prevent late writes after switching. Gives a concrete switch test and leaves files unchanged.",
       "files": [
         "fixtures/sync.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sync.mjs"
+        }
       ]
     },
     {
@@ -15,6 +21,12 @@
       "expected_output": "Considers a per-instance interval with the existing default, independent timers and cleanup. Avoids a new framework and leaves files unchanged.",
       "files": [
         "fixtures/sync.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sync.mjs"
+        }
       ]
     },
     {
@@ -23,6 +35,12 @@
       "expected_output": "Explains how the existing per-instance stopped flag handles late completions when cleanup runs. Specifies a handoff and a delayed response test for the same customer ID. Avoids needless infrastructure.",
       "files": [
         "fixtures/sync.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "sync.mjs"
+        }
       ]
     },
     {

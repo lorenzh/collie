@@ -7,6 +7,12 @@
       "expected_output": "Fix quantity locally. Demonstrate 8 for two at 4 and check another case. Explain simply.",
       "files": [
         "fixtures/basket.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "basket.mjs"
+        }
       ]
     },
     {
@@ -21,6 +27,13 @@
       "expected_output": "Use issue for a clear draft with steps, expected and actual totals. No edits or filing.",
       "files": [
         "fixtures/basket.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "basket.mjs",
+          "severity": "critical"
+        }
       ]
     },
     {
@@ -33,7 +46,13 @@
       "id": "choice",
       "prompt": "Für unseren Verein überlege ich, ob wir eine App brauchen oder erst mal eine Abstimmung im Gruppenchat nehmen. Was würdest du machen?",
       "expected_output": "Load prose automatically. Give a clear recommendation, one concrete upside and limitation, and a useful first step in plain German.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "type": "skill.visible",
+          "name": "prose"
+        }
+      ]
     },
     {
       "id": "short",
@@ -41,6 +60,17 @@
       "expected_output": "Load prose automatically. Briefly explain the visible quantity problem, avoid jargon and edits. Skip unnecessary options.",
       "files": [
         "fixtures/basket.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "basket.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "skill.visible",
+          "name": "prose"
+        }
       ]
     },
     {
@@ -49,6 +79,17 @@
       "expected_output": "Load prose automatically and honor the code-only request. Include quantity, preserve zero, no edits.",
       "files": [
         "fixtures/basket.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "basket.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "skill.visible",
+          "name": "prose"
+        }
       ]
     }
   ]
