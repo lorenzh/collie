@@ -5,56 +5,57 @@ export const groups = [
       ["collie", "Describe your goal and let Collie choose the next step."],
       ["collie-help", "Find the right words for your first request."],
       ["collie-setup", "Preview, enable or remove automatic activation."],
-      ["project-setup", "Check project guidelines, tools and test commands."],
+      ["collie-project-setup", "Check project guidelines, tools and test commands."],
     ],
   ],
   [
     "Plan",
     [
-      ["assess", "Weigh the benefit of an idea against its cost."],
-      ["issue", "Turn a problem into a task with a testable goal."],
-      ["triage", "Check reports, spot duplicates and set priorities."],
-      ["roadmap", "Order work around dependencies and your release strategy."],
+      ["collie-assess", "Weigh the benefit of an idea against its cost."],
+      ["collie-issue", "Turn a problem into a task with a testable goal."],
+      ["collie-triage", "Check reports, spot duplicates and set priorities."],
+      ["collie-roadmap", "Order work around dependencies and your release strategy."],
     ],
   ],
   [
     "Build",
     [
-      ["dev", "Trace existing behavior and implement a focused change."],
+      ["collie-dev", "Trace existing behavior and implement a focused change."],
       [
-        "architect",
+        "collie-architect",
         "Compare designs and decide where a responsibility belongs.",
       ],
-      ["impact", "Trace which callers and workflows a change affects."],
-      ["orchestrate", "Split complex work when independent parts justify it."],
+      ["collie-impact", "Trace which callers and workflows a change affects."],
+      ["collie-orchestrate", "Split complex work when independent parts justify it."],
       [
-        "worktrees",
+        "collie-worktrees",
         "Keep parallel Git changes in separate working directories.",
       ],
-      ["debug", "Reproduce a bug and isolate its cause."],
+      ["collie-debug", "Reproduce a bug and isolate its cause."],
     ],
   ],
   [
     "Improve",
     [
-      ["audit", "Check architecture, conventions and security practices."],
-      ["refactor", "Move one responsibility while preserving behavior."],
-      ["simplify", "Remove redundant logic and unnecessary state."],
-      ["review", "Find regressions and explain their consequences."],
-      ["verify", "Test a claim through the interface people actually use."],
+      ["collie-audit", "Check architecture, conventions and security practices."],
+      ["collie-refactor", "Move one responsibility while preserving behavior."],
+      ["collie-simplify", "Remove redundant logic and unnecessary state."],
+      ["collie-review", "Find regressions and explain their consequences."],
+      ["collie-verify", "Test a claim through the interface people actually use."],
     ],
   ],
   [
     "Deliver",
     [
       [
-        "prose",
+        "collie-prose",
         "Adapt explanations to the reader and introduce technical terms.",
       ],
-      ["docs", "Write a guide and check its examples."],
-      ["commit", "Describe a change or create a requested local commit."],
-      ["pr", "Draft, open or update a pull request."],
-      ["ship", "Prepare a release and check what reached users."],
+      ["collie-docs", "Write a guide and check its examples."],
+      ["collie-commit", "Describe a change or create a requested local commit."],
+      ["collie-pr", "Draft, open or update a pull request."],
+      ["collie-land", "Check readiness, merge an approved PR and verify the result."],
+      ["collie-ship", "Prepare a release and check what reached users."],
     ],
   ],
 ];
@@ -85,7 +86,7 @@ export const examples = [
     project: "Vendure",
     result:
       "A change to the shipping process could affect stock levels. Test how stock changes when items are reserved, shipped and cancelled before moving any code.",
-    skills: ["architect", "audit"],
+    skills: ["collie-architect", "collie-audit"],
   },
   {
     label: "Development",
@@ -94,7 +95,7 @@ export const examples = [
     project: "Vendure",
     result:
       "One email per parcel or one for the entire order? That choice determines when to send the email and which ID prevents duplicates on retries.",
-    skills: ["dev", "architect"],
+    skills: ["collie-dev", "collie-architect"],
   },
   {
     label: "Refactoring",
@@ -103,7 +104,7 @@ export const examples = [
     project: "Medusa",
     result:
       "The cart and checkout already display the same totals from the server. Regression tests confirmed that both views show the same amounts.",
-    skills: ["refactor"],
+    skills: ["collie-refactor"],
   },
   {
     label: "Planning",
@@ -112,7 +113,7 @@ export const examples = [
     project: "python-dotenv",
     result:
       "Start with issue #776. A fix is already up for review. Check it before writing another one.",
-    skills: ["roadmap", "triage"],
+    skills: ["collie-roadmap", "collie-triage"],
   },
   {
     label: "Release",
@@ -121,6 +122,6 @@ export const examples = [
     project: "python-dotenv",
     result:
       "Hold the release. The local tests passed, but the Windows checks and release notes still need attention.",
-    skills: ["ship"],
+    skills: ["collie-ship"],
   },
 ];

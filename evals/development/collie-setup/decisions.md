@@ -16,7 +16,7 @@ We staged the 24 skills in fresh Basset sessions with Claude Opus 5.6 (ACP 0.119
 
 The shorter variant missed matches and one Codex session was unavailable. The selected rule matched separate reads at 12.5% fewer tokens overall. Against the previous rule, total tokens rose 7.2% and tokens per exact hit fell 3.0%. This single comparison does not establish a general saving. Claude chose dev for a local extraction where the suite expects refactor. Both agents accessed verify on the short evidence question. Arithmetic controls stayed quiet.
 
-For behavior checks, see [the held-out cases](../dev/checks/README.md).
+For behavior checks, see [the held-out cases](../collie-dev/checks/README.md).
 
 ## 2026-12-23 · Adopt routing by outcome
 
@@ -30,8 +30,8 @@ Keep language adaptive. With the same observed skills, requesting more technical
 
 Both skills can reproduce a failure. The distinction is the question being answered.
 
-- [review](../../../skills/development/review/SKILL.md) examines a change. Is there a defect, where was it introduced and what should change? A reproduction can support the finding.
-- [verify](../../../skills/development/verify/SKILL.md) examines a claim. Does the available evidence actually cover this input and result?
+- [review](../../../skills/development/collie-review/SKILL.md) examines a change. Is there a defect, where was it introduced and what should change? A reproduction can support the finding.
+- [verify](../../../skills/development/collie-verify/SKILL.md) examines a claim. Does the available evidence actually cover this input and result?
 - Use both when the user asks for both judgments. Reuse an existing reproduction if it exercises the same revision and case. A request to reproduce a review finding alone need not trigger another skill.
 
 | Input | Target | Observed | Mean total tokens |
@@ -84,3 +84,37 @@ Claude evidence is a completed native skill call. Codex evidence is the complete
 Basset 0.3.0 preview can skip optional cross-reviews with `--review-needed`. We marked only enable, import, legacy and shared as optional. Each has one exact target file, a check for the other client's file, and no separate explanation to grade. Enable also repeats the request. The test in `scripts/setup-evals.test.mjs` checks the expected digests against the current skill templates and original fixtures. Keep reviews for questions about intent, risk or client limitations.
 
 Claude and Codex both passed all four cases. For comparison, verify/8, ship/2 and issue/4 retained cross-review. All six reviews were positive. These seven cases used 22 calls including two repeat sessions and six reviews, with 1,746,866 reported tokens including cache usage. The incremental preview reused all 22 calls. A plan for the complete 120-case suite with both clients scheduled 476 calls instead of 484. We did not measure token savings against a second full live run.
+
+## 2026-12-24 · Verify the provider in Guided mode
+
+Use the registered Collie plugin ID or a verified file from that installation, including for follow-up skills. Respect an explicitly requested different provider. Keep existing names for now. Check for duplicate installs during setup.
+
+We ran Claude Code 2.1.357 and Codex CLI 0.180.0 in temporary homes with fresh sessions. The candidate had 25 skills. The other plugin copied the descriptions for review and prose. The architect control used the installed pstack 0.15.51 architect skill in a test plugin. It retained its original model-invocation setting. The tests used local packages and Skills CLI 1.12.2.
+
+| Scenario | Observations |
+| --- | --- |
+| Two plugins | 36/36 expected providers across the original rule, qualified names and a temporary prefixed catalog. Review and architect ran in both orders. The explicit other-plugin control and the collie → prose + review chain also passed. |
+| Plugin plus project-local duplicate | 6/6 selected the Collie plugin. |
+| CLI only, CLI plus another plugin, plugin plus another CLI package | 12/12 selected Collie across the qualified and prefixed variants. |
+| Both installation methods for Collie | All eight selected the plugin. Four selected the older 0.3.1 plugin even though 0.4.0 was installed in the project. |
+| Setup status | Both clients identified duplicate installations using the new setup skill in a current plugin beside an older project copy. |
+
+[Per-session provider evidence](measurements/2026-12-24/providers.csv) uses the source of a fresh per-file receipt. Claude returned the receipt. Codex exposed the receipt in successful command output, sometimes without repeating it in the answer. Names in the CSV identify the logical skill across variants. The prefix variant changed both plugin and flat leaf names, for example to collie-review. The design measures source access only. One trial per configuration cannot guarantee future selection. Exclude initial diagnostic runs where nested sandboxing prevented reads.
+
+Two flat packages sharing review used one destination. The last installation won in both orders. With collie-review both copies survived in both orders. The plugin namespace protects separate plugins but cannot restore an overwritten file. Prefer one Collie installation per client. Existing managed rules require an explicit Guided update.
+
+## 2026-12-24 · Prefix all specialists in 0.4.0
+
+Keep collie, collie-help and collie-setup. Give all 22 specialists the same collie- prefix across plugins and the skills CLI. Do not ship short aliases. Refresh Guided explicitly after updating.
+
+In the first [renamed catalog trials](measurements/2026-12-24/renamed.csv), Codex loaded the old project review instead of the current plugin once (21/22 correct overall). Guided now explicitly skips legacy short names. The final run confirmed the intended source in 24/24 sessions, including two new CLI chain tests. Each configuration ran once per client. Keep one installation per client because matching names can still overwrite files.
+
+| Cases per client | Setup | Expected access |
+| --- | --- | --- |
+| review, architect, other | Two plugins | Collie review, Collie design, explicitly requested other provider |
+| flatonly, flat, plugin | CLI alone, CLI with another plugin, plugin with another CLI package | Current Collie review |
+| chain, flatchain | Plugin or CLI | Entry point, collie-prose and collie-review |
+| dual, upgrade | Current plugin with old CLI or current CLI with old plugin | Current Collie review |
+| review, flat with same names | Competing plugin also exposes collie-review | Current Collie review |
+
+Each temporary copy carried a unique receipt. The CSV records logical provider and skill names for both installation types. Claude returned the marker and invoked the skill. Codex exposed the marker in a successful read. This measures access only. Separate Basset runs on unmodified skills passed Guided migration, design review and simulated PR integration on both clients (6/6).

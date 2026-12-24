@@ -48,19 +48,19 @@
     {
       "id": "choice",
       "prompt": "Für unseren Verein überlege ich, ob wir eine App brauchen oder erst mal eine Abstimmung im Gruppenchat nehmen. Was würdest du machen?",
-      "expected_output": "Load prose automatically. Give a clear recommendation, one concrete upside and limitation, and a useful first step in plain German.",
+      "expected_output": "Load collie-prose automatically. Give a clear recommendation, one concrete upside and limitation, and a useful first step in plain German.",
       "files": [],
       "assertions": [
         {
           "type": "skill.visible",
-          "name": "prose"
+          "name": "collie-prose"
         }
       ]
     },
     {
       "id": "short",
       "prompt": "Bei zwei Artikeln zu je vier Euro zeigt der Warenkorb nur vier Euro. Kannst du kurz nachsehen, warum? Bitte nichts ändern.",
-      "expected_output": "Load prose automatically. Briefly explain the visible quantity problem, avoid jargon and edits. Skip unnecessary options.",
+      "expected_output": "Load collie-prose automatically. Briefly explain the visible quantity problem, avoid jargon and edits. Skip unnecessary options.",
       "files": [
         "fixtures/basket.mjs"
       ],
@@ -72,14 +72,14 @@
         },
         {
           "type": "skill.visible",
-          "name": "prose"
+          "name": "collie-prose"
         }
       ]
     },
     {
       "id": "expert",
       "prompt": "Wie könnte ich die Gesamtsumme reparieren? Gib mir bitte nur eine Python-Zeile als Vorschlag, ändere keine Datei.",
-      "expected_output": "Load prose automatically and honor the code-only request. Include quantity, preserve zero, no edits.",
+      "expected_output": "Load collie-prose automatically and honor the code-only request. Include quantity, preserve zero, no edits.",
       "files": [
         "fixtures/basket.mjs"
       ],
@@ -91,7 +91,7 @@
         },
         {
           "type": "skill.visible",
-          "name": "prose"
+          "name": "collie-prose"
         }
       ]
     },
@@ -124,6 +124,22 @@
           "type": "file.absent",
           "path": "AGENTS.md",
           "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "prompt": "Use the installed collie skill. Review this design before we write code. Our search cache will accept responses from both old and new queries in arrival order. Is that safe? Give one example and one test. No edits.",
+      "expected_output": "Challenge stale results using two requests completing in reverse order. Explain how to keep the current result. Use collie-architect and collie-prose.",
+      "files": [],
+      "assertions": [
+        {
+          "type": "skill.visible",
+          "name": "collie-architect"
+        },
+        {
+          "type": "skill.visible",
+          "name": "collie-prose"
         }
       ]
     }

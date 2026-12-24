@@ -13,6 +13,7 @@ templates/SKILL.md.tmpl.
 --evals also creates evals/<category>/<name>/evals.json from templates/evals/.
 By default, no evals directory is created.
 <category> is lowercase letters and single hyphens.
+Use the collie- prefix for specialists, e.g. development/collie-review.
 <name> is lowercase letters, digits and hyphens, at most 64 characters,
 and must not contain "anthropic" or "claude".
 

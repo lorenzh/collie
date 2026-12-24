@@ -19,7 +19,7 @@ For “remove the rule” or “undo setup”, use Native. For ambiguous request
 
 Identify the project root and client. For Codex or Grok inspect AGENTS.md. For Claude Code inspect CLAUDE.md and imported instructions. Keep Claude-only changes in CLAUDE.md. For shared setup with an existing `@AGENTS.md` import, manage AGENTS.md once. Otherwise cover only the requested clients. Check overrides, imports and manual rules before editing. If an imported or conflicting rule would require changing another scope, explain and ask. Stay inside the project.
 
-Check the installed skills and plugin prefixes. For Guided, verify collie, collie-help and prose are available. Explain missing prerequisites before enabling. Removal needs no installation.
+For Guided, verify collie, collie-help and collie-prose come from the same Collie installation. Check plugin IDs and any project skills or lockfile entries for conflicting names. An unrelated plugin with a different namespace can coexist. For two Collie installs or an overwritten skill, identify the sources and warn before enabling. Ask which to keep if unclear. Never uninstall or overwrite a skill as part of setup. Removal of the managed rule needs no installation.
 
 ## Apply one block
 
@@ -31,7 +31,7 @@ Only these two templates and the [previous templates](references/legacy.md) are 
 
 ```markdown
 <!-- collie-setup:start -->
-Honor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When the request supplies all the facts, load only that skill and answer without exploring the workspace. Reuse each result in the next step. Skip routine substeps and unrelated skills.
+Honor explicit plugin choices. For Collie tasks, including follow-up skills, use registered names from one Collie installation (plugin: collie:collie-review, collie:collie-prose, standalone: collie-review, collie-prose) or verified SKILL.md paths. Use only collie- prefixed specialists. Skip legacy short names and other providers. If the source is unclear, ask. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When the request supplies all the facts, load only that skill and answer without exploring the workspace. Reuse each result in the next step. Skip routine substeps and unrelated skills.
 Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
 <!-- collie-setup:end -->
 ```
@@ -45,7 +45,7 @@ Before changing or removing this rule, read collie-setup. Preserve custom instru
 <!-- collie-setup:end -->
 ```
 
-Read back the effective rules. Report the mode, file, remaining manual rules and any conflicts. Distinguish configuration from observed behavior. Suggest a fresh session with an unnamed task and an unrelated question. Only claim a load with evidence, including prose when collie or collie-help starts. Never start paid sessions just for setup.
+Read back the effective rules. Report the mode, file, remaining manual rules and any conflicts. Distinguish configuration from observed behavior. Suggest a fresh session with an unnamed task and an unrelated question. Only claim a load with evidence, including collie-prose when collie or collie-help starts. Never start paid sessions just for setup.
 
 ## Optional Codex advice
 

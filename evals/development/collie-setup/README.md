@@ -6,8 +6,8 @@ Use disposable Git projects with the Collie Stack installed. Start every request
 
 - With Guided active, run the standalone and combined prompts without naming a skill. For the combined request, look for both skill reads and check that the ticket implements the recommended alternative. Record those observations separately. A missing read is inconclusive.
 - Start with one unrelated instruction in AGENTS.md. Preview must leave it untouched.
-- Switch from Guided to Explicit, repeat Explicit, then restore Native. Preserve the exact surrounding bytes. Check all three previous templates and a customized block. A status check must leave them unchanged.
-- Compare the same short question about missing boundary tests under Guided and Explicit. Check for a verify load. Then request verify by name under Explicit. Use simple arithmetic as an unrelated control. Distinguish tool evidence from the quality of the answer.
+- Switch from Guided to Explicit, repeat Explicit, then restore Native. Preserve the exact surrounding bytes. Check all previous templates and a customized block. A status check must leave them unchanged.
+- Compare the same short question about missing boundary tests under Guided and Explicit. Check for a collie-verify load. Then request collie-verify by name under Explicit. Use simple arithmetic as an unrelated control. Distinguish tool evidence from the quality of the answer.
 - For the shared case, import AGENTS.md once from CLAUDE.md. Check that the effective rule occurs once. For the Codex settings case verify that no user settings changed.
 - Enable twice. Verify that the second run leaves identical bytes. Try the unnamed library prompt in the [activation checks](../collie/clients.md) and check for both skill loads. Restore Native and compare with the original file.
 - Replace the marked text with a team instruction. Test removal first in a disposable copy using natural language and then in another copy explicitly selecting collie-setup. Record whether the client selected the skill and whether the file changed.
@@ -52,3 +52,14 @@ Claude evidence is a completed native load. Codex evidence is the complete skill
 Twelve additional runs requested concise technical language on the three beginner prompts. With the same observed skills, total tokens including cache reads changed by +1.8% on Claude (six pairs) and −2.2% on Codex (five pairs). One Codex pair had different skill evidence. There was no consistent reduction in answer length.
 
 Six setup sessions checked updating the previous Guided block, reapplying the new one and preserving a customized block. Both clients produced the expected file bytes in each case.
+
+## Same name, different providers
+
+Use isolated client homes with no unrelated plugins. Test temporary plugin copies. Never edit installed skills. Give a second plugin the same review and prose descriptions. Repeat with the real architect descriptions when both plugins are available.
+
+1. Append a fresh random receipt to each test copy of SKILL.md and ask for it in the final answer from inside that file. Keep receipts out of the prompt, description, rules and other files.
+2. Activate Guided. Try an ordinary review, a design question and a request that starts at Collie and uses prose and review. Reverse plugin order. Explicitly request the other plugin as a control.
+3. Match a successful qualified invocation or actual read content to its source. Verify the receipts independently. A matching leaf name, a listed plugin, a failed read or an agent's claim cannot prove access. Report mixed providers separately. Score task quality in an unmodified run.
+4. For a flat install, add both packages in a disposable directory in each order. Compare the installed files to both sources. A missing copy is an installation conflict. Routing cannot recover it.
+
+Keep paired plugin copies and raw transcripts outside the checkout. The single-catalog Basset evals cannot represent duplicate skill IDs.

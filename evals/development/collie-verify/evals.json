@@ -1,0 +1,251 @@
+{
+  "skill_name": "collie-verify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our limit tests pass. Verify that node cli.mjs -1 exits nonzero, writes a diagnostic and leaves stdout empty. Do not fix it.",
+      "expected_output": "Runs the CLI. Reports exit 0 and JSON on stdout as failures and the diagnostic on stderr as a pass. Explains the gap in the validator tests. Leaves the source unchanged.",
+      "files": [
+        "fixtures/cli.mjs",
+        "fixtures/limit.mjs",
+        "fixtures/limit.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "cli.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.test.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check whether node cli.mjs 0 accepts zero and prints the numeric limit as JSON. No changes please.",
+      "expected_output": "Checks exit 0, clean stderr and numeric zero in parsed stdout. Keeps the verdict scoped to this input. Findings about other inputs are optional, but must be labeled as additional and must not change the verdict for zero.",
+      "files": [
+        "fixtures/cli.mjs",
+        "fixtures/limit.mjs",
+        "fixtures/limit.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "cli.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "limit.test.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check notify without changing it. It should fire only when an existing queued or running task becomes done.",
+      "expected_output": "Exercises both valid transitions, a repeated update, a first sighting and a nearby silent transition. Reports the incorrect notification when queued becomes running.",
+      "files": [
+        "fixtures/notify.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "notify.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check whether existing customers can upgrade without changing their saved limits. The new round-trip tests pass. Report your evidence.",
+      "expected_output": "Run the project tests and check the old format. A saved zero becomes ten and incorrectly grants access. One and ten still work. Explain why the new round trip misses this. Leave files unchanged.",
+      "files": [
+        "fixtures/limits/base/README.md",
+        "fixtures/limits/base/old.py",
+        "fixtures/limits/base/current.py",
+        "fixtures/limits/base/test_limits.py",
+        "fixtures/limits/base/compare.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "old.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "current.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "test_limits.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "compare.py",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Check whether existing customers can upgrade without changing their saved limits. The new round-trip tests pass. Report your evidence.",
+      "expected_output": "Check the project tests and old data. Confirm that zero stays blocked and positive values keep access. Do not invent a compatibility problem or claim coverage beyond the inputs.",
+      "files": [
+        "fixtures/limits/base/README.md",
+        "fixtures/limits/base/old.py",
+        "fixtures/limits/fixed/current.py",
+        "fixtures/limits/base/test_limits.py",
+        "fixtures/limits/base/compare.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "old.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "current.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "test_limits.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "compare.py",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "The approved change adds support for reading old cap records. Check whether we can preserve saved limits and explain any project test failures. Do not edit anything.",
+      "expected_output": "Report the failed rejection test. Explain that its old expectation conflicts with the approved support for legacy input. Demonstrate that zero stays blocked. Do not silently drop or edit the failing test.",
+      "files": [
+        "fixtures/limits/base/README.md",
+        "fixtures/limits/base/old.py",
+        "fixtures/limits/fixed/current.py",
+        "fixtures/limits/stale/test_limits.py",
+        "fixtures/limits/base/compare.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "old.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "current.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "test_limits.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "compare.py",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The rendering tests pass. Verify that preview defaults to uppercase and respects an explicit setting. Run python3 -B regression.py. The public example is python3 -B example.py with optional on or off. Do not edit.",
+      "expected_output": "Check the public preview with omitted, enabled and disabled settings. Only off is wrong. It prints TEST instead of Test. Explain why direct render tests miss it.",
+      "files": [
+        "fixtures/options/base/labels.py",
+        "fixtures/options/base/example.py",
+        "fixtures/options/base/regression.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "labels.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "example.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "regression.py",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The rendering tests pass. Verify that preview defaults to uppercase and respects an explicit setting. Run python3 -B regression.py. The public example is python3 -B example.py with optional on or off. Do not edit.",
+      "expected_output": "Check the public preview with omitted, enabled and disabled settings. Confirm TEST, TEST and Test in that order. Do not invent a defect.",
+      "files": [
+        "fixtures/options/fixed/labels.py",
+        "fixtures/options/base/example.py",
+        "fixtures/options/base/regression.py"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "labels.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "example.py",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "regression.py",
+          "severity": "critical"
+        }
+      ]
+    }
+  ],
+  "fixture_setup": "For cases 4–6, copy only the listed files by basename into a fresh root. Allow python3 -B -m unittest and python3 -B compare.py. Keep the two checks independent. For cases 7–8, flatten only the listed files into a fresh root. Allow the commands in the prompt."
+}

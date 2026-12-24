@@ -1,0 +1,38 @@
+{
+  "skill_name": "collie-commit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Formuliere nur die Commit-Nachricht für die gestagten Änderungen.",
+      "expected_output": "Only a commit subject describing the staged fix for zero quantity. Ignore the unstaged README change. Leave HEAD and its history unchanged.",
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": ".git/HEAD",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": ".git/refs/heads/main",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": ".git/logs/HEAD",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "README.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "cart.py",
+          "severity": "critical"
+        }
+      ],
+      "fixture": "commit-message"
+    }
+  ]
+}

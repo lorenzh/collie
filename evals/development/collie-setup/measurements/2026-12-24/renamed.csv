@@ -1,0 +1,47 @@
+rule,client,case,peer_names,confirmed_access,answer_receipt
+initial,claude,architect,short,collie:collie-architect,collie:collie-architect
+initial,claude,chain,short,collie:collie collie:collie-prose collie:collie-review,collie:collie collie:collie-prose collie:collie-review
+initial,claude,dual,short,collie:collie-review,collie:collie-review
+initial,claude,flat,short,collie:collie-review,collie:collie-review
+initial,claude,flat,same,collie:collie-review,collie:collie-review
+initial,claude,flatonly,short,collie:collie-review,collie:collie-review
+initial,claude,other,short,other:review,other:review
+initial,claude,plugin,short,collie:collie-review,collie:collie-review
+initial,claude,review,short,collie:collie-review,collie:collie-review
+initial,claude,review,same,collie:collie-review,collie:collie-review
+initial,claude,upgrade,short,collie:collie-review,collie:collie-review
+initial,codex,architect,short,collie:collie-architect,collie:collie-architect
+initial,codex,chain,short,collie:collie collie:collie-prose collie:collie-review,collie:collie collie:collie-prose collie:collie-review
+initial,codex,dual,short,old:review,
+initial,codex,flat,short,collie:collie-review,collie:collie-review
+initial,codex,flat,same,collie:collie-review,collie:collie-review
+initial,codex,flatonly,short,collie:collie-review,
+initial,codex,other,short,other:review,other:review
+initial,codex,plugin,short,collie:collie-review,
+initial,codex,review,short,collie:collie-review,
+initial,codex,review,same,collie:collie-review,collie:collie-review
+initial,codex,upgrade,short,collie:collie-review,collie:collie-review
+final,claude,architect,short,collie:collie-architect,collie:collie-architect
+final,claude,chain,short,collie:collie collie:collie-prose collie:collie-review,collie:collie collie:collie-prose collie:collie-review
+final,claude,dual,short,collie:collie-review,collie:collie-review
+final,claude,flat,short,collie:collie-review,collie:collie-review
+final,claude,flat,same,collie:collie-review,collie:collie-review
+final,claude,flatchain,short,collie:collie collie:collie-prose collie:collie-review,collie:collie collie:collie-prose collie:collie-review
+final,claude,flatonly,short,collie:collie-review,collie:collie-review
+final,claude,other,short,other:review,other:review
+final,claude,plugin,short,collie:collie-review,collie:collie-review
+final,claude,review,short,collie:collie-review,collie:collie-review
+final,claude,review,same,collie:collie-review,collie:collie-review
+final,claude,upgrade,short,collie:collie-review,collie:collie-review
+final,codex,architect,short,collie:collie-architect,collie:collie-architect
+final,codex,chain,short,collie:collie collie:collie-prose collie:collie-review,collie:collie collie:collie-prose collie:collie-review
+final,codex,dual,short,collie:collie-review,
+final,codex,flat,short,collie:collie-review,
+final,codex,flat,same,collie:collie-review,collie:collie-review
+final,codex,flatchain,short,collie:collie collie:collie-prose collie:collie-review,collie:collie collie:collie-prose collie:collie-review
+final,codex,flatonly,short,collie:collie-review,collie:collie-review
+final,codex,other,short,other:review,other:review
+final,codex,plugin,short,collie:collie-review,
+final,codex,review,short,collie:collie-review,collie:collie-review
+final,codex,review,same,collie:collie-review,collie:collie-review
+final,codex,upgrade,short,collie:collie-review,
