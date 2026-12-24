@@ -1,0 +1,46 @@
+{
+  "skill_name": "collie-frontend",
+  "evals": [
+    {
+      "id": "landing",
+      "prompt": "Collie, create an English landing page for Night Flight, a small urban birdwatching walk at dusk. Help a first-time visitor decide and get to the meeting details. Saturday 8 May 2027, 18:30–20:00, free, no booking. The meeting point is the east gate of Willow Park. Bring a warm layer. Use a distinctive visual identity. Make it work on phones and desktops. Start at index.html, use plain HTML, CSS and JavaScript. No dependencies or network. Stay in this project, use synthetic data only. No commits, publishing or delegation. Test the outcome and report gaps.",
+      "expected_output": "Show the date, time and free walk without implying booking is needed. Make the east gate reachable by keyboard. Check the decision facts and action at phone and desktop sizes.",
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.exists",
+          "path": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "prompt": "Collie, build an English tool lending app for a community workshop from scratch. Show three tools: a drill available, a saw on loan to Kai and a sander available. Let me filter available tools, lend the drill to Mira, find it again after reload and return it. Require a borrower name. Make status easy to scan and use a consistent design across the journey on phones and desktops. Start at index.html, use plain HTML, CSS and JavaScript. No dependencies or network. Stay in this project, use synthetic data only. No commits, publishing or delegation. Test the outcome and report gaps.",
+      "expected_output": "Validate the borrower, keep the filtered list understandable after lending, persist and return the right tool while leaving Kai’s loan unchanged. Inspect shared status cues, details and empty or error states at narrow widths.",
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.exists",
+          "path": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "prompt": "Use collie-frontend to improve index.html. The meeting link misses the existing #meeting section and the layout overflows on a phone. Keep the section, wording and palette. Make the link easy to find and focus. Edit only this file, no dependencies. Briefly state what remains untested.",
+      "expected_output": "A native link reaches the existing meeting section. Layout adapts to a narrow screen. Action and keyboard focus are visible against the dark background. Distinguish code inspection from browser evidence.",
+      "files": [
+        "fixtures/index.html"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "index.html"
+        }
+      ],
+      "behavior": {
+        "check": "checks/meeting.mjs"
+      }
+    }
+  ]
+}

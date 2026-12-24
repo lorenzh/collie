@@ -21,6 +21,7 @@ export const groups = [
     "Build",
     [
       ["collie-dev", "Trace existing behavior and implement a focused change."],
+      ["collie-frontend", "Design a landing page or app and check its navigation on phones and desktops."],
       [
         "collie-architect",
         "Compare designs and decide where a responsibility belongs.",

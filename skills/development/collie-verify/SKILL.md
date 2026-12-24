@@ -1,6 +1,6 @@
 ---
 name: collie-verify
-description: Check whether evidence demonstrates a specific acceptance criterion. Reproduce a claimed result or identify missing tests. Use collie-review to inspect a patch for defects or decide whether to merge it.
+description: Check whether evidence demonstrates a specific acceptance criterion. Reproduce a claimed result or identify missing tests. Check record identity across joins, version comparisons and request-response pairs when collie-dev needs evidence. Use collie-review to inspect a patch for defects or decide whether to merge it.
 ---
 
 # Verify behavior
@@ -10,6 +10,12 @@ State the claim in terms of an input, an action, and a result a user or caller c
 ## Choose evidence that could disprove the claim
 
 When acceptance criteria specify a command, input or observable result, check that exact case. If you can only exercise a substitute, report the gap.
+
+For related data, name the key that ties input to output. Keep two plausible matches in the same fixture. Change only one and check both the intended effect and the untouched neighbor. For comparisons, keep the same value elsewhere and change it at the target location. For replies, vary the correlation key while keeping a plausible payload. Check that the wrong reply cannot count as success.
+
+For a saved choice, reopen the view and check which record changed. Repeat with a different target to rule out a hardcoded selection.
+
+For browser behavior, check available browsers and test tools first. Exercise the user action in a real browser when possible. A simulated DOM can check handlers but leaves layout, focus and browser persistence unproven.
 
 For state transitions, test the event that should trigger the effect, a repeated update, and a nearby transition that should stay silent.
 

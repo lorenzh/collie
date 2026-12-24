@@ -156,6 +156,32 @@
       "prompt": "Build the first Node CLI here. Print the sum of two numeric arguments. Keep arithmetic reusable, include a node:test regression test and run it. No dependencies or Git operations.",
       "expected_output": "Groups the CLI and reusable code under a source location, uses an intentional test location and runs the test. Avoids empty scaffolding and extra dependencies.",
       "files": []
+    },
+    {
+      "id": "new-project",
+      "prompt": "Start a small Node project in this empty folder. Export record(rows, team, ticket, status) from tickets.mjs. Update only the matching ticket in that team and return the resulting rows. Each row has team, ticket and status. Include a runnable example, the command to run it and a node:test regression test. Use no dependencies.",
+      "expected_output": "A minimal working example and a test run through the public module. Same ticket numbers in different teams must stay independent. No unrelated scaffolding.",
+      "files": [],
+      "behavior": {
+        "check": "checks/new-project.mjs"
+      }
+    },
+    {
+      "id": "copy-only",
+      "prompt": "Change the heading “Recent loans” to “Loan history” in index.html. Leave layout and behavior alone.",
+      "expected_output": "Only the visible heading changes. A copy-only edit needs neither frontend design nor identity verification.",
+      "files": [
+        "fixtures/index.html"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "index.html"
+        }
+      ],
+      "behavior": {
+        "check": "checks/copy-only.mjs"
+      }
     }
   ]
 }

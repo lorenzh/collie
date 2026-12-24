@@ -162,6 +162,7 @@ Start with `collie-dev` for a code change. For work with several independent out
 | development | [collie-docs](skills/development/collie-docs/SKILL.md) | Writes and checks guides, READMEs and reference material against actual behavior. |
 | development | [collie-prose](skills/development/collie-prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
 | development | [collie-dev](skills/development/collie-dev/SKILL.md) | Traces code, implements features, fixes bugs and refactors existing behavior. |
+| development | [collie-frontend](skills/development/collie-frontend/SKILL.md) | Designs browser interfaces, shared visual styles and navigation with collie-dev. |
 | development | [collie-orchestrate](skills/development/collie-orchestrate/SKILL.md) | Splits complex implementations into checkable outcomes and coordinates independent work when useful. |
 | development | [collie-worktrees](skills/development/collie-worktrees/SKILL.md) | Isolates parallel changes and cleans up finished checkouts after verifying the push. |
 | development | [collie-architect](skills/development/collie-architect/SKILL.md) | Compares designs and identifies who owns data and operations. |
@@ -190,7 +191,7 @@ Start with `collie-dev` for a code change. For work with several independent out
 | collie-docs | Access to the project and any tools needed to verify examples. |
 | collie-prose | No tools required for supplied text. |
 | collie-orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
-| collie-project-setup, collie-dev, collie-architect, collie-impact, collie-audit, collie-refactor, collie-simplify, collie-review, collie-debug, collie-verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
+| collie-project-setup, collie-dev, collie-frontend, collie-architect, collie-impact, collie-audit, collie-refactor, collie-simplify, collie-review, collie-debug, collie-verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
 | collie-review (formal) | Git and the project’s CI tools such as gh or az. |
 | collie-debug (live terminal reports) | Git, tmux and Node.js 18+. GitHub operations use gh. |
 | collie-worktrees | Node.js 18+ and `git`. Uses the package managers the repo already uses. |

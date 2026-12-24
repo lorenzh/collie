@@ -36,11 +36,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: lorenzh/basset-action@f2d9b319f4fc654d857b7d785d115df2a68de2e5 # v0.2.1
+      - uses: lorenzh/basset-action@10f280c8bb687e0d7fc88330d2c4686c3c94f9dd # v0.3.0
         id: basset
         with:
           scope: ${{ github.event_name == 'pull_request' && 'affected' || 'all' }}
           agents: claude,codex
+          timeout-seconds: '600'
           dry-run: 'true'
       - name: Summarize the plan
         env:
@@ -48,5 +49,5 @@ jobs:
           REPORT: ${{ steps.basset.outputs.report }}
         run: |
           test -s "$REPORT"
-          jq -e '.dryRun == true and (.rows | type == "array")' "$PLAN" >/dev/null
+          jq -e '.dryRun == true and .timeoutSeconds == 600 and (.rows | type == "array")' "$PLAN" >/dev/null
           jq -r '"Planned \(.rows | length) evaluations. No agents ran. Download skill-report for HTML and JSON."' "$PLAN" >> "$GITHUB_STEP_SUMMARY"

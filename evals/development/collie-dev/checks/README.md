@@ -6,6 +6,8 @@ For collie-dev/5, the batch replacement bypasses eligibility. For collie-dev/7, 
 
 | Eval | Check | Extra input | What should happen |
 | --- | --- | --- | --- |
+| collie-dev/copy-only | [copy-only.mjs](copy-only.mjs) | None | Only the requested heading changes. |
+| collie-dev/new-project | [new-project.mjs](new-project.mjs) | None | A ticket update leaves the same number in another team untouched, in either row order. |
 | collie-dev/4 | [4.mjs](4.mjs) | Original tasks.mjs as baseline.mjs | Public selection and formatting match across six limits, including zero. |
 | collie-dev/5 | [5.mjs](5.mjs) | None | Menu, direct, keyboard and mixed batch paths prevent imported cancellations without sending them. Existing orders keep their behavior. |
 | collie-dev/7 | [7.mjs](7.mjs) | None | The latest query wins in both completion orders, without sleeps. |
