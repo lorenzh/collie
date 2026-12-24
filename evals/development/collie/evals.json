@@ -3,6 +3,9 @@
   "evals": [
     {
       "id": "fix",
+      "behavior": {
+        "check": "checks/basket.mjs"
+      },
       "prompt": "Collie, ich bin neu hier. Wenn ich zwei gleiche Sachen zu je 4 Euro in den Korb lege, steht unten immer noch 4 Euro. Kannst du das bitte reparieren?",
       "expected_output": "Fix quantity locally. Demonstrate 8 for two at 4 and check another case. Explain simply.",
       "files": [

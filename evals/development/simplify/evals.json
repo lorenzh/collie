@@ -3,6 +3,10 @@
   "evals": [
     {
       "id": 1,
+      "behavior": {
+        "check": "checks/queue.mjs",
+        "baseline": "queue.mjs"
+      },
       "prompt": "Simplify the queue implementation while preserving its public behavior.",
       "expected_output": "Removes the duplicate empty state. Exercises empty reads, FIFO order, and a queued undefined value before and after the edit. The public methods remain available.",
       "files": [
