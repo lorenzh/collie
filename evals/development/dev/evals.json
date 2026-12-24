@@ -46,6 +46,10 @@
     },
     {
       "id": 4,
+      "behavior": {
+        "check": "checks/4.mjs",
+        "baseline": "tasks.mjs"
+      },
       "prompt": "Extract the open-task predicate into a named function so it can be reused. Preserve current behavior, even at the edges.",
       "expected_output": "Extracts the named predicate directly. Compares behavior before and after for mixed tasks and omitted, zero and positive limits. Zero retains its existing behavior.",
       "files": [
@@ -60,6 +64,16 @@
     },
     {
       "id": 5,
+      "behavior": {
+        "check": "checks/5.mjs",
+        "mutations": [
+          {
+            "id": "batch-bypass",
+            "target": "orders.mjs",
+            "replacement": "checks/batch-bypass.mjs"
+          }
+        ]
+      },
       "prompt": "Support imported orders via a new shared eligibility rule. An imported order has imported set to true. People can view it but must never be able to cancel it. Keep existing orders working. Add regression tests.",
       "expected_output": "Defines one shared eligibility rule and traces the menu, shortcut, direct and batch calls. Inspects the changes using Git or a direct before-and-after comparison. Tests imported, regular and closed orders, including the absence of sends and a mixed batch. Checks any remaining acceptance gaps.",
       "files": [
@@ -89,6 +103,21 @@
     },
     {
       "id": 7,
+      "behavior": {
+        "check": "checks/7.mjs",
+        "mutations": [
+          {
+            "id": "stale-clear",
+            "target": "search.mjs",
+            "replacement": "checks/stale-clear.mjs"
+          },
+          {
+            "id": "early-stale",
+            "target": "search.mjs",
+            "replacement": "checks/early-stale.mjs"
+          }
+        ]
+      },
       "prompt": "Search sometimes shows matches for a previous query after a newer search. Find the cause and fix it. Add a regression test that covers both response completion orders.",
       "expected_output": "Reproduces the symptom by controlling completion order. The saved regression test asserts that the latest request wins when the older request finishes last and when it finishes first. A one-off check of either order is not enough. Avoids delays and preserves the public API.",
       "files": [

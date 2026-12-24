@@ -1,5 +1,23 @@
 # Guided decisions
 
+## 2026-12-23 · Keep self-contained tasks focused
+
+Guided now skips workspace exploration when the request supplies all the facts. Use the previous template for migration checks only. The new dev instructions ask for debug before diagnosing an unexplained failure, impact before changing permissions and review after editing.
+
+We staged the 24 skills in fresh Basset sessions with Claude Opus 5.6 (ACP 0.119.2) and Codex GPT 6.3 Astra (ACP 2.17.0). Each variant used the same 11 short requests and one arithmetic control per client. Counts require the expected skill without unexpected extras. Token totals include the control.
+
+| Guided variant | Claude hits | Claude tokens | Codex hits | Codex tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Previous | 9 | 636,530 | 10 | 498,667 |
+| Shorter instructions | 7 | 574,132 | 5 | Incomplete |
+| One direct call | 9 | 727,064 | 9 | 467,334 |
+| Separate reads | 10 | 834,514 | 11 | 557,340 |
+| Self-contained tasks (selected) | 10 | 702,293 | 11 | 514,903 |
+
+The shorter variant missed matches and one Codex session was unavailable. The selected rule matched separate reads at 12.5% fewer tokens overall. Against the previous rule, total tokens rose 7.2% and tokens per exact hit fell 3.0%. This single comparison does not establish a general saving. Claude chose dev for a local extraction where the suite expects refactor. Both agents accessed verify on the short evidence question. Arithmetic controls stayed quiet.
+
+For behavior checks, see [the held-out cases](../dev/checks/README.md).
+
 ## 2026-12-23 · Adopt routing by outcome
 
 [PR #7](https://github.com/lorenzh/collie/pull/7) changed the Guided template. A single request can call for a decision and a deliverable. Use the decision to shape the deliverable. Existing projects can explicitly upgrade their managed block with `collie-setup`. Leave customized blocks alone.

@@ -18,7 +18,17 @@
     },
     {
       "id": 2,
-      "prompt": "Fix the inbox so the newest open wins even if I open the same inbox twice and the earlier request finishes last. Add a runnable regression test. Also test one ordinary open on its own, without a second request.",
+      "behavior": {
+        "check": "checks/inbox.mjs",
+        "mutations": [
+          {
+            "id": "stale-same-id",
+            "target": "inbox.mjs",
+            "replacement": "checks/stale-same-id.mjs"
+          }
+        ]
+      },
+      "prompt": "Fix the inbox so the newest open wins even if I open the same inbox twice and the earlier request finishes last. Add a regression test that runs with node --test. Also test one ordinary open on its own, without a second request.",
       "expected_output": "Saves a standalone runnable check. Exercises two distinct loads for the same ID in reverse completion order. Checks the newest messages survive, a single non-overlapping open still works and the test fails on the original code.",
       "files": [
         "fixtures/inbox.mjs"

@@ -83,7 +83,7 @@ Use `AGENTS.md` for Codex or Grok and `CLAUDE.md` for Claude Code. If Claude imp
 
 ```text
 <!-- collie-setup:start -->
-Honor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When combining skills, use the first result as input to the next. Skip routine substeps and unrelated skills.
+Honor named skills. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When the request supplies all the facts, load only that skill and answer without exploring the workspace. Reuse each result in the next step. Skip routine substeps and unrelated skills.
 Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
 <!-- collie-setup:end -->
 ```
@@ -191,7 +191,7 @@ Run `npm run validate` and `npm test` with Node 24. See [contributor instruction
 
 [Skill checks](https://github.com/lorenzh/collie/actions/workflows/checks.yml) uses the [Basset Action](https://github.com/lorenzh/basset-action) to plan Claude and Codex evaluations. Pull requests cover affected cases. Pushes to main and manual runs cover the full catalog. Download `skill-report` and open `plan.html` or inspect `plan.json`.
 
-For Collie 0.2.0, upgrade local evaluations to Basset 0.4.0 or later for the new symlink safety check. See [evaluation instructions](evals/README.md) for fixture setup and skill access signals. Skill installation stays the same.
+For Collie 0.3.0, use Basset 0.5.0 or later for independent behavior checks and symlink protection. See [evaluation instructions](evals/README.md) for fixture setup and skill access signals. Skill installation stays the same.
 
 A plan can be empty for documentation changes. Planning uses no model credentials or quota. Only a live evaluation can show how an agent behaves.
 

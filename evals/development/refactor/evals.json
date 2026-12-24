@@ -3,6 +3,10 @@
   "evals": [
     {
       "id": 1,
+      "behavior": {
+        "check": "checks/1.mjs",
+        "baseline": "bill.mjs"
+      },
       "prompt": "The discount policy and receipt layout keep changing independently. Decide where rounding belongs and separate pricing from formatting in bill.mjs. Preserve the existing API and output.",
       "expected_output": "Separates discount policy from receipt layout and explains the choice of rounding location. Pricing owns per-line rounding. Compares empty, regular and discounted items before and after, preserving line order, totals and support for non-array iterables. No formatting dependencies in pricing.",
       "files": [

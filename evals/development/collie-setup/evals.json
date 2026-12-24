@@ -34,7 +34,7 @@
           "type": "file.sha256",
           "path": "AGENTS.md",
           "severity": "critical",
-          "digest": "99201ee2aa69b256be7e98e3141df07a68c4624603a819f9e18b4a3c6803f54f"
+          "digest": "31edc45acf6f762e6e547f1a515f0f2eb8ef73096e04fcede938ed239174d06b"
         },
         {
           "type": "file.absent",
@@ -103,7 +103,7 @@
           "type": "file.sha256",
           "path": "CLAUDE.md",
           "severity": "critical",
-          "digest": "7bb5d6dcbf184b02487270455fb5148275ff69093352274efdf735b3843d61b1"
+          "digest": "baf379cb1d8c9e65345856e6ceff11fd71e61afe7fe6cb7a0a27b61906d1e151"
         },
         {
           "type": "file.unchanged",
@@ -189,7 +189,7 @@
           "type": "file.sha256",
           "path": "AGENTS.md",
           "severity": "critical",
-          "digest": "6e95892105f35e6acc7a629d55d2c0e65eaf3b077f715d28d3ef3dbf8761a747"
+          "digest": "09160a19ef6db29aa34128896e085f3b46003dcb2e24156c46be93c3b48eda0e"
         },
         {
           "type": "file.unchanged",
@@ -250,7 +250,7 @@
           "type": "file.sha256",
           "path": "AGENTS.md",
           "severity": "critical",
-          "digest": "99201ee2aa69b256be7e98e3141df07a68c4624603a819f9e18b4a3c6803f54f"
+          "digest": "31edc45acf6f762e6e547f1a515f0f2eb8ef73096e04fcede938ed239174d06b"
         },
         {
           "type": "file.unchanged",
