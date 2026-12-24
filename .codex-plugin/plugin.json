@@ -1,6 +1,6 @@
 {
   "name": "collie",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A development companion for planning, implementing, checking and shipping software.",
   "author": {
     "name": "Lorenz Hilpert"
