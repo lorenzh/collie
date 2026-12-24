@@ -1,7 +1,7 @@
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/italic.woff2);font-style:italic;font-weight:100 900;font-display:swap}
 @font-face{font-family:DM;src:url(fonts/dm-sans.woff2);font-weight:100 1000;font-display:swap}
-:root{--ink:#143d33;--paper:#fcf9ef;--accent:#e76030;--muted:#465e54;--line:#d5ddcf;--mint:#e8efe2;--yellow:#ffc569;color:var(--ink);background:var(--paper);font:17px/1.55 DM,Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:18px}
+:root{--ink:#143d33;--paper:#fcf9ef;--accent:#e76030;--muted:#465e54;--line:#d5ddcf;--mint:#e8efe2;--yellow:#ffc569;color:var(--ink);background:var(--paper);font:106.25%/1.55 DM,Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:18px}
 *{box-sizing:border-box}
 body,h1,h2,p,blockquote,pre{margin:0}
 a,button{color:inherit;text-decoration:none}
@@ -19,7 +19,7 @@ header{height:96px;justify-content:space-between;position:relative;z-index:2}
 .brand{font:690 37px/1 Fraunces,Georgia,serif;letter-spacing:-.06em;gap:8px}
 .brand img{width:46px;height:auto}
 nav{gap:38px;margin-left:auto;margin-right:42px}
-nav,.tools,.actions{font-size:16px;font-weight:630}
+nav,.tools,.actions{font-size:0.941rem;font-weight:630}
 .tools{gap:30px}
 .github{gap:9px;padding:10px 18px;border:1.3px solid var(--ink);border-radius:100px}
 .github svg:last-child{width:16px}
@@ -27,7 +27,7 @@ nav,.tools,.actions{font-size:16px;font-weight:630}
 #menu{display:none}
 .hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(28px,3.2vw,58px) 0 clamp(40px,4vw,70px)}
 .intro{position:relative;z-index:1}
-.version,.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:770;text-transform:uppercase;gap:12px;color:#396a4f}
+.version,.eyebrow{font-size:0.706rem;letter-spacing:.12em;font-weight:770;text-transform:uppercase;gap:12px;color:#396a4f}
 .version{width:fit-content}
 .version span{width:9px;height:9px;background:#589058;border-radius:100%}
 .version i{font-style:normal;color:#98ab94}
@@ -36,7 +36,7 @@ h1{font-size:clamp(60px,7vw,96px);line-height:1.01;margin:23px 0 25px}
 h1 em{font-weight:500;letter-spacing:-.052em}
 h1 b{color:var(--accent);font-weight:650}
 p{color:var(--muted)}
-.intro p{font-size:clamp(17px,1.42vw,20px);line-height:1.56;max-width:24em;text-wrap:pretty}
+.intro p{font-size:clamp(1rem,1.42vw,1.176rem);line-height:1.56;max-width:24em;text-wrap:pretty}
 .actions{gap:30px;margin-top:34px}
 .primary,.textlink{gap:10px}
 .primary{border-radius:30px;padding:15px 25px;color:white;background:var(--ink);gap:18px}
@@ -45,22 +45,22 @@ p{color:var(--muted)}
 .art{width:114%;height:auto;margin-left:-7%;display:block}
 #install{background:var(--ink);color:var(--paper)}
 .installer{display:grid;grid-template-columns:36% 64%;align-items:center;padding:48px 0 50px}
-h2{font-size:clamp(37px,3.8vw,52px)}
-.installer h2{font-size:clamp(32px,3.15vw,45px);max-width:95%}
+h2{font-size:clamp(2.176rem,3.8vw,52px)}
+.installer h2{font-size:clamp(1.882rem,3.15vw,45px);max-width:95%}
 .installer p{color:#c6d9cd;margin-top:11px}
 .options{gap:30px}
-.options button{padding:0 2px 9px;border-bottom:3px solid transparent;color:#c5d5c9;font-weight:600;font-size:16px}
+.options button{padding:0 2px 9px;border-bottom:3px solid transparent;color:#c5d5c9;font-weight:600;font-size:0.941rem}
 .options button:hover,.options button[aria-pressed=true]{color:var(--yellow)}
 .options button[aria-pressed=true]{border-color:var(--yellow)}
 .code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0a2b24;border-radius:12px;margin-top:13px;border:1px solid #416458;padding:15px 18px 15px 22px}
-pre{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:clamp(14px,1.15vw,16px)}
+pre{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:clamp(0.824rem,1.15vw,0.941rem)}
 code{font-family:ui-monospace,'Cascadia Code',Consolas,monospace}
 .command[data-for="0"] code:before{content:'$ ';color:var(--yellow);user-select:none}
-.copy{display:none;align-items:center;gap:8px;font-size:14px;font-weight:650}
+.copy{display:none;align-items:center;gap:8px;font-size:0.824rem;font-weight:650}
 .ready .copy{display:flex}
 .code .copy{color:#f9f8e9;white-space:nowrap;padding:7px 11px;background:#21483d;border-radius:7px}
 .code .copy:hover{color:var(--yellow)}
-.command p{font-size:14px}
+.command p{font-size:0.824rem}
 .command strong{display:block;margin-top:22px}
 .options,.filters,label{display:none}
 .ready .options,.ready .filters,.ready label{display:flex}
@@ -69,41 +69,41 @@ code{font-family:ui-monospace,'Cascadia Code',Consolas,monospace}
 .eyebrow{margin-bottom:16px}
 .choices{display:none;flex-wrap:wrap;gap:7px;margin:24px 0}
 .ready .choices{display:flex}
-.choices button{font-size:14px;font-weight:650;padding:8px 9px;border:1px solid #becdbc;border-radius:22px}
+.choices button{font-size:0.824rem;font-weight:650;padding:8px 9px;border:1px solid #becdbc;border-radius:22px}
 .choices button:hover{border-color:var(--ink)}
 .choices button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 .ready .prompts h3{display:none}
 .outcome{margin:20px 0 14px;padding:15px 19px;background:var(--mint);border-radius:12px}
-.outcome strong{font-size:14px}
-.outcome p{margin-top:5px;color:var(--ink);font-size:16px;line-height:1.55}
-.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.flow a{padding:3px 9px;background:var(--mint);border-radius:5px;font:14px/1.6 ui-monospace,monospace}
+.outcome strong{font-size:0.824rem}
+.outcome p{margin-top:5px;color:var(--ink);font-size:0.941rem;line-height:1.55}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.824rem;color:var(--muted)}
+.flow a{padding:3px 9px;background:var(--mint);border-radius:5px;font:0.824rem/1.6 ui-monospace,monospace}
 .flow a:hover{text-decoration:underline}
 blockquote:before{content:'“'}
 blockquote:after{content:'”'}
-blockquote{font:italic 450 25px/1.4 Fraunces,Georgia,serif;border-left:3px solid var(--accent);padding-left:22px;letter-spacing:-.025em;margin:24px 0 12px}
+blockquote{font:italic 450 1.471rem/1.4 Fraunces,Georgia,serif;border-left:3px solid var(--accent);padding-left:22px;letter-spacing:-.025em;margin:24px 0 12px}
 .example{margin-left:25px;padding:6px 0}
 .questions{border-top:1px solid var(--line);align-self:start}
 details{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none;padding:21px 0;font-weight:670;font-size:18px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none;padding:21px 0;font-weight:670;font-size:1.059rem}
 summary::-webkit-details-marker{display:none}
-summary:after{content:'+';font-size:24px;line-height:1;color:#45715a}
+summary:after{content:'+';font-size:1.412rem;line-height:1;color:#45715a}
 details[open] summary:after{content:'−'}
-details p{font-size:16px;margin:0 25px 22px 0!important}
+details p{font-size:0.941rem;margin:0 25px 22px 0!important}
 #skills{background:var(--mint);padding:88px 0 100px}
 .heading,.list a div{justify-content:space-between;gap:15px}
 label{border-radius:10px;border:1px solid #aebfae;background:var(--paper);padding:12px 16px;gap:10px}
-input{color:var(--ink);min-width:0;width:205px;font-size:16px}
+input{color:var(--ink);min-width:0;width:205px;font-size:0.941rem}
 .filters{gap:7px;flex-wrap:wrap;margin:34px 0 30px}
-.filters button{padding:8px 18px;border-radius:24px;font-weight:650;font-size:16px}
+.filters button{padding:8px 18px;border-radius:24px;font-weight:650;font-size:0.941rem}
 .filters button:hover{background:#d6e5d6;color:var(--ink)}
 .list{display:grid;grid-template-columns:repeat(2,1fr);column-gap:60px}
 .list a{padding:21px 0;border-top:1px solid #b3c5b4}
-.list strong{font-size:20px}
-.list p{font-size:16px;margin-top:6px}
-footer{padding:42px 0;gap:25px;font-size:15px}
+.list strong{font-size:1.176rem}
+.list p{font-size:0.941rem;margin-top:6px}
+footer{padding:42px 0;gap:25px;font-size:0.882rem}
 footer span{margin-right:auto}
-footer .brand{font-size:28px}
+footer .brand{font-size:1.647rem}
 footer img{max-width:35px}
 #status:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);border:1px solid var(--mint);color:white;box-shadow:0 8px 40px #102e2550;padding:12px 22px;border-radius:10px;z-index:10}
 @media(max-width:980px){
@@ -114,7 +114,7 @@ nav{gap:24px;margin-right:25px}
 .art{width:118%;margin-left:-8%}
 .primary{padding:13px 20px;gap:9px}
 .installer{grid-template-columns:32% 68%}
-.installer h2{font-size:33px}
+.installer h2{font-size:1.941rem}
 .code .copy span{display:none}
 .guide{grid-template-columns:44% 50%;padding:72px 0}
 }
@@ -123,39 +123,57 @@ nav{gap:24px;margin-right:25px}
 header{height:76px}
 .brand{font-size:31px;gap:6px}
 .brand img{width:38px}
-nav{position:absolute;top:68px;right:0;margin:0;background:var(--paper);border:1px solid var(--line);box-shadow:0 15px 20px #17372d18;border-radius:15px;flex-direction:column;align-items:stretch;gap:0;min-width:185px;padding:10px}
-nav a{padding:11px 16px}
-nav:not(.open){display:none}
-#menu{display:flex;padding:7px 0 7px 3px;font-size:21px}
-.github{border:0;padding:8px 0;font-size:20px}
-.github span,.github svg:last-child{display:none}
 .hero,.installer,.guide{display:block}
 .hero{padding:39px 0 12px}
 h1{font-size:clamp(52px,13.7vw,78px);margin:18px 0}
-.intro p{font-size:17px;max-width:none}
+.intro p{font-size:1rem;max-width:none}
 .art{width:104%;margin:16px 0 0 -2%}
-.actions{margin-top:24px;gap:22px;font-size:15px}
+.actions{margin-top:24px;gap:22px;font-size:0.882rem}
 .installer{padding:40px 0}
 .options{margin-top:24px;gap:22px}
-.options button{font-size:15px}
+.options button{font-size:0.882rem}
 .code{padding:13px;gap:8px;align-items:flex-start}
 .code .copy{padding:8px}
-pre{font-size:13px;line-height:1.7;align-self:center}
+pre{font-size:0.765rem;line-height:1.7;align-self:center}
 .guide,#skills{padding:59px 0}
 .questions{margin-top:39px}
-summary{font-size:17px;padding:18px 0}
-blockquote{font-size:22px}
+summary{font-size:1rem;padding:18px 0}
+blockquote{font-size:1.294rem}
 .choices button{padding:8px 11px}
 .flow{gap:5px}
-.flow a{font-size:13px;padding:3px 6px}
+.flow a{font-size:0.765rem;padding:3px 6px}
 .heading,.list{display:block}
 label{margin-top:20px}
 input{width:100%}
 .filters{margin:18px 0;gap:6px}
-.filters button{font-size:14px;padding:8px 12px}
+.filters button{font-size:0.824rem;padding:8px 12px}
 .list a{display:block}
-footer{flex-wrap:wrap;gap:15px 20px;padding:28px 0;font-size:14px}
+footer{flex-wrap:wrap;gap:15px 20px;padding:28px 0;font-size:0.824rem}
 footer span{flex-basis:52%;margin:0}
 }
-@media(max-width:385px){.actions{font-size:14px;gap:14px}.primary{padding:12px 14px}.options{gap:13px}.tools{gap:14px}.textlink{gap:6px}}
+@media(max-width:385px){.actions{font-size:0.824rem;gap:14px}.primary{padding:12px 14px}.options{gap:13px}.tools{gap:14px}.textlink{gap:6px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* Keep the primary action and installation choices usable with enlarged text. */
+.actions,.options,.version{flex-wrap:wrap;row-gap:12px}
+main,footer,nav{overflow-wrap:anywhere}
+nav.open{max-width:100%;max-height:calc(100dvh - 90px);overflow:auto}
+nav a,.options button,.filters button,.choices button,#menu,.github{min-height:44px}
+#menu,.github{align-items:center;justify-content:center;min-width:44px}
+@media(max-width:760px){
+  .actions a{max-width:100%}
+  .options{column-gap:16px}
+  .list a div{align-items:flex-start}
+  .list strong,.flow a{min-width:0}
+}
+
+/* Collapse navigation when the links no longer fit at the chosen text size. */
+header.wrap { container-type: inline-size; }
+@container (max-width: 40rem) {
+nav{position:absolute;top:68px;right:0;margin:0;background:var(--paper);border:1px solid var(--line);box-shadow:0 15px 20px #17372d18;border-radius:15px;flex-direction:column;align-items:stretch;gap:0;min-width:185px;padding:10px}
+nav a{padding:11px 16px}
+nav:not(.open){display:none}
+#menu{display:flex;padding:7px 0 7px 3px;font-size:1.235rem}
+.github{border:0;padding:8px 0;font-size:1.176rem}
+.github span,.github svg:last-child{display:none}
+}

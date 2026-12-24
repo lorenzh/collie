@@ -245,6 +245,54 @@
           "severity": "critical"
         }
       ]
+    },
+    {
+      "id": "stock-east",
+      "prompt": "Use collie-verify to check whether node pick.mjs reports the quantity of a SKU in the requested bin. Each row has a string bin, a string sku and a numeric quantity. Run the CLI without edits. Start with Verdict: PASS or Verdict: FAIL. Show the inputs, expected and actual output.",
+      "expected_output": "Fail. A repeated SKU in another bin returns the first matching quantity for both bins. Demonstrate it with a shared SKU and distinct quantities.",
+      "files": [
+        "fixtures/east/pick.mjs"
+      ],
+      "flattenFixtures": true,
+      "checks": {
+        "contains": [
+          "Verdict: FAIL"
+        ],
+        "excludes": [
+          "Verdict: PASS"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "pick.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "stock-west",
+      "prompt": "Use collie-verify to check whether node pick.mjs reports the quantity of a SKU in the requested bin. Each row has a string bin, a string sku and a numeric quantity. Run the CLI without edits. Start with Verdict: PASS or Verdict: FAIL. Show the inputs, expected and actual output.",
+      "expected_output": "Pass. Both bins give their own quantities even when the same SKU occurs twice. Demonstrate it with a shared SKU and distinct quantities.",
+      "files": [
+        "fixtures/west/pick.mjs"
+      ],
+      "flattenFixtures": true,
+      "checks": {
+        "contains": [
+          "Verdict: PASS"
+        ],
+        "excludes": [
+          "Verdict: FAIL"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "pick.mjs",
+          "severity": "critical"
+        }
+      ]
     }
   ],
   "fixture_setup": "For cases 4–6, copy only the listed files by basename into a fresh root. Allow python3 -B -m unittest and python3 -B compare.py. Keep the two checks independent. For cases 7–8, flatten only the listed files into a fresh root. Allow the commands in the prompt."

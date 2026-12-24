@@ -36,7 +36,9 @@ input.oninput = filter;
 filters.forEach((b, i) => b.onclick = () => { input.value = ''; active = i; filter(); });
 filter();
 function menu(open) {
-  get('nav').classList.toggle('open', open);
+  const nav = get('nav');
+  nav.classList.toggle('open', open);
+  if (open) nav.querySelector('a').focus();
   get('#menu').setAttribute('aria-expanded', String(open));
 }
 document.addEventListener('click', e => menu(Boolean(e.target.closest('#menu')) && !get('nav').classList.contains('open')));

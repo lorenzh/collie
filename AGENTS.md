@@ -51,6 +51,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [collie-docs](skills/development/collie-docs/SKILL.md) | `development` |
 | [collie-prose](skills/development/collie-prose/SKILL.md) | `development` |
 | [collie-dev](skills/development/collie-dev/SKILL.md) | `development` |
+| [collie-frontend](skills/development/collie-frontend/SKILL.md) | `development` |
 | [collie-orchestrate](skills/development/collie-orchestrate/SKILL.md) | `development` |
 | [collie-worktrees](skills/development/collie-worktrees/SKILL.md) | `development` |
 | [collie-architect](skills/development/collie-architect/SKILL.md) | `development` |
