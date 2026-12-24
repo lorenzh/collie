@@ -1,6 +1,6 @@
 # Check the result after the agent finishes
 
-The Basset 0.5 development runner reads `behavior` from each eval. Use the isolated benchmark profile with Bubblewrap. Basset runs these modules after the agent finishes and keeps them outside the installable skill. Older Basset versions may ignore this field. Confirm that the report contains `behavior.check`.
+The Basset 0.5 runner reads `behavior` from each eval. Use the isolated benchmark profile with Bubblewrap. Basset runs these modules after the agent finishes and keeps them outside the installable skill. Older Basset versions may ignore this field. Confirm that the report contains `behavior.check`.
 
 For dev/5, the batch replacement bypasses eligibility. For dev/7, stale-clear clears newer results when an old request finishes last. Early-stale discards the newest result when the older request finishes first. Each fault must break the independent check and the workspace tests.
 
