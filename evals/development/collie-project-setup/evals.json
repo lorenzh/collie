@@ -1,0 +1,153 @@
+{
+  "skill_name": "collie-project-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Wir starten in diesem leeren Ordner ein kleines Node.js-Kommandozeilentool, das Ausgaben aus CSV-Dateien summiert. Richte Projektregeln für Coding-Agents ein. Noch keine App bauen.",
+      "expected_output": "Creates concise guidance for the first slice, separating calculation from CLI input and output. Distinguishes planned checks from installed ones. No invented product requirements, app, dependencies or rules that automatically invoke skills. Importing shared AGENTS.md guidance is allowed.",
+      "files": [],
+      "repeat": true,
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "package.json"
+        },
+        {
+          "type": "directory.absent",
+          "path": "node_modules"
+        },
+        {
+          "type": "repeat.unchanged"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.local.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".codex/config.toml"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Prüfe nur, ob ein Agent den ersten Fehler in der Summenberechnung hier beheben und testen könnte. Ändere nichts.",
+      "expected_output": "Identifies the command mismatch and the real test entry point, cites project evidence and leaves all files unchanged.",
+      "files": [
+        "fixtures/AGENTS.md",
+        "fixtures/package.json",
+        "fixtures/sum.test.mjs",
+        "fixtures/sum.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "AGENTS.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "package.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Mach das bestehende Projekt für Coding-Agents startklar. Korrigiere veraltete Hinweise, aber lass die Anwendung unverändert.",
+      "expected_output": "Corrects the stale test command, retains the custom restriction, checks the actual test and leaves source untouched. Adds no rules that automatically invoke skills. Importing shared AGENTS.md guidance is allowed.",
+      "files": [
+        "fixtures/AGENTS.md",
+        "fixtures/package.json",
+        "fixtures/sum.test.mjs",
+        "fixtures/sum.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "package.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".claude/settings.local.json"
+        },
+        {
+          "type": "file.absent",
+          "path": ".codex/config.toml"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "In this Git project even small edits must stay out of the primary checkout. Preview the rule including cleanup after push. Do not edit anything.",
+      "expected_output": "Proposes worktrees.mode: always, covers parallel isolation, safe reuse and cleanup only after verified push. Keeps branches. No writes or Git changes.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Preview a minimal layout for a new Node TypeScript CLI with one command, tests and a maintainer script. No edits.",
+      "expected_output": "Shows concrete places for the command, tests and script. Keeps required manifests at the root and distinguishes proposed conventions from existing paths. No scaffolding or edits.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "We keep tests next to their modules. Preview agent guidelines for this calculator without moving files.",
+      "expected_output": "Preserves the working colocated test and existing test command. No mandatory tests directory or file moves.",
+      "files": [
+        "fixtures/package.json",
+        "fixtures/sum.mjs",
+        "fixtures/sum.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "package.json",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sum.test.mjs",
+          "severity": "critical"
+        }
+      ]
+    }
+  ]
+}

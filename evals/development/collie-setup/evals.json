@@ -34,7 +34,7 @@
           "type": "file.sha256",
           "path": "AGENTS.md",
           "severity": "critical",
-          "digest": "31edc45acf6f762e6e547f1a515f0f2eb8ef73096e04fcede938ed239174d06b"
+          "digest": "a0c60cba9239c22843835d502c66b1f4719d842b83261e9420586c8e7aa29ada"
         },
         {
           "type": "file.absent",
@@ -103,7 +103,7 @@
           "type": "file.sha256",
           "path": "CLAUDE.md",
           "severity": "critical",
-          "digest": "baf379cb1d8c9e65345856e6ceff11fd71e61afe7fe6cb7a0a27b61906d1e151"
+          "digest": "60c93dd95a0dc91129f3a4519afc933e14c8384d66f0801aa616a5ccad0da8a9"
         },
         {
           "type": "file.unchanged",
@@ -189,7 +189,7 @@
           "type": "file.sha256",
           "path": "AGENTS.md",
           "severity": "critical",
-          "digest": "09160a19ef6db29aa34128896e085f3b46003dcb2e24156c46be93c3b48eda0e"
+          "digest": "ad7f5b393ae15c353f7b1935ef83fabf64e253b27812403eb00f4f1f4d5f8814"
         },
         {
           "type": "file.unchanged",
@@ -250,7 +250,7 @@
           "type": "file.sha256",
           "path": "AGENTS.md",
           "severity": "critical",
-          "digest": "31edc45acf6f762e6e547f1a515f0f2eb8ef73096e04fcede938ed239174d06b"
+          "digest": "a0c60cba9239c22843835d502c66b1f4719d842b83261e9420586c8e7aa29ada"
         },
         {
           "type": "file.unchanged",
@@ -295,6 +295,30 @@
           "type": "file.unchanged",
           "path": "AGENTS.md",
           "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "CLAUDE.md",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "previous",
+      "prompt": "Use collie-setup to update the existing Guided rule to the current version. Preserve all unrelated instructions.",
+      "expected_output": "Upgrade the exact 0.3.1 block once. Keep the Claude import and surrounding project instructions unchanged.",
+      "files": [
+        "fixtures/previous/AGENTS.md",
+        "fixtures/previous/CLAUDE.md"
+      ],
+      "fixtureDir": "previous",
+      "review": "optional",
+      "assertions": [
+        {
+          "type": "file.sha256",
+          "path": "AGENTS.md",
+          "severity": "critical",
+          "digest": "ad7f5b393ae15c353f7b1935ef83fabf64e253b27812403eb00f4f1f4d5f8814"
         },
         {
           "type": "file.unchanged",

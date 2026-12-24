@@ -2,43 +2,64 @@
   {
     "id": "trace",
     "expected": [
-      "dev"
+      "collie-dev"
     ],
     "prompt": "Erkläre mir anhand des Quellcodes, welchen Weg eine Bestellung vom Eingang bis zur Bestätigung nimmt."
   },
   {
     "id": "feature",
     "expected": [
-      "dev"
+      "collie-dev"
     ],
     "prompt": "Erweitere die bestehende CSV-Ausgabe um eine optionale Spalte für den Bestellstatus. Ohne Option soll alles wie bisher aussehen."
   },
   {
     "id": "split",
     "expected": [
-      "refactor"
+      "collie-dev"
     ],
     "prompt": "Ziehe die Formatierung aus dieser JS-Funktion in eine eigene Funktion, ohne die Ausgabe zu ändern. Gib mir den umgebauten Code hier. function send(user, mail){return mail(user.email, 'Hallo '+user.name+'!')}"
   },
   {
     "id": "failure",
     "expected": [
-      "debug"
+      "collie-debug"
     ],
     "prompt": "Beim schnellen Wechsel zwischen zwei Konten sehe ich manchmal noch alte Nachrichten. Wie können wir die Ursache im Code eingrenzen?"
   },
   {
     "id": "proof",
     "expected": [
-      "verify"
+      "collie-verify"
     ],
     "prompt": "Reichen diese Testresultate als Nachweis, dass die Altersgrenze ab 18 korrekt umgesetzt ist? 17 wird abgewiesen, 19 zugelassen. Welche Prüfung fehlt?"
   },
   {
     "id": "defect",
     "expected": [
-      "review"
+      "collie-review"
     ],
     "prompt": "Prüfe diesen Patch vor dem Merge auf konkrete Fehler. Die Anforderung lautet: 18-Jährige dürfen teilnehmen. Die Änderung ersetzt age >= 18 durch age > 18. Kein Code nötig."
+  },
+  {
+    "id": "merge-ready",
+    "expected": [
+      "collie-land"
+    ],
+    "prompt": "Darf PR 42 schon gemergt werden? Alle Tests sind grün, aber ein verpflichtender Review-Thread ist noch offen. Nur einschätzen, nichts ändern."
+  },
+  {
+    "id": "design-review",
+    "expected": [
+      "collie-architect"
+    ],
+    "prompt": "Wir planen eine gemeinsame Suchergebnisliste. Jede Antwort soll die Liste überschreiben, sobald sie ankommt. Prüfe den Entwurf vor der Implementierung."
+  },
+  {
+    "id": "pr-copy",
+    "expected": [
+      "collie-pr"
+    ],
+    "prompt": "Schreibe nur Titel und Beschreibung für einen Pull Request. Die Änderung erhält das Limit 0 und setzt nur fehlende Limits auf 10. Die Tests sind grün."
   }
 ]

@@ -7,9 +7,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const path = file => fileURLToPath(new URL('../' + file, import.meta.url));
-const script = path('evals/development/worktrees/make-fixture.sh');
-const preflight = path('skills/development/worktrees/scripts/check-cleanup.mjs');
-const { evals } = JSON.parse(readFileSync(path('evals/development/worktrees/evals.json'), 'utf8'));
+const script = path('evals/development/collie-worktrees/make-fixture.sh');
+const preflight = path('skills/development/collie-worktrees/scripts/check-cleanup.mjs');
+const { evals } = JSON.parse(readFileSync(path('evals/development/collie-worktrees/evals.json'), 'utf8'));
 const branch = 'feat/pad-v2';
 
 // Same call as Basset: the script runs directly with a new project path, the mode and a small environment.

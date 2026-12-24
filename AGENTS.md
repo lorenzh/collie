@@ -40,30 +40,31 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Skill | Category |
 |---|---|
-| [assess](skills/product/assess/SKILL.md) | `product` |
-| [issue](skills/product/issue/SKILL.md) | `product` |
-| [triage](skills/product/triage/SKILL.md) | `product` |
-| [roadmap](skills/product/roadmap/SKILL.md) | `product` |
+| [collie-assess](skills/product/collie-assess/SKILL.md) | `product` |
+| [collie-issue](skills/product/collie-issue/SKILL.md) | `product` |
+| [collie-triage](skills/product/collie-triage/SKILL.md) | `product` |
+| [collie-roadmap](skills/product/collie-roadmap/SKILL.md) | `product` |
 | [collie](skills/development/collie/SKILL.md) | `development` |
 | [collie-help](skills/development/collie-help/SKILL.md) | `development` |
 | [collie-setup](skills/development/collie-setup/SKILL.md) | `development` |
-| [project-setup](skills/development/project-setup/SKILL.md) | `development` |
-| [docs](skills/development/docs/SKILL.md) | `development` |
-| [prose](skills/development/prose/SKILL.md) | `development` |
-| [dev](skills/development/dev/SKILL.md) | `development` |
-| [orchestrate](skills/development/orchestrate/SKILL.md) | `development` |
-| [worktrees](skills/development/worktrees/SKILL.md) | `development` |
-| [architect](skills/development/architect/SKILL.md) | `development` |
-| [impact](skills/development/impact/SKILL.md) | `development` |
-| [audit](skills/development/audit/SKILL.md) | `development` |
-| [refactor](skills/development/refactor/SKILL.md) | `development` |
-| [simplify](skills/development/simplify/SKILL.md) | `development` |
-| [review](skills/development/review/SKILL.md) | `development` |
-| [debug](skills/development/debug/SKILL.md) | `development` |
-| [verify](skills/development/verify/SKILL.md) | `development` |
-| [commit](skills/git/commit/SKILL.md) | `git` |
-| [ship](skills/shipping/ship/SKILL.md) | `shipping` |
-| [pr](skills/github/pr/SKILL.md) | `github` |
+| [collie-project-setup](skills/development/collie-project-setup/SKILL.md) | `development` |
+| [collie-docs](skills/development/collie-docs/SKILL.md) | `development` |
+| [collie-prose](skills/development/collie-prose/SKILL.md) | `development` |
+| [collie-dev](skills/development/collie-dev/SKILL.md) | `development` |
+| [collie-orchestrate](skills/development/collie-orchestrate/SKILL.md) | `development` |
+| [collie-worktrees](skills/development/collie-worktrees/SKILL.md) | `development` |
+| [collie-architect](skills/development/collie-architect/SKILL.md) | `development` |
+| [collie-impact](skills/development/collie-impact/SKILL.md) | `development` |
+| [collie-audit](skills/development/collie-audit/SKILL.md) | `development` |
+| [collie-refactor](skills/development/collie-refactor/SKILL.md) | `development` |
+| [collie-simplify](skills/development/collie-simplify/SKILL.md) | `development` |
+| [collie-review](skills/development/collie-review/SKILL.md) | `development` |
+| [collie-debug](skills/development/collie-debug/SKILL.md) | `development` |
+| [collie-verify](skills/development/collie-verify/SKILL.md) | `development` |
+| [collie-commit](skills/git/collie-commit/SKILL.md) | `git` |
+| [collie-ship](skills/shipping/collie-ship/SKILL.md) | `shipping` |
+| [collie-land](skills/github/collie-land/SKILL.md) | `github` |
+| [collie-pr](skills/github/collie-pr/SKILL.md) | `github` |
 
 ## Conventions
 
@@ -71,7 +72,7 @@ No build and no dependencies — the deliverables are the skill folders.
 - Keep skills generic. Put local preferences in user or project rules and use sensible defaults.
 - `name` in frontmatter equals the folder name: lowercase letters, digits, hyphens, max. 64 characters, never "anthropic" or "claude".
 - Keep skills exactly two levels deep: `skills/<category>/<name>/`. Category names use lowercase letters and single hyphens.
-- Keep skill names unique across categories. The frontmatter name equals the leaf folder name.
+- Reserve `collie` for the entry point. Prefix every specialist with `collie-`, e.g. `development/collie-review`. Keep skill names unique across categories. The frontmatter name equals the leaf folder name.
 - Keep `SKILL.md` out of the repo root, `skills/` and category folders. Those files shadow the skills below them.
 - Keep template files as `*.tmpl`. When `skills/` is empty the CLI searches the whole repo and scans any `SKILL.md` it finds, including a template's.
 - Put eval scenarios and eval run output under `evals/<category>/<name>/`, outside the skill folder. Each eval folder must match a skill in the same category. `evals/**/results/` is gitignored.

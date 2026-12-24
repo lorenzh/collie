@@ -440,7 +440,7 @@ test('a documented collection can ship its first skill without manifest changes'
   const empty = f.run();
   assert.equal(empty.status, 0, empty.stdout);
   assert.match(empty.stdout, /2 skill\(s\) checked: 0 error\(s\), 0 warning/);
-  f.write('skills/development/debug/SKILL.md', markdown('debug'));
+  f.write('skills/development/collie-debug/SKILL.md', markdown('collie-debug'));
   const populated = f.run();
   assert.equal(populated.status, 0, populated.stdout);
   assert.match(populated.stdout, /3 skill\(s\) checked: 0 error\(s\), 0 warning/);

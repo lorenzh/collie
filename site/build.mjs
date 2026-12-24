@@ -22,7 +22,7 @@ const icon = n => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strok
 const logo = '<a class="brand" href="#top"><img width="46" height="46" src="mark.svg" alt="">Collie</a>';
 const html = () => {
   const labels = ['Install', 'Docs', 'Skills'];
-  const info = 'A set of 24 open-source skills for Claude Code and Codex. Describe what you want to build. Collie helps your agent plan, code and check the result.';
+  const info = 'A set of ' + ids.length + ' open-source skills for Claude Code and Codex. Describe what you want to build. Collie helps your agent plan, code and check the result.';
   const copy = 'Copy';
   const prompts = examples.map(({label, prompt, project, result, skills}) => {
     const links = skills.map(name => {
@@ -40,9 +40,10 @@ const html = () => {
   });
   const topics = [
     ['How do I start?', 'Choose one installation method above. Open your project in a new agent session and start with “Collie”. If you are unsure, ask “Collie-help, how do I ask for an explanation without changing files?”'],
-    ['What is a skill?', 'A skill is a set of instructions your coding agent can read for one task. Collie picks a starting point and brings in specialists when useful. You can also name a skill directly, such as “audit” for a read-only assessment.'],
+    ['What is a skill?', 'A skill is a set of instructions your coding agent can read for one task. Collie picks a starting point and brings in specialists when useful. You can also name a skill directly, such as “collie-audit” for a read-only assessment.'],
     ['Can Collie start automatically?', 'Ask “Collie-setup, preview automatic activation for this project.” Review the proposed rule in CLAUDE.md or AGENTS.md. If it looks right, ask Collie-setup to enable it. Shared project rules also affect teammates.'],
-    ['How can I keep changes small?', 'Ask for a plan first. Try “Find one maintainability problem in the checkout flow. Explain the tradeoff and wait before editing.” For parallel work, ask project-setup about Git worktrees. Each worktree keeps a separate copy of the files.'],
+    ['How can I keep changes small?', 'Ask for a plan first. Try “Find one maintainability problem in the checkout flow. Explain the tradeoff and wait before editing.” For parallel work, ask collie-project-setup about Git worktrees. Each worktree keeps a separate copy of the files.'],
+    ['What changed in 0.4?', 'Specialists now start with collie-. For example, use collie-review with npx skills or collie:collie-review in a namespaced plugin. Update the plugin or repeat the skills install, restart your client and ask collie-setup to refresh Guided. Check who owns old names before removing them.'],
     ['What if the skills are missing?', 'Restart the session in the project where you installed Collie. Check the plugin list or run npx skills list in the project folder. Use one installation method per client. Remove duplicates only after saving local changes.'],
     ['How do I update or disable Collie?', 'For a skills CLI install, run npx skills update. For a plugin, refresh its marketplace and update Collie in the client. Before uninstalling, ask collie-setup to remove only its unchanged activation block. Check the diff if you customized it.']
   ];
@@ -85,7 +86,7 @@ ${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${label}</button>`)
 </div>
 <div class="prompts" aria-live="polite">${prompts.join('')}</div></div>
 <div class="questions">${topics.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
-<section id="skills"><div class="wrap"><div class="eyebrow">Skill library</div><div class="heading"><h2>Meet the 24 skills</h2><label>${icon('search')}<input type="search" aria-label="Search skills" placeholder="Search skills"></label></div>
+<section id="skills"><div class="wrap"><div class="eyebrow">Skill library</div><div class="heading"><h2>Meet the ${ids.length} skills</h2><label>${icon('search')}<input type="search" aria-label="Search skills" placeholder="Search skills"></label></div>
 <div class="filters">${groups.map(([en],i)=>`<button aria-pressed="${i===0}">${en}</button>`).join('')}</div>
 <div class="list">${groups.map(([en,items],i)=>items.map(([name,a])=>`<a data-group="${i}" href="${repo}/blob/main/${paths.get(name)}"><div><strong>${name}</strong>${icon('link')}</div><p>${a}</p></a>`).join('')).join('')}</div>
 <p class="empty" role="status" hidden>No matching skills. Try a different search.</p>

@@ -20,11 +20,28 @@ const members = [...readme.matchAll(/^\| [a-z-]+ \| \[([a-z-]+)\]\(skills\//gm)]
 test("the documented Collie install includes the development collection and delivery skills once", () => {
   assert.deepEqual([...members].sort(), [...categories.keys()].sort());
   const development = [...categories.keys()].filter(name => categories.get(name) === "development");
-  const expected = [...development, "assess", "issue", "triage", "roadmap", "commit", "pr", "ship"];
+  const expected = [...development, "collie-assess", "collie-issue", "collie-triage", "collie-roadmap", "collie-commit", "collie-pr", "collie-land", "collie-ship"];
   assert.deepEqual([...members].sort(), expected.sort());
   for (const name of members) {
+    assert.match(name, /^collie(?:-[a-z0-9-]+)?$/);
     const file = `skills/${categories.get(name)}/${name}/SKILL.md`;
     assert.equal(read(file).match(/^name: (.+)$/m)?.[1], name, file);
+  }
+});
+
+test("discovery, companions and skill links use registered names", () => {
+  for (const entry of JSON.parse(read('evals/discovery.json'))) {
+    for (const name of entry.expected) assert.ok(categories.has(name), name);
+  }
+  for (const [name, category] of categories) {
+    const body = read(`skills/${category}/${name}/SKILL.md`);
+    for (const [, target] of body.matchAll(/`(collie-[a-z0-9-]+)`/g)) {
+      assert.ok(categories.has(target), name + ' → ' + target);
+    }
+    const { evals } = JSON.parse(read(`evals/${category}/${name}/evals.json`));
+    for (const rule of evals.flatMap(entry => entry.assertions ?? [])) {
+      if (rule.type.startsWith('skill.')) assert.ok(categories.has(rule.name), rule.name);
+    }
   }
 });
 
@@ -37,14 +54,15 @@ test("manual and managed activation use the same complete block", () => {
   assert.match(blocks[1], /only when/);
   assert.deepEqual(readme.match(block), blocks);
   for (const name of ["collie", "collie-help"]) {
-    assert.match(read(`skills/development/${name}/SKILL.md`), /`prose`/);
+    assert.match(read(`skills/development/${name}/SKILL.md`), /`collie-prose`/);
   }
 });
 
 test("setup keeps earlier blocks available for migration", () => {
   const legacy = read("skills/development/collie-setup/references/legacy.md");
   const blocks = legacy.match(/^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm);
-  assert.equal(blocks?.length, 4);
+  assert.equal(blocks?.length, 5);
+  assert.match(blocks.shift(), /When the request supplies all the facts/);
   assert.match(blocks.shift(), /Honor named skills/);
   assert.match(blocks[0], /directly matches/);
   assert.equal(blocks[1].split("\n").filter(line => !line.startsWith("Before changing")).join("\n"), blocks[2]);

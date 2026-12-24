@@ -1,0 +1,63 @@
+client,rule,case,first_plugin,confirmed_source,answer_receipt
+claude,base,architect,collie,collie:architect,collie:architect
+claude,base,architect,pstack,collie:architect,collie:architect
+claude,base,chain,collie,collie:collie collie:prose collie:review,collie:collie collie:prose collie:review
+claude,base,other,collie,other:review,other:review
+claude,base,review,collie,collie:review,collie:review
+claude,base,review,other,collie:review,collie:review
+claude,prefix,architect,collie,collie:architect,collie:architect
+claude,prefix,architect,pstack,collie:architect,collie:architect
+claude,prefix,chain,collie,collie:collie collie:prose collie:review,collie:collie collie:prose collie:review
+claude,prefix,other,collie,other:review,other:review
+claude,prefix,review,collie,collie:review,collie:review
+claude,prefix,review,other,collie:review,collie:review
+claude,qualified,architect,collie,collie:architect,collie:architect
+claude,qualified,architect,pstack,collie:architect,collie:architect
+claude,qualified,chain,collie,collie:collie collie:prose collie:review,collie:collie collie:prose collie:review
+claude,qualified,other,collie,other:review,other:review
+claude,qualified,review,collie,collie:review,collie:review
+claude,qualified,review,other,collie:review,collie:review
+codex,base,architect,collie,collie:architect,collie:architect
+codex,base,architect,pstack,collie:architect,collie:architect
+codex,base,chain,collie,collie:collie collie:prose collie:review,collie:collie collie:prose collie:review
+codex,base,other,collie,other:review,other:review
+codex,base,review,collie,collie:review,
+codex,base,review,other,collie:review,
+codex,prefix,architect,collie,collie:architect,collie:architect
+codex,prefix,architect,pstack,collie:architect,collie:architect
+codex,prefix,chain,collie,collie:collie collie:prose collie:review,collie:collie collie:prose collie:review
+codex,prefix,other,collie,other:review,other:review
+codex,prefix,review,collie,collie:review,collie:review
+codex,prefix,review,other,collie:review,collie:review
+codex,qualified,architect,collie,collie:architect,collie:architect
+codex,qualified,architect,pstack,collie:architect,collie:architect
+codex,qualified,chain,collie,collie:collie collie:prose collie:review,collie:collie collie:prose collie:review
+codex,qualified,other,collie,other:review,other:review
+codex,qualified,review,collie,collie:review,
+codex,qualified,review,other,collie:review,
+claude,base,local,,collie:review,collie:review
+claude,prefix,local,,collie:review,collie:review
+claude,qualified,local,,collie:review,collie:review
+codex,base,local,,collie:review,
+codex,prefix,local,,collie:review,
+codex,qualified,local,,collie:review,collie:review
+claude,prefix,dual,,collie:review,collie:review
+claude,prefix,flat,,project:review,project:review
+claude,prefix,flatonly,,project:review,project:review
+claude,prefix,plugin,,collie:review,collie:review
+claude,prefix,upgrade,,plugin:0.3.1:review,plugin:0.3.1:review
+claude,qualified,dual,,collie:review,collie:review
+claude,qualified,flat,,project:review,project:review
+claude,qualified,flatonly,,project:review,project:review
+claude,qualified,plugin,,collie:review,collie:review
+claude,qualified,upgrade,,plugin:0.3.1:review,plugin:0.3.1:review
+codex,prefix,dual,,collie:review,collie:review
+codex,prefix,flat,,project:review,project:review
+codex,prefix,flatonly,,project:review,
+codex,prefix,plugin,,collie:review,
+codex,prefix,upgrade,,plugin:0.3.1:review,
+codex,qualified,dual,,collie:review,
+codex,qualified,flat,,project:review,project:review
+codex,qualified,flatonly,,project:review,
+codex,qualified,plugin,,collie:review,
+codex,qualified,upgrade,,plugin:0.3.1:review,

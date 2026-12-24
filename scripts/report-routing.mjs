@@ -4,12 +4,13 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const companions = {
-  'collie/draft': ['issue'],
-  'dev/4': ['architect', 'refactor'],
-  'dev/5': ['architect', 'impact'],
-  'dev/7': ['debug'],
-  'dev/8': ['impact'],
-  'refactor/1': ['architect'],
+  'collie/draft': ['collie-issue'],
+  'collie/design': ['collie-architect', 'collie-prose'],
+  'collie-dev/4': ['collie-architect', 'collie-refactor'],
+  'collie-dev/5': ['collie-impact', 'collie-review'],
+  'collie-dev/7': ['collie-debug'],
+  'collie-dev/8': ['collie-impact'],
+  'collie-refactor/1': ['collie-architect'],
 };
 
 export function routing(rows) {
@@ -19,7 +20,7 @@ export function routing(rows) {
       const observed = row.observations?.find(o => o.skill === skill)?.signal;
       const signal = ['native', 'content'].includes(observed) ? observed : 'unknown';
       return { key: row.key, agent: row.agent, trial: row.n, skill,
-        intent: row.key === 'dev/4' ? 'avoid' : 'use', signal };
+        intent: row.key === 'collie-dev/4' ? 'avoid' : 'use', signal };
     });
   });
 }
