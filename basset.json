@@ -1,1 +1,4 @@
-{"dependencies":{"collie-setup":["collie","collie-help","collie-prose"]}}
+{
+  "dependencies": { "collie-setup": ["collie", "collie-help", "collie-prose"] },
+  "validation": { "selfContained": true, "allowedExternalSkills": [] }
+}

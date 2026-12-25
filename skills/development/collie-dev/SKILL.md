@@ -31,7 +31,7 @@ Before edits, respect worktree policy. Reuse an assigned checkout. Use `collie-w
 - [Bug fix](references/bugfix.md) for regressions.
 - [Feature](references/feature.md) for new behavior. Use `collie-architect` for ownership or shared interfaces.
 - Use `collie-refactor` for moving responsibilities or migrating callers. Capture behavior first. Agree on one testable change before editing or delegating a broad rewrite.
-- Use `collie-orchestrate` for independent outcomes or competing owners. Keep fixes with their tests.
+- Use `collie-orchestrate` for independent outcomes. Use `collie-compare` to evaluate competing implementations. Keep fixes with their tests.
 
 Run affected tests and replay the trigger. Exercise options through the public caller. For persisted data or public formats, try old input and check defaults and overrides downstream. Run the wrong-match case through the public interface when applicable. Load `collie-verify` if tests cover only a substitute. Rerun invalidated checks.
 

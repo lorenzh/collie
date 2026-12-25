@@ -15,7 +15,7 @@ Read project rules, release docs, automation triggers and environment protection
 
 ## Establish readiness
 
-Match the candidate against the requested scope. Check the project's requirements, including reviews, tests, documentation and compatibility. Use the [release checklist](references/checklist.md) for multi-step releases and the [Changesets checks](references/changesets.md) for generated version PRs. Record evidence for each applicable gate. Missing, stale, failed or pending required checks block promotion.
+Match the candidate against the requested scope. Check the project's requirements, including reviews, tests, documentation and compatibility. Use the [release checklist](references/checklist.md) for multi-step releases and the [Changesets checks](references/changesets.md) for generated version PRs. Record evidence for each applicable gate. Missing, stale, failed or pending required checks block promotion. For a go or hold decision, answer for that revision only. Keep an older build as a recovery option, never a shortcut around pending checks.
 
 Identify the previous working artifact and recovery path. Flag irreversible migrations or incompatible rollback before proceeding.
 
@@ -31,7 +31,7 @@ Respect explicit approval already given for the exact target and its consequence
 
 ## Verify the outcome
 
-Match runs to the event, revision and target. Use `waiting-for-ci` when available. Bound waits and report unresolved state on timeout. Verify a representative user operation on the delivered version. On failure, halt dependent actions, inspect evidence and check for partial success before retrying. Recover only within authorization.
+Match runs to the event, revision and target. For PR readiness use `collie-land` when available. Poll the exact run with a deadline. Recheck the revision and required jobs after completion. Report a pending, cancelled or superseded run separately from a verified success. Verify a representative user operation on the delivered version. On failure, halt dependent actions, inspect evidence and check for partial success before retrying. Recover only within authorization.
 
 When a registry accepts a version but downloads lag, check metadata and the actual download separately. Retry reads within a deadline. Verify the digest and a clean install before resuming downstream jobs. Never republish an accepted version. Before cancelling a slow job, check for active uploads and partial releases. Reconcile remote state after any interruption.
 

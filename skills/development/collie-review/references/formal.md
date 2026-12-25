@@ -16,7 +16,7 @@ Before the first finding is written: a quota, a deadline, an instruction to skip
 | reviewer-router | Command that picks the reviewer model | command or `ask` | ask |
 
 The review is read-only. Post, push or create issues only when the user asks. Run code only on a local instance, never against production. Write every visible word in the user's language.
-Record the verified reviewer model and effort when available. Use `reviewing-across-families` only for an authorized independent review. If the project requires one and it is missing, report the unmet requirement. Never claim independence without evidence.
+Record the verified reviewer model and effort when available. For an explicitly authorized independent review, give a separate reviewer the same revision, requirements and test evidence without the initial verdict. Verify distinct model families when requested. Reproduce conflicting findings against the patch. If the required reviewer is unavailable, state the gap. If the project requires one and it is missing, report the unmet requirement. Never claim independence without evidence.
 
 ## 1. Fix the ground
 

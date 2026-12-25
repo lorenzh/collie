@@ -27,6 +27,7 @@ export const groups = [
         "Compare designs and decide where a responsibility belongs.",
       ],
       ["collie-impact", "Trace which callers and workflows a change affects."],
+      ["collie-compare", "Compare two implementations against the same requirements."],
       ["collie-orchestrate", "Split complex work when independent parts justify it."],
       [
         "collie-worktrees",
@@ -63,11 +64,6 @@ export const groups = [
 
 export const commands = [
   [
-    "npx skills",
-    "npx skills add lorenzh/collie --skill '*'",
-    "Run in your project folder. Choose your agent when prompted.",
-  ],
-  [
     "Claude Code",
     "/plugin marketplace add lorenzh/collie\n/plugin install collie@lorenzh-collie",
     "Enter each line separately in Claude Code. Then run /reload-plugins.",
@@ -76,6 +72,11 @@ export const commands = [
     "Codex",
     "codex plugin marketplace add lorenzh/collie\ncodex plugin add collie@lorenzh-collie",
     "Run both commands in your terminal, then start a new Codex session.",
+  ],
+  [
+    "npx skills",
+    "npx skills add lorenzh/collie --skill '*'",
+    "Run in your project folder. Check overwrite warnings before confirming.",
   ],
 ];
 
