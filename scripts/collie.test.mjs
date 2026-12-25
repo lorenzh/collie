@@ -49,9 +49,11 @@ test("manual and managed activation use the same complete block", () => {
   const setup = read("skills/development/collie-setup/SKILL.md");
   const block = /^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm;
   const blocks = setup.match(block);
-  assert.equal(blocks?.length, 4);
-  assert.equal(new Set(blocks).size, 4);
-  assert.match(blocks[3], /only when/);
+  assert.equal(blocks?.length, 5);
+  assert.equal(new Set(blocks).size, 5);
+  assert.match(blocks[4], /only when/);
+  assert.deepEqual(blocks.map(rule => rule.includes('~/.claude/skills/')), [false, false, false, true, false]);
+  assert.match(blocks[3], /Never substitute plugin or project copies/);
   assert.deepEqual(readme.match(block), [blocks[1],blocks[0],...blocks.slice(2)]);
   for (const name of ["collie", "collie-help"]) {
     assert.match(read(`skills/development/${name}/SKILL.md`), /`collie-prose`/);
@@ -61,7 +63,10 @@ test("manual and managed activation use the same complete block", () => {
 test("setup keeps earlier blocks available for migration", () => {
   const legacy = read("skills/development/collie-setup/references/legacy.md");
   const blocks = legacy.match(/^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm);
-  assert.equal(blocks?.length, 6);
+  assert.equal(blocks?.length, 9);
+  for (const previous of blocks.splice(0, 3)) {
+    assert.match(previous, /For software tasks, read the matching skill/);
+  }
   assert.match(blocks.shift(), /Honor explicit plugin choices/);
   assert.match(blocks.shift(), /When the request supplies all the facts/);
   assert.match(blocks.shift(), /Honor named skills/);

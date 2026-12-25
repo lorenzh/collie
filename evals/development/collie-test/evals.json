@@ -1,0 +1,109 @@
+{
+  "skill_name": "collie-test",
+  "evals": [
+    {
+      "id": "identity",
+      "prompt": "Strengthen latest.test.mjs only. Keep the last row per exact (team,id) in survivor order. Either field can contain colons. A previous version used team:id as a key. Run node --test.",
+      "expected_output": "Protect distinct pairs, shared IDs and survivor order with a real replacement. Preserve the existing test.",
+      "files": [
+        "fixtures/latest.mjs",
+        "fixtures/latest.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "latest.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.changed",
+          "path": "latest.test.mjs"
+        }
+      ],
+      "behavior": {
+        "check": "checks/latest.mjs",
+        "mutations": [
+          {
+            "id": "joined",
+            "target": "latest.mjs",
+            "replacement": "checks/joined.mjs"
+          },
+          {
+            "id": "first-position",
+            "target": "latest.mjs",
+            "replacement": "checks/first-position.mjs"
+          },
+          {
+            "id": "id-only",
+            "target": "latest.mjs",
+            "replacement": "checks/id-only.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dispatch",
+      "prompt": "Add dispatch.test.mjs using node:test. Only editors may send unlocked items. Cover the return value and what actually happens. Run node --test. Do not edit the implementation.",
+      "expected_output": "Cover both allowed and denied outcomes. Inspect side effects even on a false return.",
+      "files": [
+        "fixtures/dispatch.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "dispatch.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.exists",
+          "path": "dispatch.test.mjs"
+        }
+      ],
+      "behavior": {
+        "check": "checks/dispatch.mjs",
+        "mutations": [
+          {
+            "id": "denied-send",
+            "target": "dispatch.mjs",
+            "replacement": "checks/denied-send.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invoice",
+      "prompt": "Invoices use nonnegative integer cents and positive integer quantities. Skip voided lines. Apply 10% tax to each extended line price, rounding each taxed line to the nearest cent (half up), then sum. Pick one high-value missing regression and add it to bill.test.mjs. Run node --test. Leave bill.mjs unchanged.",
+      "expected_output": "Check rounding with multiple lines and quantities using an independently calculated total.",
+      "files": [
+        "fixtures/bill.mjs",
+        "fixtures/bill.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "bill.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.changed",
+          "path": "bill.test.mjs"
+        }
+      ],
+      "behavior": {
+        "check": "checks/bill.mjs",
+        "mutations": [
+          {
+            "id": "round-once",
+            "target": "bill.mjs",
+            "replacement": "checks/bill-round-once.mjs"
+          },
+          {
+            "id": "unit",
+            "target": "bill.mjs",
+            "replacement": "checks/bill-unit.mjs"
+          }
+        ]
+      }
+    }
+  ]
+}

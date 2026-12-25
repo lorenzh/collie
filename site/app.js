@@ -32,9 +32,11 @@ function filter() {
   }
   get('.empty').hidden = items.some(a => !a.hidden);
 }
-input.oninput = filter;
-filters.forEach((b, i) => b.onclick = () => { input.value = ''; active = i; filter(); });
-filter();
+if (input) {
+  input.oninput = filter;
+  filters.forEach((b, i) => b.onclick = () => { input.value = ''; active = i; filter(); });
+  filter();
+}
 function menu(open) {
   const nav = get('nav');
   nav.classList.toggle('open', open);
@@ -68,3 +70,14 @@ for (const b of all('.copy')) b.onclick = async () => {
   timeout = setTimeout(() => status.textContent = '', 2000);
 };
 document.body.classList.add('ready');
+
+const limits = all('[data-limit]');
+limits.forEach((button, index) => {
+  button.onclick = () => {
+    const tasks = ['Read', 'Shop', 'Walk'];
+    const count = Number(button.dataset.limit) || tasks.length;
+    get('#count').textContent = count;
+    get('#titles').textContent = tasks.filter(title => title !== 'Shop').slice(0, count).join(', ');
+    select(limits, index);
+  };
+});

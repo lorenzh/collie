@@ -1,5 +1,10 @@
 [
   {
+    "id": "test-design",
+    "expected": ["collie-test"],
+    "prompt": "Ergänze Regressionstests, die eine falsche Zuordnung zwischen zwei Kunden erkennen. Ändere nur die Tests."
+  },
+  {
     "id": "compare-candidates",
     "expected": ["collie-compare"],
     "prompt": "Vergleiche zwei fertige Implementierungen desselben Imports anhand der Akzeptanztests. Welche sollte ich übernehmen?"
@@ -7,7 +12,7 @@
   {
     "id": "trace",
     "expected": [
-      "collie-dev"
+      "collie-explain"
     ],
     "prompt": "Erkläre mir anhand des Quellcodes, welchen Weg eine Bestellung vom Eingang bis zur Bestätigung nimmt."
   },

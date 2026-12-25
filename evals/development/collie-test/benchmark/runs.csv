@@ -1,0 +1,73 @@
+model,variant,trial,task,tokens,cached,output,seconds,usd,observed,caught,possible,detected,missed,followup
+Astra,Guided (compact),1,access,83080,76859,667,36.7,0.03315,collie-test,5,5,org role lock leak wrong-return,,
+Astra,Guided (compact),1,bill,69419,63337,526,31.1,0.02904,collie-test,5,5,round-once unit floor void quantity,,
+Astra,Guided (compact),1,export,101218,90268,857,42.2,0.04681,collie-test,3,4,colon pipe nul,trim,rename
+Astra,Guided (compact),2,access,82824,76813,725,36.6,0.03318,collie-test,5,5,org role lock leak wrong-return,,
+Astra,Guided (compact),2,bill,67154,62092,434,28.3,0.02601,,4,5,round-once unit floor quantity,void,
+Astra,Guided (compact),2,export,97693,86623,778,46.7,0.04569,collie-test,3,4,colon pipe nul,trim,
+Astra,Guided (risk first),1,access,85765,78561,683,39.7,0.03558,collie-test,3,5,org leak wrong-return,role lock,
+Astra,Guided (risk first),1,bill,68205,62615,481,27.0,0.02755,collie-test,4,5,round-once unit floor quantity,void,
+Astra,Guided (risk first),1,export,96537,85706,897,45.3,0.04598,collie-test,3,4,colon pipe nul,trim,
+Astra,Guided (risk first),2,access,98361,94121,610,37.8,0.03218,collie-test,3,5,org leak wrong-return,role lock,
+Astra,Guided (risk first),2,bill,81540,76018,499,33.5,0.03024,collie-test,4,5,round-once unit floor quantity,void,
+Astra,Guided (risk first),2,export,182525,168189,1348,73.2,0.07309,collie-test,1,4,colon,pipe nul trim,
+Astra,Risk first,1,access,81110,75627,583,31.4,0.03076,collie-test,5,5,org role lock leak wrong-return,,
+Astra,Risk first,1,bill,66784,63944,500,26.1,0.02247,collie-test,4,5,round-once unit floor quantity,void,
+Astra,Risk first,1,export,96911,85605,781,41.3,0.04598,collie-test,3,4,colon pipe nul,trim,
+Astra,Risk first,2,access,80013,74987,500,31.3,0.02905,collie-test,3,5,org leak wrong-return,role lock,
+Astra,Risk first,2,bill,66155,63648,467,26.6,0.02148,collie-test,4,5,round-once unit floor quantity,void,
+Astra,Risk first,2,export,112428,102069,801,47.8,0.04754,collie-test,3,4,colon pipe nul,trim,
+Astra,Previous,1,access,82175,75318,579,29.5,0.03341,collie-test,3,5,org leak wrong-return,role lock,
+Astra,Previous,1,bill,80573,75141,670,32.8,0.03125,collie-test,4,5,round-once unit floor quantity,void,
+Astra,Previous,1,export,94529,83888,767,39.5,0.0442,collie-test,1,4,colon,pipe nul trim,
+Astra,Previous,2,access,68674,61690,537,26.9,0.0306,collie-test,3,5,org leak wrong-return,role lock,
+Astra,Previous,2,bill,81337,75487,609,35.7,0.03167,collie-test,4,5,round-once unit floor quantity,void,
+Astra,Previous,2,export,95008,84346,784,42.7,0.04447,collie-test,1,4,colon,pipe nul trim,rename
+Astra,No skills,1,access,50411,46240,363,19.3,0.02049,,3,5,org leak wrong-return,role lock,
+Astra,No skills,1,bill,50275,46218,392,20.0,0.02049,,4,5,round-once unit floor quantity,void,
+Astra,No skills,1,export,71909,62946,452,28.1,0.03413,,0,4,,colon pipe nul trim,overflow
+Astra,No skills,2,access,50083,46197,344,20.8,0.01976,,3,5,org leak wrong-return,role lock,
+Astra,No skills,2,bill,50348,46117,422,65.4,0.02106,,4,5,round-once unit floor quantity,void,
+Astra,No skills,2,export,60487,50925,433,26.7,0.03277,,0,4,,colon pipe nul trim,overflow
+Astra,Compact,1,access,79905,74900,519,31.3,0.02914,collie-test,5,5,org role lock leak wrong-return,,
+Astra,Compact,1,bill,81838,77503,644,33.0,0.02932,collie-test,5,5,round-once unit floor void quantity,,
+Astra,Compact,1,export,93604,83683,705,39.1,0.04222,collie-test,3,4,colon pipe nul,trim,
+Astra,Compact,2,access,81166,75473,747,38.5,0.03246,collie-test,5,5,org role lock leak wrong-return,,
+Astra,Compact,2,bill,81774,75140,649,33.4,0.03349,collie-test,5,5,round-once unit floor void quantity,,
+Astra,Compact,2,export,93726,86058,768,45.6,0.03869,collie-test,3,4,colon pipe nul,trim,
+Opus,Guided (compact),1,access,139767,120508,1600,15.5,0.19733,collie-test,5,5,org role lock leak wrong-return,,
+Opus,Guided (compact),1,bill,176441,156966,2210,23.7,0.21367,collie-test,5,5,round-once unit floor void quantity,,
+Opus,Guided (compact),1,export,160844,132513,2583,31.0,0.28411,collie-test,0,4,,colon pipe nul trim,chunks
+Opus,Guided (compact),2,access,176327,156635,2122,20.1,0.21428,collie-test,5,5,org role lock leak wrong-return,,
+Opus,Guided (compact),2,bill,141069,120836,2290,20.2,0.21347,collie-test,5,5,round-once unit floor void quantity,,
+Opus,Guided (compact),2,export,207272,178778,2906,33.5,0.29853,collie-test,0,4,,colon pipe nul trim,chunks
+Opus,Guided (risk first),1,access,177347,151141,1736,16.2,0.26066,collie-test,3,5,org leak wrong-return,role lock,
+Opus,Guided (risk first),1,bill,136014,110891,1906,17.1,0.24599,collie-test,4,5,round-once unit floor quantity,void,
+Opus,Guided (risk first),1,export,209502,173413,2812,32.8,0.35709,collie-test,0,4,,colon pipe nul trim,rename
+Opus,Guided (risk first),2,access,135953,118171,1614,14.7,0.18522,collie-test,3,5,org leak wrong-return,role lock,
+Opus,Guided (risk first),2,bill,98240,80903,1734,15.7,0.17566,,4,5,round-once unit floor quantity,void,
+Opus,Guided (risk first),2,export,205734,177663,2399,30.3,0.28884,collie-test,0,4,,colon pipe nul trim,rename
+Opus,Risk first,1,access,96034,71435,1076,10.0,0.22397,collie-test,3,5,org leak wrong-return,role lock,
+Opus,Risk first,1,bill,97373,73127,1583,14.6,0.22757,collie-test,4,5,round-once unit floor quantity,void,
+Opus,Risk first,1,export,111838,80244,1949,29.0,0.29216,collie-test,0,4,,colon pipe nul trim,rename
+Opus,Risk first,2,access,95825,79649,964,9.6,0.15688,collie-test,3,5,org leak wrong-return,role lock,
+Opus,Risk first,2,bill,96971,79755,1611,14.5,0.17299,collie-test,4,5,round-once unit floor quantity,void,
+Opus,Risk first,2,export,110117,86151,1561,21.9,0.22767,collie-test,0,4,,colon pipe nul trim,rename
+Opus,Previous,1,access,97656,79821,1031,9.6,0.17099,collie-test,3,5,org leak wrong-return,role lock,
+Opus,Previous,1,bill,97554,79697,1707,15.3,0.17926,collie-test,4,5,round-once unit floor quantity,void,
+Opus,Previous,1,export,110138,86014,1666,22.2,0.23016,collie-test,0,4,,colon pipe nul trim,rename
+Opus,Previous,2,access,97841,80050,1111,10.2,0.17165,collie-test,3,5,org leak wrong-return,role lock,
+Opus,Previous,2,bill,97153,93829,1608,15.0,0.06463,collie-test,4,5,round-once unit floor quantity,void,
+Opus,Previous,2,export,110232,86047,1895,26.1,0.23341,collie-test,0,4,,colon pipe nul trim,chunks
+Opus,No skills,1,access,86684,67771,564,6.2,0.1716,,3,5,org leak wrong-return,role lock,
+Opus,No skills,1,bill,88179,67883,1247,12.2,0.19088,,4,5,round-once unit floor quantity,void,
+Opus,No skills,1,export,102833,74513,1767,35.1,0.26264,,0,4,,colon pipe nul trim,chunks
+Opus,No skills,2,access,87023,71863,738,7.6,0.14448,,3,5,org leak wrong-return,role lock,
+Opus,No skills,2,bill,87897,71861,1196,12.1,0.15699,,4,5,round-once unit floor quantity,void,
+Opus,No skills,2,export,103210,78957,1819,32.1,0.23162,,0,4,,colon pipe nul trim,chunks
+Opus,Compact,1,access,96433,79938,1389,12.1,0.16459,collie-test,5,5,org role lock leak wrong-return,,
+Opus,Compact,1,bill,97110,79754,1713,15.6,0.17533,collie-test,5,5,round-once unit floor void quantity,,
+Opus,Compact,1,export,110760,85906,2146,27.7,0.24174,collie-test,0,4,,colon pipe nul trim,chunks
+Opus,Compact,2,access,96817,79938,1411,12.7,0.16793,collie-test,5,5,org role lock leak wrong-return,,
+Opus,Compact,2,bill,97427,79622,1704,15.7,0.17879,collie-test,5,5,round-once unit floor void quantity,,
+Opus,Compact,2,export,110958,86704,1602,22.6,0.23057,collie-test,0,4,,colon pipe nul trim,rename

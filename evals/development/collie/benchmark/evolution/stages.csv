@@ -1,0 +1,41 @@
+model,arm,stage,tokens,cache,output,usd,seconds,skills,checks,passed,own,caught,lines
+astra,Collie 0.6,1,87564,78470,1607,0.04674,56.9,collie-dev,3,3,True,,30
+astra,Collie 0.6,2,105497,94657,1604,0.05344,59.4,collie-dev,7,7,True,,46
+astra,Collie 0.6,3,89153,78609,1440,0.04833,51.3,collie-dev,11,11,True,,59
+astra,Collie 0.6,4,172076,157518,2120,0.07758,83.9,collie-dev collie-impact collie-review,22,22,True,,72
+astra,Collie 0.6,5,129731,117444,1312,0.05856,61.0,collie-dev collie-verify,28,28,True,7,88
+astra,Collie 0.7,1,88590,79102,1689,0.04831,55.1,collie-dev,3,3,True,,31
+astra,Collie 0.7,2,103927,93519,1519,0.05167,59.4,collie-dev,7,7,True,,48
+astra,Collie 0.7,3,107470,95937,1565,0.05477,54.8,collie-dev collie-impact,11,11,True,,57
+astra,Collie 0.7,4,167931,153350,2102,0.07665,86.5,collie-dev,22,22,True,,64
+astra,Collie 0.7,5,133187,119776,1475,0.06258,56.8,collie-dev collie-impact collie-verify,28,28,True,7,81
+astra,pstack 0.15.51,1,132819,116213,1965,0.07217,64.5,architect poteto-mode principle-boundary-discipline principle-foundational-thinking principle-model-the-domain principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,3,3,True,,39
+astra,pstack 0.15.51,2,132292,115350,1725,0.07075,64.9,poteto-mode principle-foundational-thinking principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,7,7,True,,51
+astra,pstack 0.15.51,3,138232,119029,1932,0.07767,71.5,architect poteto-mode principle-foundational-thinking principle-laziness-protocol principle-model-the-domain principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,11,11,True,,70
+astra,pstack 0.15.51,4,169775,149736,1539,0.08234,61.0,architect no-comments poteto-mode principle-boundary-discipline principle-fix-root-causes principle-foundational-thinking principle-prove-it-works principle-test-behavior-not-implementation tdd technical-writing unslop,22,22,True,,70
+astra,pstack 0.15.51,5,139041,120169,1445,0.07334,55.6,architect poteto-mode principle-foundational-thinking principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,28,28,True,7,81
+astra,No skills,1,66130,59696,1568,0.03735,51.5,,3,3,True,,32
+astra,No skills,2,67069,59845,1327,0.03703,45.7,,7,7,True,,48
+astra,No skills,3,84395,75957,1649,0.04526,60.2,,11,11,True,,57
+astra,No skills,4,103799,93946,1557,0.05095,61.1,,22,22,True,,68
+astra,No skills,5,70427,61663,1225,0.03966,46.4,,28,28,True,7,84
+opus,Collie 0.6,1,101625,72143,3048,0.28684,22.9,collie-dev,3,3,True,,37
+opus,Collie 0.6,2,106838,75902,3006,0.29872,23.4,collie-dev,7,7,True,,54
+opus,Collie 0.6,3,110011,77123,3154,0.31635,25.2,collie-dev,11,11,True,,74
+opus,Collie 0.6,4,110812,78612,2488,0.30315,22.6,collie-dev,22,22,True,,79
+opus,Collie 0.6,5,158527,123143,2988,0.34352,26.4,collie-dev collie-verify,28,28,True,7,88
+opus,Collie 0.7,1,102768,72570,3184,0.29428,23.8,collie-dev,3,3,True,,38
+opus,Collie 0.7,2,107582,76993,3167,0.29809,25.3,collie-dev,7,7,True,,55
+opus,Collie 0.7,3,153476,120150,3596,0.33375,29.8,collie-dev collie-impact,11,11,True,,71
+opus,Collie 0.7,4,113551,79681,2651,0.31868,23.1,collie-dev,22,22,True,,79
+opus,Collie 0.7,5,115013,81211,2693,0.31895,23.9,collie-dev,28,28,True,7,97
+opus,pstack 0.15.51,1,158857,121017,3663,0.37085,28.4,no-comments poteto-mode principle-boundary-discipline principle-laziness-protocol principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,3,3,True,,40
+opus,pstack 0.15.51,2,162330,122945,3765,0.38482,29.4,poteto-mode principle-boundary-discipline principle-laziness-protocol principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,7,7,True,,50
+opus,pstack 0.15.51,3,165782,125485,4017,0.39564,31.6,poteto-mode principle-laziness-protocol principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,11,11,True,,62
+opus,pstack 0.15.51,4,169732,128746,3392,0.39431,30.5,poteto-mode principle-boundary-discipline principle-laziness-protocol principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,22,22,True,,64
+opus,pstack 0.15.51,5,174129,131430,3533,0.41024,31.2,poteto-mode principle-laziness-protocol principle-prove-it-works principle-test-behavior-not-implementation technical-writing unslop,28,28,True,7,76
+opus,No skills,1,90936,68137,2653,0.22783,21.2,,3,3,True,,33
+opus,No skills,2,88061,60893,3131,0.26707,24.7,,7,7,True,,44
+opus,No skills,3,98004,70990,2743,0.2632,24.4,,11,11,True,,64
+opus,No skills,4,98697,72100,2328,0.25511,22.8,,22,22,True,,72
+opus,No skills,5,100684,72706,2607,0.26963,24.8,,28,28,True,7,82

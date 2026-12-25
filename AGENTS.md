@@ -38,6 +38,8 @@ No build and no dependencies — the deliverables are the skill folders.
 
 ## Skills
 
+Use [the engineering principles](PRINCIPLES.md) when changing skills. Keep each skill usable on its own.
+
 | Skill | Category |
 |---|---|
 | [collie-assess](skills/product/collie-assess/SKILL.md) | `product` |
@@ -50,6 +52,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [collie-project-setup](skills/development/collie-project-setup/SKILL.md) | `development` |
 | [collie-docs](skills/development/collie-docs/SKILL.md) | `development` |
 | [collie-prose](skills/development/collie-prose/SKILL.md) | `development` |
+| [collie-explain](skills/development/collie-explain/SKILL.md) | `development` |
 | [collie-dev](skills/development/collie-dev/SKILL.md) | `development` |
 | [collie-frontend](skills/development/collie-frontend/SKILL.md) | `development` |
 | [collie-compare](skills/development/collie-compare/SKILL.md) | `development` |
@@ -62,6 +65,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [collie-simplify](skills/development/collie-simplify/SKILL.md) | `development` |
 | [collie-review](skills/development/collie-review/SKILL.md) | `development` |
 | [collie-debug](skills/development/collie-debug/SKILL.md) | `development` |
+| [collie-test](skills/development/collie-test/SKILL.md) | `development` |
 | [collie-verify](skills/development/collie-verify/SKILL.md) | `development` |
 | [collie-commit](skills/git/collie-commit/SKILL.md) | `git` |
 | [collie-ship](skills/shipping/collie-ship/SKILL.md) | `shipping` |

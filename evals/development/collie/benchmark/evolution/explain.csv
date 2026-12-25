@@ -1,0 +1,15 @@
+run,case,client,iteration,signal,review,status
+review,collie-explain/walkthrough,claude,1,native,True,passed
+review,collie-explain/walkthrough,claude,2,native,True,passed
+review,collie-explain/walkthrough,codex,1,content,True,passed
+review,collie-explain/walkthrough,codex,2,content,True,passed
+review,collie-explain/concept,claude,1,native,True,passed
+review,collie-explain/concept,codex,1,content,True,passed
+review,collie-explain/unknown,claude,1,native,False,failed
+review,collie-explain/unknown,codex,1,content,True,passed
+review,collie-explain/expert,claude,1,unknown,False,failed
+review,collie-explain/expert,codex,1,content,True,passed
+focused retry,collie-explain/unknown,claude,1,native,True,passed
+focused retry,collie-explain/unknown,codex,1,content,True,passed
+focused retry,collie-explain/expert,claude,1,unknown,True,passed
+focused retry,collie-explain/expert,codex,1,unknown,True,passed

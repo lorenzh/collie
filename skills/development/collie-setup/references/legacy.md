@@ -1,6 +1,30 @@
 # Previous activation rules
 
-Recognize only these exact blocks for an explicit switch or removal. Report the first four as previous Guided and the others as legacy automatic activation on a status check. Do not install them in new projects.
+Recognize only these exact blocks for an explicit switch or removal. Report the first seven as previous Guided and the others as legacy automatic activation on a status check. Do not install them in new projects.
+
+```markdown
+<!-- collie-setup:start -->
+Use only the project installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified project root. Check source metadata before reading a matching name. If the source conflicts or is unclear, stop and ask. Never substitute plugin or global copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+```markdown
+<!-- collie-setup:start -->
+This project uses the Collie plugin from lorenzh-collie. Resolve every Collie skill and follow-up through the collie: namespace or its verified plugin directory. Never read project-local or other providers’ copies as a fallback. If the configured provider is missing or ambiguous, ask before loading.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+```markdown
+<!-- collie-setup:start -->
+Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified user skill root. If the source conflicts or is unclear, stop and ask before reading. Never substitute plugin or project copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
 
 ```markdown
 <!-- collie-setup:start -->

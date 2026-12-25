@@ -42,6 +42,7 @@ jobs:
           scope: ${{ github.event_name == 'pull_request' && 'affected' || 'all' }}
           agents: claude,codex
           timeout-seconds: '600'
+          review: 'true'
           dry-run: 'true'
       - name: Summarize the plan
         env:

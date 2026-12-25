@@ -1,5 +1,7 @@
 # Reading Collie evaluations
 
+See the [five-stage development benchmark](development/collie/benchmark/evolution/README.md) for a comparison of follow-up changes, cost and test sensitivity.
+
 Keep task quality, skill access and safety checks separate.
 
 1. Run Basset with `--review-needed` and the trusted local fixture script `--fixture-script evals/development/collie-worktrees/make-fixture.sh`. Use Basset 0.5.0 or later. Older runners may silently skip [independent behavior checks](development/collie-dev/checks/README.md). The Git fixtures use disposable local repositories. Inspect both deterministic assertions and advisory reviews.

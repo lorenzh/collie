@@ -2,6 +2,8 @@
 
 Describe your goal to `collie` or ask `collie-help` for a first example. The [full Collie Stack](../../README.md#collie-stack) adds product planning, commit, pull request and delivery skills.
 
+For a read-only walkthrough, ask `collie-explain` to trace one example. [Try the interactive guide](https://collie.losoft.dev/guides/#explain).
+
 Use `collie-dev` for implementation. It handles small local edits directly and selects installed specialists as the work unfolds. A change to a shared action can call for `collie-impact` before editing and `collie-review` on the resulting diff. If tests leave a requirement open, `collie-verify` checks the affected interface.
 
 Each skill also works independently. Choose by the result you need.
@@ -14,6 +16,7 @@ Each skill also works independently. Choose by the result you need.
 | [collie-project-setup](collie-project-setup/SKILL.md) | Can an agent make and test a first change here? Fill gaps in our project guidelines. |
 | [collie-docs](collie-docs/SKILL.md) | Show a new user how to export the example report. |
 | [collie-prose](collie-prose/SKILL.md) | Rewrite this announcement in plain language. |
+| [collie-explain](collie-explain/SKILL.md) | Show how an order reaches the shipping queue in a small diagram. |
 | [collie-dev](collie-dev/SKILL.md) | Add a limit to the task list and keep the existing default. |
 | [collie-compare](collie-compare/SKILL.md) | Which of the two patches satisfies the requirements at lower cost? |
 | [collie-orchestrate](collie-orchestrate/SKILL.md) | Break down the import and reporting changes and identify what can proceed independently. |
@@ -25,6 +28,7 @@ Each skill also works independently. Choose by the result you need.
 | [collie-simplify](collie-simplify/SKILL.md) | Can we simplify the queue without changing the order or the empty case? |
 | [collie-review](collie-review/SKILL.md) | Review this patch for regressions before I merge it. |
 | [collie-debug](collie-debug/SKILL.md) | Why do older messages sometimes appear after I switch inboxes? |
+| [collie-test](collie-test/SKILL.md) | Add tests that catch an accidental write to the wrong account. |
 | [collie-verify](collie-verify/SKILL.md) | Check whether invalid input produces a nonzero exit code and empty stdout. |
 
 For a behavioral check, start each case from a fresh copy of the files listed in `evals/development/<skill>/evals.json` in the repository. Give the agent only the prompt and fixtures. Compare the observed actions and outputs with the expected result.
