@@ -1,6 +1,6 @@
 ---
 name: collie-prose
-description: Load when collie or collie-help starts to keep replies easy to understand. Use for requests to explain a technical cause briefly or in plain language, and to edit or critique existing prose, including PRs and collie-docs. Use docs, commit or pr when creating those artifacts from project evidence.
+description: Load when collie or collie-help starts to keep replies easy to understand. Use to edit or critique existing prose, including PRs and documentation. Use collie-explain for technical walkthroughs. Use docs, commit or pr when creating those artifacts from project evidence.
 ---
 
 # Write for the reader

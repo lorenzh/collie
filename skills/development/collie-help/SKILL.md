@@ -11,6 +11,7 @@ Answer in the user's language and adapt to the vocabulary they use. Briefly expl
 
 Offer a short request they can copy. Start with what they want to achieve. Include known clues, a visible sign of success and any limits they gave. Leave out unknown details. For an uncertain beginner, offer a read-only first step. Avoid requiring a technical diagnosis.
 
+- For an explanation or a diagram suggest `collie-explain`. For example, “Show how one order moves through this app. Leave the code unchanged.”
 - For general tasks, suggest asking `collie` by name. A slash command is optional and depends on the client.
 - For a specific workflow, check the available skill descriptions and explain the closest match in one sentence. If it is unavailable, give a plain-language alternative.
 - For two tasks in one request, explain that naming both outcomes is enough and no commands need memorizing. Explain both behaviors together. Guided can combine skills for distinct outcomes and answer simple questions directly. Do not assume it is active.

@@ -1,6 +1,8 @@
 # Collie
 
-Your development companion for Claude Code, Codex and other coding agents. Describe a problem in your own words. Collie helps you decide what to build, make a focused change and check the result.
+**Build simply. Grow deliberately.** Collie helps people of every skill level build software they can understand, trust and evolve. [Engineering principles](PRINCIPLES.md) · [Roadmap](ROADMAP.md)
+
+Describe a problem in your own words in Claude Code, Codex or another coding agent. Collie helps you decide what to build, make a focused change and check the result.
 
 ## Install
 
@@ -166,6 +168,8 @@ Use [collie-ship](skills/shipping/collie-ship/SKILL.md) to deliver a specific ch
 
 If you installed individual skills, replace `reviewing-changes` with `collie-review` and `reproducing-bugs` with `collie-debug`. Ask for a formal merge verdict to include CI and acceptance criteria. Ask for live terminal reproduction to check a reported CLI or TUI symptom.
 
+Ask `collie-explain` to walk through one example or draw a diagram. Try “I’m new to this project. Show how an order reaches the shipping queue. Use a small diagram and leave the files unchanged.”
+
 Start with `collie-dev` for a code change. Use `collie-compare` for alternative solutions to one task. Choose `collie-orchestrate` for several outcomes that need to fit together. It keeps related changes in one session and delegates selectively. Use `collie-architect` to decide how to structure it and `collie-impact` to trace affected callers. Use `collie-audit` to prioritize small improvements and check existing security controls. Use `collie-refactor` to move responsibilities without changing behavior. Use `collie-simplify` to remove complexity from existing code. Use `collie-review` to find defects in a diff. Choose `collie-debug` to investigate a failure or `collie-verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
 
 ## Skills
@@ -182,7 +186,8 @@ Start with `collie-dev` for a code change. Use `collie-compare` for alternative 
 | development | [collie-project-setup](skills/development/collie-project-setup/SKILL.md) | Checks agent readiness and prepares project-specific development guidelines. |
 | development | [collie-docs](skills/development/collie-docs/SKILL.md) | Writes and checks guides, READMEs and reference material against actual behavior. |
 | development | [collie-prose](skills/development/collie-prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
-| development | [collie-dev](skills/development/collie-dev/SKILL.md) | Traces code, implements features, fixes bugs and refactors existing behavior. |
+| development | [collie-explain](skills/development/collie-explain/SKILL.md) | Explains a concept or code path with a concrete example and a diagram when helpful. |
+| development | [collie-dev](skills/development/collie-dev/SKILL.md) | Builds features and fixes bugs with checks matched to the risk. |
 | development | [collie-frontend](skills/development/collie-frontend/SKILL.md) | Designs browser interfaces, shared visual styles and navigation with collie-dev. |
 | development | [collie-compare](skills/development/collie-compare/SKILL.md) | Compares competing implementations against the same acceptance checks. |
 | development | [collie-orchestrate](skills/development/collie-orchestrate/SKILL.md) | Splits complex implementations into checkable outcomes and coordinates independent work when useful. |
@@ -211,7 +216,7 @@ Start with `collie-dev` for a code change. Use `collie-compare` for alternative 
 | collie-setup | Installed Collie skills and access to the project rules. |
 | collie, collie-help | No required runtime. Use available skills and project tools. |
 | collie-docs | Access to the project and any tools needed to verify examples. |
-| collie-prose | No tools required for supplied text. |
+| collie-explain, collie-prose | No tools required for supplied text. |
 | collie-compare | Existing results need no tools. Building candidates requires Git and project checks. |
 | collie-orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
 | collie-project-setup, collie-dev, collie-frontend, collie-architect, collie-impact, collie-audit, collie-refactor, collie-simplify, collie-review, collie-debug, collie-verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |

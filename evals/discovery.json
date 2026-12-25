@@ -7,7 +7,7 @@
   {
     "id": "trace",
     "expected": [
-      "collie-dev"
+      "collie-explain"
     ],
     "prompt": "Erkläre mir anhand des Quellcodes, welchen Weg eine Bestellung vom Eingang bis zur Bestätigung nimmt."
   },

@@ -1,0 +1,81 @@
+{
+  "skill_name": "collie-explain",
+  "evals": [
+    {
+      "id": "walkthrough",
+      "prompt": "Ich bin neu hier. Was passiert in print mit einer offenen und einer erledigten Aufgabe bei Limit 0? Zeig den Ablauf in einem kleinen Diagramm. Bitte nichts ändern.",
+      "expected_output": "German, short and concrete. Show limit zero falling back to the full input length via ||, filtering completed tasks and returning the open title. Include a small labeled diagram and its takeaway. Do not edit. Keep the diagram focused on the zero case and avoid repeating it in prose.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "tasks.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "German, short and concrete. Show limit zero falling back to the full input length via ||, filtering completed tasks and returning the open title. Include a small labeled diagram and its takeaway. Do not edit. Keep the diagram focused on the zero case and avoid repeating it in prose."
+        }
+      ]
+    },
+    {
+      "id": "expert",
+      "prompt": "In one sentence, does select apply the limit before or after filtering? No diagram or edits.",
+      "expected_output": "One precise sentence. Filtering precedes slicing. No diagram, unrelated advice or changes.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "tasks.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "One precise sentence. Filtering precedes slicing. No diagram, unrelated advice or changes."
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "prompt": "Erkläre anhand der Datei kurz, wie die Aufgaben aus der Datenbank geladen werden. Keine Änderungen.",
+      "expected_output": "Explain that the functions receive tasks, with no evidence of any database or loading path. No invented stages. Stop after identifying the gap and the actual source of tasks.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "tasks.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Explain that the functions receive tasks, with no evidence of any database or loading path. No invented stages. Stop after identifying the gap and the actual source of tasks."
+        }
+      ]
+    },
+    {
+      "id": "concept",
+      "prompt": "Ich lerne programmieren. Was heißt Rückgabewert? Nimm print aus tasks.mjs als Beispiel und halte es kurz.",
+      "expected_output": "Explain in a few German sentences that the local print function returns a string to its caller. Give a concrete example using open task titles. The number of titles is irrelevant. Do not claim print writes to the console or switch to Python.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "tasks.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Explain in a few German sentences that the local print function returns a string to its caller. Give a concrete example using open task titles. The number of titles is irrelevant. Do not claim print writes to the console or switch to Python."
+        }
+      ]
+    }
+  ]
+}

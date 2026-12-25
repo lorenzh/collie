@@ -1,9 +1,15 @@
 ---
 name: collie-dev
-description: Build a new project from an empty folder, implement a feature, fix a bug with a known cause, extract a local predicate or helper, or trace how existing code works. For moving responsibilities across modules or migrating callers use collie-refactor. For local cleanup use collie-simplify. For unexplained failures use collie-debug.
+description: Build a new project from an empty folder, implement a feature, fix a bug with a known cause, or extract a local predicate or helper. Use collie-explain for read-only walkthroughs. For moving responsibilities across modules or migrating callers use collie-refactor. For local cleanup use collie-simplify. For unexplained failures use collie-debug.
 ---
 
 # Development
+
+## Engineering judgment
+
+Start with the smallest complete behavior. Keep the decision with its owner and give it a clear name. When a change exposes duplicate rules or makes a focused test difficult, improve that boundary locally. Avoid abstractions for hypothetical uses.
+
+Look for callers, persisted data and documented promises. For silent or costly mistakes, derive the expected result independently and try a plausible wrong case. Update affected usage instructions. Stop when the outcome is demonstrated and material risks are addressed. State any verification gap and its consequence.
 
 ## Choose before editing
 
@@ -16,7 +22,7 @@ For a new page, visual hierarchy, reusable UI styles or navigation changes, load
 In an empty project, start with one user action and its expected result. Check available tools, then build the shortest runnable path with a start command and a test. Keep test doubles separate from the actual integration. Use `collie-project-setup` only for requested setup or conventions.
 
 - For an unexplained or intermittent failure, load `collie-debug` before settling on a cause. Reproduce the trigger and keep a regression test that fails on the original.
-- For permissions, shared rules or multiple entry points, load `collie-impact` before changing code or answering an impact question. Trace callers through to side effects. After editing, load `collie-review` and check those paths against the diff, including denied operations.
+- For permissions, changes to shared behavior or a contract callers rely on, load `collie-impact` before changing code or answering an impact question. Trace callers through to side effects. Check those paths against the diff. Load `collie-review` for permissions, hard-to-reverse effects or unresolved cross-component risk. Include denied operations for permission changes.
 - For an ordinary local change with a known cause and one owner, skip specialists. Edit, test the public result and a nearby case, inspect the diff and report.
 
 Trace a real input from the public entry point to the decision. For explanations, show the decisive calls and value changes, then stop.
@@ -35,7 +41,7 @@ Before edits, respect worktree policy. Reuse an assigned checkout. Use `collie-w
 
 Run affected tests and replay the trigger. Exercise options through the public caller. For persisted data or public formats, try old input and check defaults and overrides downstream. Run the wrong-match case through the public interface when applicable. Load `collie-verify` if tests cover only a substitute. Rerun invalidated checks.
 
-Inspect the diff, including new tests. Without Git, compare edited files with their original contents and read back new files. Use `collie-simplify` for duplicate decisions or state. Load `collie-review` for cross-component changes or shared state if still needed. Review locally unless delegation is authorized.
+Inspect the diff, including new tests. Without Git, compare edited files with their original contents and read back new files. Use `collie-simplify` for duplicate decisions or state. Review locally unless delegation is authorized.
 
 ## Handoff
 

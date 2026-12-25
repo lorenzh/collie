@@ -14,6 +14,7 @@ Each skill also works independently. Choose by the result you need.
 | [collie-project-setup](collie-project-setup/SKILL.md) | Can an agent make and test a first change here? Fill gaps in our project guidelines. |
 | [collie-docs](collie-docs/SKILL.md) | Show a new user how to export the example report. |
 | [collie-prose](collie-prose/SKILL.md) | Rewrite this announcement in plain language. |
+| [collie-explain](collie-explain/SKILL.md) | Show how an order reaches the shipping queue in a small diagram. |
 | [collie-dev](collie-dev/SKILL.md) | Add a limit to the task list and keep the existing default. |
 | [collie-compare](collie-compare/SKILL.md) | Which of the two patches satisfies the requirements at lower cost? |
 | [collie-orchestrate](collie-orchestrate/SKILL.md) | Break down the import and reporting changes and identify what can proceed independently. |
