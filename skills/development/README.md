@@ -2,6 +2,8 @@
 
 Describe your goal to `collie` or ask `collie-help` for a first example. The [full Collie Stack](../../README.md#collie-stack) adds product planning, commit, pull request and delivery skills.
 
+For a read-only walkthrough, ask `collie-explain` to trace one example. [Try the interactive guide](https://collie.losoft.dev/guides/#explain).
+
 Use `collie-dev` for implementation. It handles small local edits directly and selects installed specialists as the work unfolds. A change to a shared action can call for `collie-impact` before editing and `collie-review` on the resulting diff. If tests leave a requirement open, `collie-verify` checks the affected interface.
 
 Each skill also works independently. Choose by the result you need.

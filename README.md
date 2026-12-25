@@ -168,9 +168,31 @@ Use [collie-ship](skills/shipping/collie-ship/SKILL.md) to deliver a specific ch
 
 If you installed individual skills, replace `reviewing-changes` with `collie-review` and `reproducing-bugs` with `collie-debug`. Ask for a formal merge verdict to include CI and acceptance criteria. Ask for live terminal reproduction to check a reported CLI or TUI symptom.
 
-Ask `collie-explain` to walk through one example or draw a diagram. Try “I’m new to this project. Show how an order reaches the shipping queue. Use a small diagram and leave the files unchanged.”
+### Understand an existing project
 
-Start with `collie-dev` for a code change. Use `collie-compare` for alternative solutions to one task. Choose `collie-orchestrate` for several outcomes that need to fit together. It keeps related changes in one session and delegates selectively. Use `collie-architect` to decide how to structure it and `collie-impact` to trace affected callers. Use `collie-audit` to prioritize small improvements and check existing security controls. Use `collie-refactor` to move responsibilities without changing behavior. Use `collie-simplify` to remove complexity from existing code. Use `collie-review` to find defects in a diff. Choose `collie-debug` to investigate a failure or `collie-verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
+Ask [collie-explain](skills/development/collie-explain/SKILL.md) about one input, decision or unfamiliar term. Specify the level of detail you want.
+
+> In tasks.mjs, why does a limit of zero still return open tasks? Show one example in a small diagram. Leave the files unchanged.
+
+In the [sample function](evals/development/collie-explain/fixtures/tasks.mjs), JavaScript treats zero as false in `limit || tasks.length`, so the function uses the full list length.
+
+```text
+Read, Shop (done), Walk → limit 0 becomes 3 → open tasks → Read, Walk
+```
+
+[Try the interactive guide](https://collie.losoft.dev/guides/#explain) and change the limit to one. For a shorter answer, ask “Does filtering happen before or after the limit? One sentence, please.”
+
+### Change a project
+
+Use `collie-dev` for one complete change. Start with a working example and a focused check. Add protection when a mistake could be hard to undo or someone depends on the existing behavior.
+
+| What changed? | What to ask |
+|---|---|
+| First export | Build a CSV export with a sample and a test. Show me how to run it. |
+| A partner imports the file | Add a team filter. Preserve the existing header even when nothing matches. |
+| The same rule appears in three places | Find one place to own that rule. Keep the change local and prove the outputs still match. |
+
+[Follow the export guide](https://collie.losoft.dev/guides/#export) or [install the development collection](skills/development/README.md) on its own.
 
 ## Skills
 
@@ -232,11 +254,15 @@ Start with `collie-dev` for a code change. Use `collie-compare` for alternative 
 
 Run `npm run validate` and `npm test` with Node 24. See [contributor instructions](AGENTS.md), [releases](RELEASING.md), [implementation benchmarks](evals/development/collie/benchmark/final/README.md) and [open design tasks](evals/development/collie/benchmark/open/README.md).
 
+### Five changes to one CLI
+
+In the [0.7 benchmark](evals/development/collie/benchmark/evolution/README.md), Astra and Opus each tried Collie 0.6, Collie 0.7, pstack and no skills. Each project passed all 71 checks. The no-skills runs used the fewest tokens. All eight test suites missed the same edge case involving a key built from two fields. This single project does not establish a general quality advantage.
+
 ### Preview evaluation coverage
 
 [Skill checks](https://github.com/lorenzh/collie/actions/workflows/checks.yml) uses the [Basset Action](https://github.com/lorenzh/basset-action) to plan Claude and Codex evaluations. Pull requests cover affected cases. Pushes to main and manual runs cover the full catalog. Download `skill-report` and open `plan.html` or inspect `plan.json`.
 
-For Collie 0.4.0, use Basset 0.5.0 or later for independent behavior checks and symlink protection. See [evaluation instructions](evals/README.md) for fixture setup and skill access signals. Skill installation stays the same.
+We used Basset 0.8.0 for the 0.7 candidate. Review the content of explanations separately from file checks and skill activation. See [evaluation instructions](evals/README.md) for fixture setup and skill access signals. Skill installation stays the same.
 
 A plan can be empty for documentation changes. Planning uses no model credentials or quota. Only a live evaluation can show how an agent behaves.
 
