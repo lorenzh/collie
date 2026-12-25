@@ -44,6 +44,7 @@ export const groups = [
       ["collie-refactor", "Move one responsibility while preserving behavior."],
       ["collie-simplify", "Remove redundant logic and unnecessary state."],
       ["collie-review", "Find regressions and explain their consequences."],
+      ["collie-test", "Write tests that catch plausible mistakes, including changes to the wrong record."],
       ["collie-verify", "Test a claim through the interface people actually use."],
     ],
   ],

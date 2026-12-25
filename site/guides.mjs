@@ -53,6 +53,7 @@ const benchmark = `<details class="evidence"><summary>How did Collie perform in 
   <p>Eight projects went through five changes each. Astra and Opus tried Collie 0.6, the 0.7 candidate, pstack and no skills. Each project passed all 71 checks. The no-skills runs used the fewest tokens.</p>
   <p>All eight test suites caught seven of eight simulated faults. Every suite missed a case where two different team and ID pairs could form the same key. This single project cannot establish a general winner.</p>
   <p><a href="https://github.com/lorenzh/collie/tree/main/evals/development/collie/benchmark/evolution">See prompts, timings and costs</a></p>
+  <p>In a <a href="https://github.com/lorenzh/collie/tree/main/evals/development/collie/benchmark/opensource">follow-up study</a>, every variant caught all six key errors when asked to test record identity. With an open prompt, five of six runs missed all three remaining errors.</p>
 </details>
 <a class="textlink" href="https://github.com/lorenzh/collie/blob/main/PRINCIPLES.md">Read the engineering principles ↗</a>`;
 
@@ -85,7 +86,7 @@ export function guides(icon) {
       <details open><summary>My project folder is empty</summary><p>“Start with one working example and a test. Show me how to run both.” For shared conventions, ask <strong>collie-project-setup</strong> to propose a short project guide before writing it.</p></details>
       <details><summary>The demo works, but I need my own data</summary><p>Separate the feature from the test. “Let me choose the local server. Use the built-in sample server only for tests.”</p></details>
       <details><summary>The plan feels too big</summary><p>“Pick one result I can try today. Show the trade-off and wait before editing.”</p></details>
-      <details><summary>I want a second look</summary><p>Ask <strong>collie-review</strong> to find defects in a change. Ask <strong>collie-verify</strong> to test one claim and show the evidence.</p></details>
+      <details><summary>I want a second look</summary><p>Ask <strong>collie-review</strong> to find defects in a change. Ask <strong>collie-verify</strong> to test one claim and show the evidence. Ask <strong>collie-test</strong> to add a regression test that fails if two different records share a key.</p></details>
       <details><summary>How can I tell which skill ran?</summary><p>Open your agent’s tool history. Look for a completed skill invocation or a successful read of the matching SKILL.md. If the client hides these events, activation remains uncertain. Check the result separately.</p></details>
       <details><summary>My agent picked the wrong skill</summary><p>Ask <strong>collie-setup</strong> to check for duplicate installations. If your client shows plugin names, use the exact one it lists, such as <strong>collie:collie-review</strong>. With the skills CLI, use <strong>collie-review</strong>.</p></details>
       <a class="textlink" href="../index.html#skills">${icon('book')} Browse all skills</a>

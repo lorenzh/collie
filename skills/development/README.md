@@ -28,6 +28,7 @@ Each skill also works independently. Choose by the result you need.
 | [collie-simplify](collie-simplify/SKILL.md) | Can we simplify the queue without changing the order or the empty case? |
 | [collie-review](collie-review/SKILL.md) | Review this patch for regressions before I merge it. |
 | [collie-debug](collie-debug/SKILL.md) | Why do older messages sometimes appear after I switch inboxes? |
+| [collie-test](collie-test/SKILL.md) | Add tests that catch an accidental write to the wrong account. |
 | [collie-verify](collie-verify/SKILL.md) | Check whether invalid input produces a nonzero exit code and empty stdout. |
 
 For a behavioral check, start each case from a fresh copy of the files listed in `evals/development/<skill>/evals.json` in the repository. Give the agent only the prompt and fixtures. Compare the observed actions and outputs with the expected result.

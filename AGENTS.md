@@ -65,6 +65,7 @@ Use [the engineering principles](PRINCIPLES.md) when changing skills. Keep each 
 | [collie-simplify](skills/development/collie-simplify/SKILL.md) | `development` |
 | [collie-review](skills/development/collie-review/SKILL.md) | `development` |
 | [collie-debug](skills/development/collie-debug/SKILL.md) | `development` |
+| [collie-test](skills/development/collie-test/SKILL.md) | `development` |
 | [collie-verify](skills/development/collie-verify/SKILL.md) | `development` |
 | [collie-commit](skills/git/collie-commit/SKILL.md) | `git` |
 | [collie-ship](skills/shipping/collie-ship/SKILL.md) | `shipping` |

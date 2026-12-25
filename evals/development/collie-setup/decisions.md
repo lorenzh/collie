@@ -118,3 +118,9 @@ In the first [renamed catalog trials](measurements/2026-12-24/renamed.csv), Code
 | review, flat with same names | Competing plugin also exposes collie-review | Current Collie review |
 
 Each temporary copy carried a unique receipt. The CSV records logical provider and skill names for both installation types. Claude returned the marker and invoked the skill. Codex exposed the marker in a successful read. This measures access only. Separate Basset runs on unmodified skills passed Guided migration, design review and simulated PR integration on both clients (6/6).
+
+## 2026-12-25 · Clear local edits
+
+Handle one clear, reversible edit directly. Preserve explicit requests and route shared behavior, permissions, compatibility and record identity to the matching skill. Refresh existing managed rules through collie-setup.
+
+In [36 matched runs](../collie/benchmark/opensource/README.md), mean tokens fell 20% on Astra and 44% on Opus. Both clients still read impact guidance for the two larger requests. The comparison covers two small prompts, each repeated three times.

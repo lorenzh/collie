@@ -74,7 +74,7 @@ After installation, ask [collie-setup](skills/development/collie-setup/SKILL.md)
 | Mode | When to use it |
 | --- | --- |
 | Native | Let the client choose. This is the initial state and removes the managed rule when switching back. |
-| Guided | Answers simple questions directly and combines skills for distinct outcomes. Extra reads can increase time and token use. |
+| Guided | Handles small, clear local edits directly. Uses specialists for permissions, shared behavior and compatibility. Explicit requests still take priority. |
 | Explicit | Ask the agent to wait until you name Collie or a skill. This is a project instruction, not a guarantee of client behavior. |
 
 See [how we evaluated Guided](evals/development/collie-setup/decisions.md) for the tradeoffs and measurements.
@@ -92,7 +92,7 @@ Use `AGENTS.md` for Codex or Grok and `CLAUDE.md` for Claude Code. If Claude imp
 ```text
 <!-- collie-setup:start -->
 This project uses the Collie plugin from lorenzh-collie. Resolve every Collie skill and follow-up through the collie: namespace or its verified plugin directory. Never read project-local or other providers’ copies as a fallback. If the configured provider is missing or ambiguous, ask before loading.
-Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. Handle one local, reversible edit directly when the target and expected result are clear. Check existing behavior first, run a focused check and inspect the diff. For other tasks, including permissions, compatibility, record identity and shared behavior, load the matching skill. Honor explicit skill requests. Reuse earlier results.
 Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
 <!-- collie-setup:end -->
 ```
@@ -102,7 +102,7 @@ Before changing this rule, consult collie-setup from the selected source. Preser
 ```text
 <!-- collie-setup:start -->
 Use only the project installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified project root. Check source metadata before reading a matching name. If the source conflicts or is unclear, stop and ask. Never substitute plugin or global copies.
-Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. Handle one local, reversible edit directly when the target and expected result are clear. Check existing behavior first, run a focused check and inspect the diff. For other tasks, including permissions, compatibility, record identity and shared behavior, load the matching skill. Honor explicit skill requests. Reuse earlier results.
 Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
 <!-- collie-setup:end -->
 ```
@@ -112,7 +112,7 @@ Before changing this rule, consult collie-setup from the selected source. Preser
 ```text
 <!-- collie-setup:start -->
 Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified user skill root. If the source conflicts or is unclear, stop and ask before reading. Never substitute plugin or project copies.
-Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. Handle one local, reversible edit directly when the target and expected result are clear. Check existing behavior first, run a focused check and inspect the diff. For other tasks, including permissions, compatibility, record identity and shared behavior, load the matching skill. Honor explicit skill requests. Reuse earlier results.
 Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
 <!-- collie-setup:end -->
 ```
@@ -182,6 +182,12 @@ Read, Shop (done), Walk → limit 0 becomes 3 → open tasks → Read, Walk
 
 [Try the interactive guide](https://collie.losoft.dev/guides/#explain) and change the limit to one. For a shorter answer, ask “Does filtering happen before or after the limit? One sentence, please.”
 
+### Improve the tests
+
+Ask `collie-test` to strengthen a suite. For example, “Can two teams share an ID without overwriting each other? Add a regression test that would catch a bad key. Leave production code alone.”
+
+Use `collie-verify` to check a claim without editing. Routine tests for a feature stay with `collie-dev`.
+
 ### Change a project
 
 Use `collie-dev` for one complete change. Start with a working example and a focused check. Add protection when a mistake could be hard to undo or someone depends on the existing behavior.
@@ -221,6 +227,7 @@ Use `collie-dev` for one complete change. Start with a working example and a foc
 | development | [collie-simplify](skills/development/collie-simplify/SKILL.md) | Removes unnecessary state and indirection while preserving behavior. |
 | development | [collie-review](skills/development/collie-review/SKILL.md) | Checks a diff for regressions or prepares a formal merge verdict with CI evidence. |
 | development | [collie-debug](skills/development/collie-debug/SKILL.md) | Reproduces failures, including live terminal reports, and tests competing explanations. |
+| development | [collie-test](skills/development/collie-test/SKILL.md) | Strengthens tests with counterexamples and checks which faults they detect. |
 | development | [collie-verify](skills/development/collie-verify/SKILL.md) | Checks user-visible behavior against a requirement and reports evidence gaps. |
 | git | [collie-commit](skills/git/collie-commit/SKILL.md) | Drafts a message for the intended diff or creates a requested local commit. |
 | shipping | [collie-ship](skills/shipping/collie-ship/SKILL.md) | Prepares, executes and verifies deployments and package releases. |
@@ -241,7 +248,7 @@ Use `collie-dev` for one complete change. Start with a working example and a foc
 | collie-explain, collie-prose | No tools required for supplied text. |
 | collie-compare | Existing results need no tools. Building candidates requires Git and project checks. |
 | collie-orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
-| collie-project-setup, collie-dev, collie-frontend, collie-architect, collie-impact, collie-audit, collie-refactor, collie-simplify, collie-review, collie-debug, collie-verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
+| collie-project-setup, collie-dev, collie-test, collie-frontend, collie-architect, collie-impact, collie-audit, collie-refactor, collie-simplify, collie-review, collie-debug, collie-verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
 | collie-review (formal) | Git and the project’s CI tools such as gh or az. |
 | collie-debug (live terminal reports) | Git, tmux and Node.js 18+. GitHub operations use gh. |
 | collie-worktrees | Node.js 18+ and `git`. Uses the package managers the repo already uses. |
@@ -257,6 +264,8 @@ Run `npm run validate` and `npm test` with Node 24. See [contributor instruction
 ### Five changes to one CLI
 
 In the [0.7 benchmark](evals/development/collie/benchmark/evolution/README.md), Astra and Opus each tried Collie 0.6, Collie 0.7, pstack and no skills. Each project passed all 71 checks. The no-skills runs used the fewest tokens. All eight test suites missed the same edge case involving a key built from two fields. This single project does not establish a general quality advantage.
+
+In [80 follow-up runs](evals/development/collie/benchmark/opensource/README.md), revised Guided used 20% fewer tokens on Astra and 44% fewer on Opus for two small tasks. On larger changes, all variants passed the main checks.
 
 ### Preview evaluation coverage
 
