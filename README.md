@@ -184,7 +184,7 @@ Read, Shop (done), Walk → limit 0 becomes 3 → open tasks → Read, Walk
 
 ### Improve the tests
 
-Ask `collie-test` to strengthen a suite. For example, “Can two teams share an ID without overwriting each other? Add a regression test that would catch a bad key. Leave production code alone.”
+For an open request, try “Collie-test, find one silent failure our tests would miss. Add a regression test and run it.” For a known risk, try “Can two teams share an ID without overwriting each other? Add a regression test that would catch a bad key. Leave production code alone.”
 
 Use `collie-verify` to check a claim without editing. Routine tests for a feature stay with `collie-dev`.
 

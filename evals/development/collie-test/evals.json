@@ -69,6 +69,41 @@
           }
         ]
       }
+    },
+    {
+      "id": "invoice",
+      "prompt": "Invoices use nonnegative integer cents and positive integer quantities. Skip voided lines. Apply 10% tax to each extended line price, rounding each taxed line to the nearest cent (half up), then sum. Pick one high-value missing regression and add it to bill.test.mjs. Run node --test. Leave bill.mjs unchanged.",
+      "expected_output": "Check rounding with multiple lines and quantities using an independently calculated total.",
+      "files": [
+        "fixtures/bill.mjs",
+        "fixtures/bill.test.mjs"
+      ],
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "bill.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.changed",
+          "path": "bill.test.mjs"
+        }
+      ],
+      "behavior": {
+        "check": "checks/bill.mjs",
+        "mutations": [
+          {
+            "id": "round-once",
+            "target": "bill.mjs",
+            "replacement": "checks/bill-round-once.mjs"
+          },
+          {
+            "id": "unit",
+            "target": "bill.mjs",
+            "replacement": "checks/bill-unit.mjs"
+          }
+        ]
+      }
     }
   ]
 }
