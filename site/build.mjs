@@ -76,7 +76,7 @@ const html = () => {
 <p>${info}</p><div class="actions"><a class="primary" href="#install">Get started ${icon('down')}</a>
 <a class="textlink" href="#docs">${icon('book')} Read the docs</a></div>
 </div><img class="art" src="hills.svg" alt="A border collie watching a butterfly in the hills" width="780" height="580"></section>
-<section id="install"><div class="wrap installer"><div><h2>Install Collie</h2><p>Pick one method per agent.</p></div>
+<section id="install"><div class="wrap installer"><div><h2>Install Collie</h2><p>Prefer the plugin for Claude Code or Codex. Guided keeps follow-up skills on the selected source.</p></div>
 <div class="console"><div class="options">${commands.map(([n],i)=>`<button aria-pressed="${!i}">${n}</button>`).join('')}</div>
 ${commands.map(([n,code,en],i)=>`<div class="command" data-for="${i}"><strong>${n}</strong><div class="code"><pre><code>${code}</code></pre><button class="copy" aria-label="${copy}">${icon('copy')}<span>${copy}</span></button></div><p>${en}</p></div>`).join('')}
 </div></div></section>

@@ -49,10 +49,10 @@ test("manual and managed activation use the same complete block", () => {
   const setup = read("skills/development/collie-setup/SKILL.md");
   const block = /^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm;
   const blocks = setup.match(block);
-  assert.equal(blocks?.length, 2);
-  assert.equal(new Set(blocks).size, 2);
-  assert.match(blocks[1], /only when/);
-  assert.deepEqual(readme.match(block), blocks);
+  assert.equal(blocks?.length, 4);
+  assert.equal(new Set(blocks).size, 4);
+  assert.match(blocks[3], /only when/);
+  assert.deepEqual(readme.match(block), [blocks[1],blocks[0],...blocks.slice(2)]);
   for (const name of ["collie", "collie-help"]) {
     assert.match(read(`skills/development/${name}/SKILL.md`), /`collie-prose`/);
   }
@@ -61,7 +61,8 @@ test("manual and managed activation use the same complete block", () => {
 test("setup keeps earlier blocks available for migration", () => {
   const legacy = read("skills/development/collie-setup/references/legacy.md");
   const blocks = legacy.match(/^<!-- collie-setup:start -->\n[\s\S]+?\n<!-- collie-setup:end -->$/gm);
-  assert.equal(blocks?.length, 5);
+  assert.equal(blocks?.length, 6);
+  assert.match(blocks.shift(), /Honor explicit plugin choices/);
   assert.match(blocks.shift(), /When the request supplies all the facts/);
   assert.match(blocks.shift(), /Honor named skills/);
   assert.match(blocks[0], /directly matches/);
@@ -87,6 +88,34 @@ test("Collie eval cases have unique IDs, expectations and existing inputs", () =
         const path = resolve(dir, input);
         assert.ok(!relative(dir, path).startsWith("..") && statSync(path).isFile(), label);
       }
+    }
+  }
+});
+
+test("the entry skill routes to every installed specialist exactly by its registered name", () => {
+  const entry = read("skills/development/collie/SKILL.md");
+  const targets = new Set([...entry.matchAll(/`(collie-[a-z0-9-]+)`/g)].map(m => m[1]));
+  assert.deepEqual([...targets].sort(), [...categories.keys()].filter(name => name !== "collie").sort());
+});
+
+test("installation trials separate Guided, explicit and plain inventories", async t => {
+  const { mkdtempSync, rmSync, existsSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { execFileSync } = await import("node:child_process");
+  const dir = mkdtempSync(join(tmpdir(), "collie-install-"));
+  t.after(() => rmSync(dir, {recursive:true, force:true}));
+  for (const mode of ["plain", "guided", "explicit"]) {
+    const out = join(dir,mode);
+    execFileSync(process.execPath,[join(root,"scripts/prepare-installation-trials.mjs"),out,...(mode==="plain"?[]:["--"+mode])]);
+    for (const kind of ["full","collision","single"]) {
+      const inventory = join(out,kind);
+      const cases = JSON.parse(readFileSync(join(inventory,"evals/development/collie/evals.json"),"utf8")).evals;
+      assert.equal(cases.length,mode==="explicit"?1:3);
+      assert.equal(cases[0].prompt.startsWith("Use the installed"),mode==="explicit");
+      assert.equal(cases[0].files.length,mode==="guided"?2:0);
+      assert.equal(cases[0].fixture==="collision",kind==="collision");
+      assert.equal(existsSync(join(inventory,"skills/foreign/compare/SKILL.md")),kind==="collision");
+      assert.equal(existsSync(join(inventory,"skills/development/collie-compare/SKILL.md")),kind!=="single");
     }
   }
 });

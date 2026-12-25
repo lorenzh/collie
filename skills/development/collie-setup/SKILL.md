@@ -19,20 +19,43 @@ For “remove the rule” or “undo setup”, use Native. For ambiguous request
 
 Identify the project root and client. For Codex or Grok inspect AGENTS.md. For Claude Code inspect CLAUDE.md and imported instructions. Keep Claude-only changes in CLAUDE.md. For shared setup with an existing `@AGENTS.md` import, manage AGENTS.md once. Otherwise cover only the requested clients. Check overrides, imports and manual rules before editing. If an imported or conflicting rule would require changing another scope, explain and ask. Stay inside the project.
 
-For Guided, verify collie, collie-help and collie-prose come from the same Collie installation. Check plugin IDs and any project skills or lockfile entries for conflicting names. An unrelated plugin with a different namespace can coexist. For two Collie installs or an overwritten skill, identify the sources and warn before enabling. Ask which to keep if unclear. Never uninstall or overwrite a skill as part of setup. Removal of the managed rule needs no installation.
+For Guided, identify the provider before opening any candidate skill. Use the client registry, plugin ID, resolved paths and available lock metadata. Match collie, collie-help and collie-prose to one installation. In skills-lock.json compare every collie-* source with the entry skill, including symlink targets when relevant. Treat a different source at a matching path as a possible overwrite. Never trust a name alone.
+
+Select Guided plugin for collie@lorenzh-collie, Guided project for a verified project install or Guided global for a user install. Respect an explicit choice. If several Collie sources remain plausible, provenance is unclear or files were overwritten, explain the conflict and ask before writing. A different plugin namespace can coexist. Never remove or reinstall anything. If clients sharing one rule use different sources, ask about separate scopes. Removal needs no installation.
 
 ## Apply one block
 
-Append the selected block verbatim on the next line without a blank separator. Create a file only for a new rule. On a switch replace an exact managed block in place. For Native remove the exact block including its closing line ending. Leave an equivalent rule alone. Preserve imports, surrounding text, spacing and line endings.
+Append the selected block verbatim on the next line without a blank separator. Create a file only for a new rule. On a switch replace an exact managed block in place. For Native remove the exact block including its closing line ending. Keep an exact current rule unchanged. On an authorized Guided refresh, replace the previous unpinned rule with the selected template. Never store personal paths. Preserve imports, surrounding text, spacing and line endings.
 
-Only these two templates and the [previous templates](references/legacy.md) are managed. Compare the entire block. For edited text, incomplete markers or multiple blocks, leave the file untouched and ask before changing it. Never silently remove manual instructions or migrate a previous template during a status check.
+Only these four templates and the [previous templates](references/legacy.md) are managed. Compare the entire block. For edited text, incomplete markers or multiple blocks, leave the file untouched and ask before changing it. Never silently remove manual instructions or migrate a previous template during a status check.
 
-### Guided
+### Guided project
 
 ```markdown
 <!-- collie-setup:start -->
-Honor explicit plugin choices. For Collie tasks, including follow-up skills, use registered names from one Collie installation (plugin: collie:collie-review, collie:collie-prose, standalone: collie-review, collie-prose) or verified SKILL.md paths. Use only collie- prefixed specialists. Skip legacy short names and other providers. If the source is unclear, ask. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When the request supplies all the facts, load only that skill and answer without exploring the workspace. Reuse each result in the next step. Skip routine substeps and unrelated skills.
-Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
+Use only the project installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified project root. Check source metadata before reading a matching name. If the source conflicts or is unclear, stop and ask. Never substitute plugin or global copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+### Guided plugin
+
+```markdown
+<!-- collie-setup:start -->
+This project uses the Collie plugin from lorenzh-collie. Resolve every Collie skill and follow-up through the collie: namespace or its verified plugin directory. Never read project-local or other providers’ copies as a fallback. If the configured provider is missing or ambiguous, ask before loading.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+### Guided global
+
+```markdown
+<!-- collie-setup:start -->
+Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified user skill root. If the source conflicts or is unclear, stop and ask before reading. Never substitute plugin or project copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
 <!-- collie-setup:end -->
 ```
 

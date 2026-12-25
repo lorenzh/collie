@@ -19,3 +19,27 @@ See the [0.4.0 integration benchmark](github/collie-land/README.md) for merge, c
 See the [project and frontend field trial](development/collie-dev/field-trial.md) for observed skill access and independent checks.
 
 Use the [frontend comparison procedure](development/collie-frontend/README.md) for visual and interaction checks after a run.
+
+## Installation trials (Basset 0.8 development build)
+
+Run from the Collie root. Choose a new output directory outside this checkout. The generator only copies skill files. Add `--guided` for the actual project rules, use `--explicit` for a named entry-point comparison, or omit both for ordinary requests.
+
+```sh
+lab=$(mktemp -d)
+node scripts/prepare-installation-trials.mjs "$lab/cases" --guided
+for variant in full collision single; do
+  basset benchmark --repo "$lab/cases/$variant" --profile isolated --mode full \
+    --case collie/compare --agents claude,codex --review-needed --dry-run \
+    --fixture-script evals/development/collie/installation-fixture.sh --out "$lab/$variant"
+done
+```
+
+Remove `--case collie/compare` for all three tasks. For authorized live runs replace `--dry-run` with `--local --use-login --max-runs 12`. Inspect answers and reviews separately from access observations. In the collision case, four distractors and three same-name ancestor skills return a distinctive marker. Clients can vary in how they index ancestors. Absence of the marker alone cannot identify the provider. The single inventory includes only the entry point. Check that the request remains answerable without specialists.
+
+### Installation results · 2026-12-24
+
+The 0.6 candidate ran with Basset 0.8 development builds, Astra 6.3 and Opus 5.6. The 18 Guided trials covered implementation selection, issue drafting and a release decision. All automated checks passed. One initial review rejected offering an older release as an alternative. After limiting advice to the requested revision, all six release retests passed review.
+
+In the complete stack, Claude invoked the matching specialist on all three tasks. Codex exposed the corresponding skill text on all three. With competing ancestor skills, the updated runner flagged all three Claude names as ambiguous and verified all three Codex text matches. Neither client returned the foreign marker. With only the entry skill, access was observed in two of six latest Guided trials. Explicitly requesting the entry skill showed entry access in six of six controls across the inventories. This small sample does not estimate reliability.
+
+The runs used staged directories. Two early batches repeated plain requests because the mode flags were omitted. Those batches are excluded from Guided results. The original exact-line release check rejected valid answers with an inline reason. The revised check tests the decision and relies on separate review for reasoning.

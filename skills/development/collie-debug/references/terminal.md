@@ -4,7 +4,7 @@ Run a reported bug of a terminal app on a clean checkout of the default branch, 
 
 **Only text the app drew counts as evidence, and one failed run never closes or downgrades an issue.** A run that matches a transcript quote, or that lost keys, reports a bug that is not there or hides one that is.
 
-Use `collie-triage`, `driving-terminal-apps` and `collie-worktrees` when available. If unavailable, do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
+Use `collie-triage` and `collie-worktrees` when available. Otherwise use the Git and forge commands below. Drive the terminal in a disposable session. Check the visible state before sending input and capture the outcome before cleanup. Before any terminal run, read [references/terminal-checks.md](terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
 
 Return to the main debugging steps only if diagnosis is requested.
 

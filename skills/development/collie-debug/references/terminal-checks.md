@@ -14,7 +14,7 @@ Before removal, check for uncommitted files and unpushed commits. Keep unexpecte
 
 ## Start, drive and capture
 
-If a terminal-automation skill or tool is available, use it. Otherwise use these tmux operations:
+Use a trusted terminal tool or the following tmux operations.
 
 ```bash
 tmux -L <socket> list-sessions

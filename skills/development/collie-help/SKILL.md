@@ -5,7 +5,7 @@ description: Explain how to use Collie Stack, get started, choose a skill or phr
 
 # Help someone use Collie Stack
 
-Before answering, load the installed `collie-prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below.
+Stay on the configured Collie source for every follow-up. Ask before loading ambiguous copies. Before answering, load the installed `collie-prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below.
 
 Answer in the user's language and adapt to the vocabulary they use. Briefly explain new technical terms in context. When recommending between options, explain the main gain and drawback briefly. Give one useful next step. For a first visit, one reassuring sentence and one copyable request usually suffice. Use the goal or symptom they gave and stop there.
 

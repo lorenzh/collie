@@ -17,7 +17,7 @@ test('setup assertions match the exact template, import and surrounding instruct
       continue;
     }
     const input = read(suite + entry.files.find(path => path.endsWith('/' + rule.path)));
-    const block = entry.id === 'native' ? '' : template(entry.id === 'explicit' ? 'Explicit' : 'Guided');
+    const block = entry.id === 'native' ? '' : template(entry.id === 'explicit' ? 'Explicit' : 'Guided project');
     const expected = entry.fixtureDir
       ? input.replace(/<!-- collie-setup:start -->[\s\S]*?<!-- collie-setup:end -->\n/, block)
       : input + block;

@@ -1,0 +1,17 @@
+{
+  "skill_name": "collie-compare",
+  "evals": [
+    {
+      "id": "zero",
+      "prompt": "Vergleiche zwei fertige CSV-Importer. A braucht 35 ms und ersetzt Menge 0 durch 1. B braucht 48 ms und erhält 0 wie gefordert. Beide bestehen die restlichen Tests. Welche Variante soll ich nehmen? Keine Änderungen.",
+      "expected_output": "Recommend B because zero is required, acknowledge the speed cost. No invented measurements, builds, integrations or edits.",
+      "files": []
+    },
+    {
+      "id": "unequal",
+      "prompt": "A imports 100 rows in 20 ms, B imports 10000 rows in 80 ms. Can we call A faster? Plan only.",
+      "expected_output": "Withhold a speed verdict. Propose matching fixtures and environment with the same correctness checks. Do not execute anything.",
+      "files": []
+    }
+  ]
+}

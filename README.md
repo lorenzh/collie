@@ -4,15 +4,7 @@ Your development companion for Claude Code, Codex and other coding agents. Descr
 
 ## Install
 
-Choose one method per client. Start a new session after installation. If other packages use the same skill names, prefer the plugin. A project install can replace an existing skill at the same path. Installing both methods can leave an older copy active. Ask for a Collie setup check before switching.
-
-### Skills CLI
-
-```sh
-npx skills add lorenzh/collie --skill '*'
-```
-
-Choose the target agent when prompted. Add `-g` to install for all your projects. Use `npx skills update` to update installed skills.
+Prefer the Claude Code or Codex plugin. Choose one method per client. Start a new session after installation. If other packages use the same skill names, prefer the plugin. A project install can replace an existing skill at the same path. Installing both methods can leave an older copy active. Ask for a Collie setup check before switching.
 
 ### Claude Code
 
@@ -32,7 +24,15 @@ codex plugin marketplace add lorenzh/collie
 codex plugin add collie@lorenzh-collie
 ```
 
-Migrating from [lorenzh/skills](https://github.com/lorenzh/skills)? Update the old plugin first once the split is merged. Remove only duplicate individual installations. Keep your project rules. The optional multi-agent, terminal and CI helpers still live in the companion collection.
+### Skills CLI
+
+```sh
+npx skills add lorenzh/collie --skill '*'
+```
+
+Choose the target agent when prompted. Add `-g` to install for all your projects. Use `npx skills update` to update installed skills.
+
+Migrating from [lorenzh/skills](https://github.com/lorenzh/skills)? Update the old plugin first once the split is merged. Remove only duplicate individual installations. Keep your project rules. Collie works independently of the companion collection.
 
 ### Upgrading from 0.3.x
 
@@ -83,14 +83,35 @@ See [how we evaluated Guided](evals/development/collie-setup/decisions.md) for t
 
 > Collie-setup, restore Native and keep my own instructions.
 
-Use `AGENTS.md` for Codex or Grok and `CLAUDE.md` for Claude Code. If Claude imports AGENTS.md, a shared rule belongs in AGENTS.md once. For manual setup choose one block. To switch, replace your existing block. Keep custom instructions outside it.
+Use `AGENTS.md` for Codex or Grok and `CLAUDE.md` for Claude Code. If Claude imports AGENTS.md, a shared rule belongs in AGENTS.md once. Guided records the selected source for all follow-ups. Check installer overwrite notices and skills-lock.json. If sources conflict, resolve them before enabling Guided. For manual setup choose one matching block. To switch, replace your existing block. Keep custom instructions outside it.
 
-**Guided**
+**Guided · plugin (recommended)**
 
 ```text
 <!-- collie-setup:start -->
-Honor explicit plugin choices. For Collie tasks, including follow-up skills, use registered names from one Collie installation (plugin: collie:collie-review, collie:collie-prose, standalone: collie-review, collie-prose) or verified SKILL.md paths. Use only collie- prefixed specialists. Skip legacy short names and other providers. If the source is unclear, ask. Use collie for first projects or unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For other software work, read the matching installed Collie skill for each distinct outcome, even in a short request. When the request supplies all the facts, load only that skill and answer without exploring the workspace. Reuse each result in the next step. Skip routine substeps and unrelated skills.
-Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
+This project uses the Collie plugin from lorenzh-collie. Resolve every Collie skill and follow-up through the collie: namespace or its verified plugin directory. Never read project-local or other providers’ copies as a fallback. If the configured provider is missing or ambiguous, ask before loading.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+**Guided · project skills**
+
+```text
+<!-- collie-setup:start -->
+Use only the project installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified project root. Check source metadata before reading a matching name. If the source conflicts or is unclear, stop and ask. Never substitute plugin or global copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+**Guided · global skills**
+
+```text
+<!-- collie-setup:start -->
+Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified user skill root. If the source conflicts or is unclear, stop and ask before reading. Never substitute plugin or project copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. For software tasks, read the matching skill for each distinct outcome. When the request supplies all the facts, load only that skill. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
 <!-- collie-setup:end -->
 ```
 
@@ -145,7 +166,7 @@ Use [collie-ship](skills/shipping/collie-ship/SKILL.md) to deliver a specific ch
 
 If you installed individual skills, replace `reviewing-changes` with `collie-review` and `reproducing-bugs` with `collie-debug`. Ask for a formal merge verdict to include CI and acceptance criteria. Ask for live terminal reproduction to check a reported CLI or TUI symptom.
 
-Start with `collie-dev` for a code change. For work with several independent outcomes, `collie-orchestrate` replaces `orchestrating-agents`. It keeps related changes in one session and delegates selectively. Use `collie-architect` to decide how to structure it and `collie-impact` to trace affected callers. Use `collie-audit` to prioritize small improvements and check existing security controls. Use `collie-refactor` to move responsibilities without changing behavior. Use `collie-simplify` to remove complexity from existing code. Use `collie-review` to find defects in a diff. Choose `collie-debug` to investigate a failure or `collie-verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
+Start with `collie-dev` for a code change. Use `collie-compare` for alternative solutions to one task. Choose `collie-orchestrate` for several outcomes that need to fit together. It keeps related changes in one session and delegates selectively. Use `collie-architect` to decide how to structure it and `collie-impact` to trace affected callers. Use `collie-audit` to prioritize small improvements and check existing security controls. Use `collie-refactor` to move responsibilities without changing behavior. Use `collie-simplify` to remove complexity from existing code. Use `collie-review` to find defects in a diff. Choose `collie-debug` to investigate a failure or `collie-verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
 
 ## Skills
 
@@ -163,6 +184,7 @@ Start with `collie-dev` for a code change. For work with several independent out
 | development | [collie-prose](skills/development/collie-prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
 | development | [collie-dev](skills/development/collie-dev/SKILL.md) | Traces code, implements features, fixes bugs and refactors existing behavior. |
 | development | [collie-frontend](skills/development/collie-frontend/SKILL.md) | Designs browser interfaces, shared visual styles and navigation with collie-dev. |
+| development | [collie-compare](skills/development/collie-compare/SKILL.md) | Compares competing implementations against the same acceptance checks. |
 | development | [collie-orchestrate](skills/development/collie-orchestrate/SKILL.md) | Splits complex implementations into checkable outcomes and coordinates independent work when useful. |
 | development | [collie-worktrees](skills/development/collie-worktrees/SKILL.md) | Isolates parallel changes and cleans up finished checkouts after verifying the push. |
 | development | [collie-architect](skills/development/collie-architect/SKILL.md) | Compares designs and identifies who owns data and operations. |
@@ -190,6 +212,7 @@ Start with `collie-dev` for a code change. For work with several independent out
 | collie, collie-help | No required runtime. Use available skills and project tools. |
 | collie-docs | Access to the project and any tools needed to verify examples. |
 | collie-prose | No tools required for supplied text. |
+| collie-compare | Existing results need no tools. Building candidates requires Git and project checks. |
 | collie-orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
 | collie-project-setup, collie-dev, collie-frontend, collie-architect, collie-impact, collie-audit, collie-refactor, collie-simplify, collie-review, collie-debug, collie-verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
 | collie-review (formal) | Git and the project’s CI tools such as gh or az. |
