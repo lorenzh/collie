@@ -23,11 +23,13 @@ For Guided, identify the provider before opening any candidate skill. Use the cl
 
 Select Guided plugin for collie@lorenzh-collie, Guided project for a verified project install or Guided global for a user install. Respect an explicit choice. If several Collie sources remain plausible, provenance is unclear or files were overwritten, explain the conflict and ask before writing. A different plugin namespace can coexist. Never remove or reinstall anything. If clients sharing one rule use different sources, ask about separate scopes. Removal needs no installation.
 
+For a Claude Code user install, select Guided global for Claude Code only after verifying the selected skills under `~/.claude/skills` and their source. Keep generic Guided global for custom roots or clients without Claude Code. When refreshing an existing rule, recheck its source first. Never assume a shared project uses your personal installation.
+
 ## Apply one block
 
 Append the selected block verbatim on the next line without a blank separator. Create a file only for a new rule. On a switch replace an exact managed block in place. For Native remove the exact block including its closing line ending. Keep an exact current rule unchanged. On an authorized Guided refresh, replace an exact previous Guided rule with the selected template. Never store personal paths. Preserve imports, surrounding text, spacing and line endings.
 
-Only these four templates and the [previous templates](references/legacy.md) are managed. Compare the entire block. For edited text, incomplete markers or multiple blocks, leave the file untouched and ask before changing it. Never silently remove manual instructions or migrate a previous template during a status check.
+Only these five templates and the [previous templates](references/legacy.md) are managed. Compare the entire block. For edited text, incomplete markers or multiple blocks, leave the file untouched and ask before changing it. Never silently remove manual instructions or migrate a previous template during a status check.
 
 ### Guided project
 
@@ -54,6 +56,16 @@ Before changing this rule, consult collie-setup from the selected source. Preser
 ```markdown
 <!-- collie-setup:start -->
 Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. Resolve skills from the same verified user skill root. If the source conflicts or is unclear, stop and ask before reading. Never substitute plugin or project copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. Handle one local, reversible edit directly when the target and expected result are clear. Check existing behavior first, run a focused check and inspect the diff. For other tasks, including permissions, compatibility, record identity and shared behavior, load the matching skill. Honor explicit skill requests. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
+### Guided global for Claude Code
+
+```markdown
+<!-- collie-setup:start -->
+Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. In Claude Code, read ~/.claude/skills/<name>/SKILL.md directly from the user installation verified at setup. Other clients use their verified user skill root. Reuse that root without searching other installations. If the file is missing or the source is unclear or conflicting, stop the task and ask before any edits. Do not proceed without the skill. Never substitute plugin or project copies.
 Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. Handle one local, reversible edit directly when the target and expected result are clear. Check existing behavior first, run a focused check and inspect the diff. For other tasks, including permissions, compatibility, record identity and shared behavior, load the matching skill. Honor explicit skill requests. Reuse earlier results.
 Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
 <!-- collie-setup:end -->

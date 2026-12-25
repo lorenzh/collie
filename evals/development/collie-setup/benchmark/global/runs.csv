@@ -1,0 +1,49 @@
+model,variant,task,repeat,tokens,cached,output,seconds,usd,skills,hits,detected
+Astra,Explicit,booking,1,80522,77515,599,32.9,0.02631,collie-test,5,touch-left touch-right room cancelled first-only
+Astra,Explicit,retry,1,81700,75214,519,29.7,0.03217,collie-test,4,zero cap backoff 429
+Astra,Explicit,booking,2,80635,75272,625,34.0,0.03078,collie-test,6,touch-left touch-right room cancelled contains first-only
+Astra,Explicit,retry,2,82324,75528,573,31.4,0.03328,collie-test,5,zero units cap backoff 429
+Astra,Pilot,booking,1,82383,78669,704,39.2,0.02879,collie-test,4,touch-left touch-right contains first-only
+Astra,Pilot,labels,1,53189,48436,330,20.3,0.02183,,,
+Astra,Pilot,retry,1,81705,76239,515,33.2,0.0303,collie-test,4,zero units cap 429
+Astra,Pilot,booking,2,96454,90464,775,43.1,0.03627,collie-test,2,touch-left touch-right
+Astra,Pilot,retry,2,81395,76126,456,30.5,0.02941,collie-test,2,zero 429
+Astra,Previous,booking,1,68808,62939,531,29.8,0.02857,collie-test,4,touch-left touch-right contains first-only
+Astra,Previous,labels,1,66506,61705,374,21.8,0.02493,,,
+Astra,Previous,retry,1,69747,62671,516,30.1,0.03081,collie-test,2,zero 429
+Astra,Previous,booking,2,114191,109308,961,45.0,0.03932,collie-test,3,touch-left touch-right contains
+Astra,Previous,retry,2,81797,78522,534,29.7,0.02653,collie-test,2,zero 429
+Astra,No skills,booking,1,50224,46210,384,21.8,0.02034,,2,touch-left touch-right
+Astra,No skills,labels,1,62592,58543,388,23.2,0.02291,,,
+Astra,No skills,retry,1,63341,59139,355,43.1,0.02307,,2,zero 429
+Astra,No skills,booking,2,62996,58826,425,23.3,0.02351,,2,touch-left touch-right
+Astra,No skills,retry,2,50193,46170,326,19.6,0.01989,,2,zero 429
+Opus,Explicit,booking,1,97071,73240,1421,12.9,0.22232,collie-test,3,touch-left touch-right contains
+Opus,Explicit,retry,1,133539,109880,1596,14.4,0.23037,collie-test,4,zero units cap 429
+Opus,Explicit,booking,2,96518,93957,1372,12.8,0.05572,collie-test,3,touch-left touch-right contains
+Opus,Explicit,retry,2,96542,79780,1321,12.4,0.16588,collie-test,4,zero units cap 429
+Opus,Pilot,booking,1,98238,74122,1350,12.3,0.22393,collie-test,3,touch-left touch-right contains
+Opus,Pilot,labels,1,95449,73487,595,6.1,0.19751,,,
+Opus,Pilot,retry,1,98265,74345,1244,11.1,0.22113,collie-test,3,zero backoff 429
+Opus,Pilot,booking,2,99312,81034,1843,16.3,0.18452,collie-test,3,touch-left touch-right contains
+Opus,Pilot,retry,2,97994,81104,1339,11.8,0.16738,collie-test,2,zero 429
+Opus,Previous,booking,1,137836,111910,1821,16.7,0.2516,collie-test,3,touch-left touch-right contains
+Opus,Previous,labels,1,95261,73284,647,7.2,0.19821,,,
+Opus,Previous,retry,1,135461,110965,1586,14.6,0.23715,collie-test,4,zero units cap 429
+Opus,Previous,booking,2,183623,162020,2113,20.1,0.23054,collie-test,3,touch-left touch-right contains
+Opus,Previous,retry,2,175971,156515,2206,20.0,0.21337,collie-test,4,zero units cap 429
+Opus,No skills,booking,1,88002,68013,990,9.3,0.18537,,2,touch-left touch-right
+Opus,No skills,labels,1,86489,67656,490,5.8,0.17005,,,
+Opus,No skills,retry,1,87881,68077,1015,9.6,0.1842,,2,zero 429
+Opus,No skills,booking,2,87760,67827,925,9.1,0.18411,,3,touch-left touch-right contains
+Opus,No skills,retry,2,87581,71984,927,9.0,0.15027,,2,zero 429
+Astra,Final,booking,1,82651,76349,599,38.8,0.03267,collie-test,3,touch-left touch-right contains
+Astra,Final,labels,1,66720,61875,367,25.0,0.025,,,
+Astra,Final,retry,1,82900,79215,570,37.5,0.02777,collie-test,2,zero 429
+Astra,Final,booking,2,96245,90288,717,41.6,0.03571,collie-test,3,touch-left touch-right first-only
+Astra,Final,retry,2,82296,76407,605,36.2,0.0319,collie-test,5,zero units cap backoff 429
+Opus,Final,booking,1,98900,74145,1562,14.2,0.23159,collie-test,3,touch-left touch-right contains
+Opus,Final,labels,1,95378,73449,601,6.8,0.19731,,,
+Opus,Final,retry,1,99501,74110,1323,12.2,0.2338,collie-test,2,zero 429
+Opus,Final,booking,2,135842,111073,1716,15.2,0.24093,collie-test,3,touch-left touch-right contains
+Opus,Final,retry,2,98736,74004,1702,15.2,0.23306,collie-test,4,zero units cap 429

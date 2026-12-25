@@ -117,6 +117,18 @@ Before changing this rule, consult collie-setup from the selected source. Preser
 <!-- collie-setup:end -->
 ```
 
+**Guided · standard Claude Code user installation**
+
+Only use this block after verifying that the Collie skills in `~/.claude/skills` come from lorenzh/collie. Ask `collie-setup` to refresh Guided after changing installations. Keep the generic global block for custom paths.
+
+```text
+<!-- collie-setup:start -->
+Use only the global installation of lorenzh/collie for Collie tasks and follow-ups. In Claude Code, read ~/.claude/skills/<name>/SKILL.md directly from the user installation verified at setup. Other clients use their verified user skill root. Reuse that root without searching other installations. If the file is missing or the source is unclear or conflicting, stop the task and ask before any edits. Do not proceed without the skill. Never substitute plugin or project copies.
+Use collie for unclear development goals and collie-help for stack questions. Answer simple standalone questions directly. Handle one local, reversible edit directly when the target and expected result are clear. Check existing behavior first, run a focused check and inspect the diff. For other tasks, including permissions, compatibility, record identity and shared behavior, load the matching skill. Honor explicit skill requests. Reuse earlier results.
+Before changing this rule, consult collie-setup from the selected source. Preserve custom instructions.
+<!-- collie-setup:end -->
+```
+
 **Explicit**
 
 ```text

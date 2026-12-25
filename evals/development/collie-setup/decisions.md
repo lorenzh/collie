@@ -124,3 +124,7 @@ Each temporary copy carried a unique receipt. The CSV records logical provider a
 Handle one clear, reversible edit directly. Preserve explicit requests and route shared behavior, permissions, compatibility and record identity to the matching skill. Refresh existing managed rules through collie-setup.
 
 In [36 matched runs](../collie/benchmark/opensource/README.md), mean tokens fell 20% on Astra and 44% on Opus. Both clients still read impact guidance for the two larger requests. The comparison covers two small prompts, each repeated three times.
+
+## 2026-12-25 · Standard Claude Code user path
+
+After verifying the global source, read the matching Claude Code skill directly. Stop before editing if the selected skill is unavailable or ambiguous. Preserve the generic template for nonstandard roots. In [48 runs](benchmark/global/README.md), mean Opus tokens fell 32% on two new regression tasks. Detections fell from 14 to 12 of 24 and estimated cost stayed flat. Prefer explicit invocation for a known test-design request.
