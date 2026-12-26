@@ -97,7 +97,7 @@ ${examples.map(({label},i)=>`<button aria-pressed="${i===0}">${label}</button>`)
 <div class="list">${groups.map(([en,items],i)=>items.map(([name,a])=>`<a data-group="${i}" href="${repo}/blob/main/${paths.get(name)}"><div><strong>${name}</strong>${icon('link')}</div><p>${a}</p></a>`).join('')).join('')}</div>
 <p class="empty" role="status" hidden>No matching skills. Try a different search.</p>
 </div></section>`}</main>
-<footer class="wrap">${brand}<span>© 2026 Lorenz Hilpert</span><a href="${repo}/blob/main/LICENSE">MIT</a><a href="${repo}/releases">Releases</a><a href="${repo}/issues">Issues</a></footer>
+<footer class="wrap">${brand}<span>© 2026 Lorenz Hilpert</span><a href="${repo}/blob/main/LICENSE">MIT</a><a href="${repo}/releases">Releases</a><a href="${repo}/issues">Issues</a><a href="https://losoft.dev/imprint/">Imprint</a><a href="https://losoft.dev/privacy/">Privacy</a></footer>
 <div id="status" role="status" aria-live="polite"></div></body></html>`;
 };
 const assets = ['mark.svg','hills.svg','social-preview.png','fonts','style.css','app.js'];
