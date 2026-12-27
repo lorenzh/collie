@@ -1,0 +1,13 @@
+{
+  "id": "dev-files",
+  "kind": "structure",
+  "skill": "skills/development/collie-dev",
+  "dependsOn": [],
+  "required": true,
+  "require": [
+    "skills/development/collie-dev/SKILL.md",
+    "skills/development/collie-dev/references/bugfix.md",
+    "skills/development/collie-dev/references/feature.md",
+    "skills/development/collie-dev/references/investigate.md"
+  ]
+}

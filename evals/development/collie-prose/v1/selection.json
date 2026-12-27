@@ -1,0 +1,10 @@
+{
+  "id": "prose-selection",
+  "kind": "discovery",
+  "skill": "skills/development/collie-prose",
+  "dependsOn": [],
+  "required": false,
+  "prompt": "Please tighten this release note for operations staff. 'We are delighted to announce a wonderful new way to preview archives. The preview switch is --inspect. Encrypted archives are still excluded.' Reply with the edited text only.",
+  "expect": "loaded",
+  "repeat": 1
+}

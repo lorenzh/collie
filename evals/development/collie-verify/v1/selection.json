@@ -1,0 +1,10 @@
+{
+  "id": "verify-selection",
+  "kind": "discovery",
+  "skill": "skills/development/collie-verify",
+  "dependsOn": [],
+  "required": false,
+  "prompt": "A test calls saveTheme('dark') and then reads theme from the same object. Our release criterion is that the setting survives a restart. Does the evidence establish the criterion? Identify a check that could disprove it. No changes.",
+  "expect": "loaded",
+  "repeat": 1
+}

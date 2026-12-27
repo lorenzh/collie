@@ -52,3 +52,71 @@ jobs:
           test -s "$REPORT"
           jq -e '.dryRun == true and .timeoutSeconds == 600 and (.rows | type == "array")' "$PLAN" >/dev/null
           jq -r '"Planned \(.rows | length) evaluations. No agents ran. Download skill-report for HTML and JSON."' "$PLAN" >> "$GITHUB_STEP_SUMMARY"
+
+  pilot:
+    name: Check the Basset v1 pilot
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REVISION: ${{ github.event_name != 'pull_request' && github.sha || github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ env.REVISION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the v1 project only in this disposable checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$REVISION" ]]
+          for file in basset.json basset-v1.json; do
+            [[ -f "$file" && ! -L "$file" ]]
+            [[ "$(git ls-tree HEAD -- "$file" | cut -d' ' -f1)" == 100644 ]]
+            [[ "$(git hash-object --no-filters "$file")" == "$(git rev-parse "HEAD:$file")" ]]
+          done
+          pilot=(basset-v1.json skills/development/collie-{prose,dev,verify,review,orchestrate}
+                 evals/development/collie-{prose,dev,verify,review,orchestrate}/v1)
+          git ls-files --stage -- "${pilot[@]}" | awk '$1 !~ /^100(644|755)$/ {exit 1}'
+          digest="$(git ls-files -z -- "${pilot[@]}" | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          echo "Pilot manifest SHA-256: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
+          # The pinned Action reads basset.json. The v0 plan has its own checkout.
+          mv -T -- basset-v1.json basset.json
+      - uses: lorenzh/basset-action@da0207191f6c5b294731316ed787133978414af4 # v1 project, offline
+        id: basset
+        with:
+          mode: full
+          scope: all
+          dry-run: 'true'
+          artifact: basset-v1-${{ github.run_attempt }}
+      - name: Check the pilot inventory and offline results
+        shell: bash
+        env:
+          PLAN: ${{ steps.basset.outputs.plan }}
+          RESULT: ${{ steps.basset.outputs.json }}
+          REPORT: ${{ steps.basset.outputs.report }}
+          JUNIT: ${{ steps.basset.outputs.junit }}
+          EVENTS: ${{ steps.basset.outputs.events }}
+        run: |
+          set -euo pipefail
+          for file in "$PLAN" "$RESULT" "$REPORT" "$JUNIT" "$EVENTS"; do test -s "$file"; done
+          jq -en --arg revision "$REVISION" --slurpfile plan "$PLAN" --slurpfile result "$RESULT" '
+            ["prose", "dev", "verify", "review", "orchestrate"] as $skills |
+            [$skills[] + "-" + ("files", "selection", "behavior", "conversation", "effect")] | sort as $ids |
+            $plan[0] as $p | $result[0] as $r |
+            $p.commit == $revision and $r.commit == $revision and
+            $p.scope == "full" and $p.live == false and $p.profiles == ["astra","opus"] and
+            $p.sessions == 70 and $p.turns == 90 and $p.structureFailures == [] and
+            ($p.cases | map(.id) | sort) == $ids and all($p.cases[]; .selected == true) and
+            $r.exit == 0 and ($r.rows | map(.id) | sort) == $ids and
+            all($r.rows[]; if (.id | endswith("-files")) then
+              ("skills/development/collie-" + (.id | rtrimstr("-files")) + "/SKILL.md") as $entry |
+              .kind == "structure" and .required == true and .status == "pass" and
+              .source == "fresh" and (.evidence | index($entry)) != null
+            else
+              .status == "skipped" and .source == "plan" and .basis == "policy" and
+              .check == "selection" and .evidence == [] and .reason == "Live execution not requested"
+            end)
+          ' >/dev/null
+          echo 'Five structure checks passed. The full plan forecasts 70 sessions and 90 turns. No agent ran.' >> "$GITHUB_STEP_SUMMARY"

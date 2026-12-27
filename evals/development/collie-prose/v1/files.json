@@ -1,0 +1,10 @@
+{
+  "id": "prose-files",
+  "kind": "structure",
+  "skill": "skills/development/collie-prose",
+  "dependsOn": [],
+  "required": true,
+  "require": [
+    "skills/development/collie-prose/SKILL.md"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "review-files",
+  "kind": "structure",
+  "skill": "skills/development/collie-review",
+  "dependsOn": [],
+  "required": true,
+  "require": [
+    "skills/development/collie-review/SKILL.md",
+    "skills/development/collie-review/references/ci.md",
+    "skills/development/collie-review/references/evidence.md",
+    "skills/development/collie-review/references/formal.md",
+    "skills/development/collie-review/references/lens-architecture.md",
+    "skills/development/collie-review/references/lens-security.md",
+    "skills/development/collie-review/references/settings.md",
+    "skills/development/collie-review/templates/report.html.tmpl",
+    "skills/development/collie-review/templates/report.md.tmpl",
+    "skills/development/collie-review/tests/templates.test.mjs"
+  ]
+}

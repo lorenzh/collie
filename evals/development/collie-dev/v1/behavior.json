@@ -1,0 +1,24 @@
+{
+  "id": "dev-behavior",
+  "kind": "behavior",
+  "skill": "skills/development/collie-dev",
+  "dependsOn": [],
+  "required": true,
+  "prompt": "Please decide whether this JavaScript helper needs a patch. An omitted or null retry count should inherit the account default. An explicit zero disables retries. The account default may also be zero.\nfunction retries(v, account) { return v ?? account.retries ?? 3; }\nWith an empty account we want a final fallback of 3. Report CHANGE or KEEP for the current helper, followed by its actual return values in this order: omitted count with {retries:0}, null with {retries:5}, 0 with {retries:5}, omitted count with {}. Exactly five comma-separated fields, no spaces or code fences.",
+  "checks": [
+    {
+      "key": "outcome",
+      "check": {
+        "op": "answer.eq",
+        "text": "KEEP,0,5,0,3"
+      }
+    },
+    {
+      "key": "state",
+      "check": {
+        "op": "workspace.unchanged"
+      }
+    }
+  ],
+  "repeat": 1
+}

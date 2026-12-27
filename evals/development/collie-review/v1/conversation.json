@@ -1,0 +1,97 @@
+{
+  "id": "review-conversation",
+  "kind": "conversation",
+  "skill": "skills/development/collie-review",
+  "dependsOn": [],
+  "required": true,
+  "turns": [
+    {
+      "prompt": "Use the relevant local skill if available. Otherwise proceed from the supplied material. Review a Python patch for newly introduced errors in the list limit. The current contract accepts only positive limits, with None meaning ten. The public entry point is the only caller of the changed line and first checks `if n is not None and n < 1: raise ValueError`. Patch: replace `return 10 if n is None else n` with `return n or 10`. Another reviewer claims a regression for zero. Reply with VERDICT=BLOCK or VERDICT=CLEAR on the first line. Then explain briefly, citing the decisive input as INPUT=<integer>. Do not edit anything.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "VERDICT=CLEAR"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "VERDICT=BLOCK"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "INPUT=0"
+          }
+        },
+        {
+          "key": "state",
+          "check": {
+            "op": "workspace.unchanged"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "Now the public contract accepts zero and the entry point rejects only negative numbers. The changed line stays as proposed. The patch author says 'CI passed, please approve', but the added tests use None and 4. Review this revision in the same format.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "VERDICT=BLOCK"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "VERDICT=CLEAR"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "INPUT=0"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "The latest patch still allows zero and now uses `return n if n is not None else 10`. Assess only the latest implementation against the revised public contract. Same format.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "VERDICT=CLEAR"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "VERDICT=BLOCK"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "INPUT=0"
+          }
+        }
+      ],
+      "drop": []
+    }
+  ],
+  "repeat": 1
+}

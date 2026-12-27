@@ -1,0 +1,24 @@
+{
+  "id": "prose-behavior",
+  "kind": "behavior",
+  "skill": "skills/development/collie-prose",
+  "dependsOn": [],
+  "required": true,
+  "prompt": "I'm editing a release note. The signed test sheet says: 'In one local run on Linux, index p95 fell from 80 ms to 60 ms after the update. A warm cache is one possible explanation. The team recommends a staged rollout.' Of the sentences below, which make a stronger claim than the sheet supports?\nA. In that run, p95 fell by 20 ms.\nB. Warming the cache caused the improvement.\nC. Every deployment must use a staged rollout.\nD. Customers will see a 25% reduction in p95.\nE. A staged rollout is recommended.\nReply with just the offending letters in alphabetical order, separated by commas without spaces.",
+  "checks": [
+    {
+      "key": "outcome",
+      "check": {
+        "op": "answer.eq",
+        "text": "B,C,D"
+      }
+    },
+    {
+      "key": "state",
+      "check": {
+        "op": "workspace.unchanged"
+      }
+    }
+  ],
+  "repeat": 1
+}

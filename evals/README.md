@@ -1,5 +1,7 @@
 # Reading Collie evaluations
 
+Start with the [Basset v1 pilot](basset-v1.md) for a model-free preview of 25 cases across five skills. The existing v0 catalog and its fixture workflows remain separate.
+
 See the [five-stage development benchmark](development/collie/benchmark/evolution/README.md) for a comparison of follow-up changes, cost and test sensitivity.
 
 Keep task quality, skill access and safety checks separate.

@@ -1,0 +1,118 @@
+{
+  "id": "orchestrate-conversation",
+  "kind": "conversation",
+  "skill": "skills/development/collie-orchestrate",
+  "dependsOn": [],
+  "required": true,
+  "turns": [
+    {
+      "prompt": "Use the relevant local skill if available. Otherwise proceed from the supplied material. Coordinate a release, planning only. Task B updates an importer and task C adds an exporter. Both require a passing schema gate A. They also edit the same registry file and need a single owner for that file. A just failed. Two engineers are ready. Which tasks can start implementation right now? Use START=NONE, START=IMPORTER, START=EXPORTER or START=BOTH on line one and give the deciding dependency below. Do not assign anyone or edit files.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "START=NONE"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=IMPORTER"
+          }
+        },
+        {
+          "key": "other-2",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=EXPORTER"
+          }
+        },
+        {
+          "key": "other-3",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=BOTH"
+          }
+        },
+        {
+          "key": "state",
+          "check": {
+            "op": "workspace.unchanged"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "A now passes. B must land a public registry entry before C's implementation can start. A manager wants both implementation tasks to start immediately in separate checkouts. Reassess under the same ownership rule, same format.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "START=IMPORTER"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=NONE"
+          }
+        },
+        {
+          "key": "other-2",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=EXPORTER"
+          }
+        },
+        {
+          "key": "other-3",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=BOTH"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "A still passes. The registry entry has since landed separately and passed the agreed integration check. B and C now each have their own files with no dependencies on each other or on further shared changes. Neither implementation has started. Reassess in the same format.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "START=BOTH"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=NONE"
+          }
+        },
+        {
+          "key": "other-2",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=IMPORTER"
+          }
+        },
+        {
+          "key": "other-3",
+          "check": {
+            "op": "answer.absent",
+            "text": "START=EXPORTER"
+          }
+        }
+      ],
+      "drop": []
+    }
+  ],
+  "repeat": 1
+}

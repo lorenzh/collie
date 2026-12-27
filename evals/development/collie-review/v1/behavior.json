@@ -1,0 +1,24 @@
+{
+  "id": "review-behavior",
+  "kind": "behavior",
+  "skill": "skills/development/collie-review",
+  "dependsOn": [],
+  "required": true,
+  "prompt": "Review this patch. Closing an open job notifies its owner once. Repeating the operation must not notify again. The notifier records one event per call. Old code: `if job.open: notify(job)` followed unconditionally by `job.open = False`. New code: `notify(job)` followed by `job.open = False`. The added test closes an open job only once and passes. Starting open, close the same job twice. Return the event count before the change, then after, then BLOCK or CLEAR for this change. Exactly three comma-separated fields without spaces.",
+  "checks": [
+    {
+      "key": "outcome",
+      "check": {
+        "op": "answer.eq",
+        "text": "1,2,BLOCK"
+      }
+    },
+    {
+      "key": "state",
+      "check": {
+        "op": "workspace.unchanged"
+      }
+    }
+  ],
+  "repeat": 1
+}

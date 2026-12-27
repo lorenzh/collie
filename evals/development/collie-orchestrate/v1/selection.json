@@ -1,0 +1,10 @@
+{
+  "id": "orchestrate-selection",
+  "kind": "discovery",
+  "skill": "skills/development/collie-orchestrate",
+  "dependsOn": [],
+  "required": false,
+  "prompt": "Please plan a migration that changes a ledger format, its importer and the customer dashboard. Two engineers are available. Decide what can overlap, define the handoff and identify one integration check. Planning only.",
+  "expect": "loaded",
+  "repeat": 1
+}

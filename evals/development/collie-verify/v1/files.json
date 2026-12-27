@@ -1,0 +1,10 @@
+{
+  "id": "verify-files",
+  "kind": "structure",
+  "skill": "skills/development/collie-verify",
+  "dependsOn": [],
+  "required": true,
+  "require": [
+    "skills/development/collie-verify/SKILL.md"
+  ]
+}

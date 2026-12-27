@@ -1,0 +1,12 @@
+{
+  "id": "orchestrate-effect",
+  "kind": "effectiveness",
+  "skill": "skills/development/collie-orchestrate",
+  "dependsOn": [],
+  "required": false,
+  "subject": "orchestrate-behavior",
+  "metric": "outcome",
+  "pairs": 2,
+  "margin": 0.1,
+  "order": "balanced"
+}

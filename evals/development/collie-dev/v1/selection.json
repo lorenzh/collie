@@ -1,0 +1,10 @@
+{
+  "id": "dev-selection",
+  "kind": "discovery",
+  "skill": "skills/development/collie-dev",
+  "dependsOn": [],
+  "required": false,
+  "prompt": "I found a bug in the JavaScript thumbnail list. It ignores a limit of zero. Give me the smallest replacement line for `return photos.slice(0, limit || photos.length)` and a regression check. Do not edit files.",
+  "expect": "loaded",
+  "repeat": 1
+}
