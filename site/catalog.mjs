@@ -89,23 +89,26 @@ export const examples = [
     prompt:
       "Collie, we want to notify customers when their order ships. Find the right place to trigger the notification and plan a first implementation that avoids duplicates on retries.",
     project: "Vendure",
+    about: "a framework for online shops",
     result:
-      "One email per parcel or one for the whole order? That has to be decided first, because it determines which ID prevents duplicates.",
+      "One email per parcel, or one for the whole order? Decide that first. It determines which ID prevents duplicates.",
   },
   {
     label: "Decide what comes next",
     prompt:
       "Collie, review our open issues. Which three would help users most relative to the effort involved? Suggest an order based on dependencies and explain what you would defer.",
     project: "python-dotenv",
+    about: "a Python package for .env files",
     result:
-      "Start with issue #776. Somebody has already opened a fix for it, so check that one before you write another.",
+      "Start with issue #776. There’s already a fix waiting for review. Check that one before you write another.",
   },
   {
     label: "Check a release",
     prompt:
       "Collie, review the changes since our last release. Which workflows could break? Check the tests and documentation, then tell me what still blocks the release. Do not publish anything.",
     project: "python-dotenv",
+    about: "a Python package for .env files",
     result:
-      "Wait with the release. The local tests passed, but the checks on Windows and the release notes aren’t done.",
+      "Not yet. The local tests passed, but the Windows checks and the release notes still need work.",
   },
 ];

@@ -1,12 +1,12 @@
 const projects = [
   {
-    id: 'explain', title: 'Understand a code path',
+    id: 'explain', title: 'Understand a piece of code',
     prompt: 'Collie-explain, in tasks.mjs, why does a limit of zero still show open tasks? Use Read, Shop (done) and Walk in a small diagram. Leave the files unchanged.',
     check: 'What changes if I set the limit to one? Show just the titles I would get.',
     result: 'The code treats zero as if there were no limit. It uses the length of the whole list and leaves out the finished tasks afterwards.',
   },
   {
-    id: 'export', title: 'Grow a CSV export',
+    id: 'export', title: 'Build a CSV export',
     prompt: 'Collie, build a small command-line tool that exports tasks as CSV. Include a sample, a start command and a test.',
     check: 'A partner imports the CSV nightly. Add a team filter. Check that the columns stay in the same order, even when no rows match.',
     result: 'The partner needs the columns in the same order. Keep the original header as a sample and compare it with a filtered and an empty export.',
@@ -49,7 +49,7 @@ const demo = `<div class="demo">
   <p>Shop is done, so the function leaves it out before it applies the limit.</p>
 </div>`;
 
-const benchmark = `<details class="evidence"><summary>What came out when we measured this one?</summary>
+const benchmark = `<details class="evidence"><summary>We measured this one. What came out?</summary>
   <p class="answer">Eight versions of this project went through five changes each. Astra and Opus tried Collie 0.6, a preview of 0.7, pstack and no skills. Every version passed all 71 checks. Without skills they used the fewest tokens.</p>
   <p class="answer">We then built eight mistakes into the code. All eight test suites caught seven of them and missed the same one: two different pairs of team and ID that end up with the same key. It’s one project, so it doesn’t tell you which one is better in general.</p>
   <p class="answer"><a href="https://github.com/lorenzh/collie/tree/main/evals/development/collie/benchmark/evolution">Prompts, times and costs</a></p>
@@ -61,7 +61,7 @@ export function guides(copyButton) {
       ${copyButton('Copy the prompt: ' + project + ', ' + title.toLowerCase())}</article>`;
   const heading = { export: 'What to watch', explain: 'Why zero shows tasks' };
   return `<div class="guide-top"><div class="p-wrap"><h1>Build something small.</h1>
-      <p>Six projects to try with Collie. Each one has a prompt to start with and a second one to check the result. <a href="../index.html#install">Install Collie</a> first and open a new session in your project folder.</p>
+      <p>Six things to try with Collie. Each has a prompt to start with and a second one to check the result. <a href="../index.html#install">Install Collie</a> first and open a new session in your project folder.</p>
       <ul class="toc">${projects.map(p => `<li><a href="#${p.id}">${p.title}</a></li>`).join('')}<li><a href="#next">When it doesn’t go as planned</a></li></ul></div></div>
     ${projects.map(p => `<section id="${p.id}" class="p-wrap section lesson"><h2>${p.title}</h2>
       ${p.id === 'inspector' ? '<p><strong>Careful:</strong> replaying a call runs the tool again. Use a server you can throw away, one that doesn’t change anything elsewhere.</p>' : ''}

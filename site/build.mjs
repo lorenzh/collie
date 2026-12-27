@@ -25,8 +25,8 @@ const others = [
 const run = {
   prompt: 'Refactor the entire app. Clean up everything you find.',
   results: [
-    ['Without Collie', 'Several changes in one go. It didn’t ask first.', true],
-    ['With Collie', 'One change, the discount calculation. It said how to check it, what it would leave alone, and asked before editing.', false],
+    ['Without Collie', 'Several changes at once, and it didn’t ask first.', true],
+    ['With Collie', 'Only the discount calculation. It said how to check that change and what it would leave alone. Then it asked before touching anything.', false],
   ],
 };
 const topics = [
@@ -46,34 +46,34 @@ const copyButton = label => `<button class="copy" type="button" aria-label="${la
 
 const home = () => `<div class="p-hero"><div class="p-wrap">
 <div><h1>Your guide for software projects.</h1>
-<p class="p-lead">Say what you want to build or fix, and Collie picks the right skill. It works in Claude Code, Codex and other coding agents.</p>
+<p class="p-lead">Tell Collie what you want to build or what’s broken. It picks the right skill, so you don’t have to know them all. Works in Claude Code, Codex and other coding agents.</p>
 <div class="p-actions"><a class="p-button is-main" href="#install">Get started</a><a class="p-button" href="guides/index.html">Read the guides</a></div></div>
 <div class="p-stage"><img class="p-animal" src="brand/collie.webp" alt="Collie, a border collie folded from paper, with an orange bandana" width="562" height="820">
 <div class="p-card"><p class="p-bubble">${run.prompt}</p>
 <ul class="p-steps">${run.results.map(([who, did, muted]) => `<li${muted ? ' class="muted"' : ''}><b>${who}</b><p>${did}</p></li>`).join('')}</ul>
 <p class="p-source">Claude Code got the same task twice. <a href="https://losoft.dev/notes/collie-what-skills-change/">See the whole test</a></p></div></div>
 </div></div>
-<section class="p-wrap section story"><h2>My own skills, in one place</h2>
-<p>I’ve written a lot of skills for my coding agents: how to review a change, how to look for a bug, how to write an issue. With them I need fewer prompts to get a project going.</p>
-<p>Now I’m bringing them together in Collie, so that others can use them too. There are ${ids.length}, and you don’t have to know them all.</p></section>
+<section class="p-wrap section story"><h2>It started as my own stack</h2>
+<p>I wanted to get my projects going faster, with fewer prompts. So I wrote skills for my coding agents. One for reviewing a change, one for finding a bug, one for writing an issue. By now there are ${ids.length}.</p>
+<p>In Collie I’m bringing them together, so that others can use them too.</p></section>
 <section class="p-wrap section" id="examples"><h2>Just ask</h2>
-<p class="intro">Start your prompt with “Collie”. I tried these three on open source projects.</p>
-<div class="examples">${examples.map(({ label, prompt, project, result }) => `<article class="example"><h3>${label}</h3><blockquote>${prompt}</blockquote>${copyButton('Copy the prompt: ' + label)}
-<div class="came-back"><strong>What came back for ${project}</strong><p>${result}</p></div></article>`).join('')}</div>
-<p class="after"><a href="guides/index.html">Build something small with Collie, step by step</a></p></section>
+<p class="intro">Start your prompt with “Collie”. These three ran on open source projects.</p>
+<div class="examples">${examples.map(({ label, prompt, project, about, result }) => `<article class="example"><h3>${label}</h3><blockquote>${prompt}</blockquote>${copyButton('Copy the prompt: ' + label)}
+<div class="came-back"><strong>What came back</strong><p>${result}</p><p class="where">Tried on ${project}, ${about}</p></div></article>`).join('')}</div>
+<p class="after"><a href="guides/index.html">More to try, with a prompt to check the result</a></p></section>
 <section class="p-wrap section" id="results"><h2>Does it help?</h2><div class="result">
-<div><p>With planning and small, careful changes, yes. I gave Claude Code and Codex the same tasks with and without Collie, and a model scored the answers without being told which was which.</p>
-<p>On six small coding tasks it made no difference. All solutions passed with and without Collie, so I can’t say that it makes agents write better code.</p>
-<p><a href="https://losoft.dev/notes/collie-what-skills-change/">What I tested and what it can’t tell you</a></p></div>
+<div><p>It felt better with Collie. But I’d written the skills myself, so of course it did. That’s why Claude Code and Codex got the same tasks twice, once with Collie and once without. A model scored the answers and wasn’t told which was which.</p>
+<p>With Collie they planned better and kept their changes smaller. For the code itself it made no difference. On six small tasks every solution passed, with or without Collie.</p>
+<p><a href="https://losoft.dev/notes/collie-what-skills-change/">Read the whole test</a></p></div>
 <table><caption>Answers with a full score</caption><thead><tr><th scope="col">Agent</th><th scope="col">Without Collie</th><th scope="col">With Collie</th></tr></thead>
 <tbody><tr><th scope="row">Claude Code</th><td>17 of 21</td><td>20 of 21</td></tr><tr><th scope="row">Codex</th><td>5 of 21</td><td>16 of 21</td></tr></tbody></table></div></section>
 <section class="p-wrap section" id="install"><h2>Install</h2>
-<p class="intro">Pick the way that fits your agent and start a new session afterwards. For Claude Code and Codex, take the plugin.</p>
+<p class="intro">For Claude Code and Codex there’s a plugin. For other agents, use npx skills. Start a new session afterwards.</p>
 <div class="pills options" hidden role="group" aria-label="How to install">${commands.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join('')}</div>
 ${commands.map(([name, code, hint]) => `<div class="command"><strong>${name}</strong><div class="code"><pre tabindex="0" role="region" aria-label="Commands for ${name}"><code>${code}</code></pre>${copyButton('Copy the commands for ' + name)}</div><p>${hint}</p></div>`).join('')}
 <p class="after">Not sure what to ask first? Try “Collie-help, how do I start?”</p></section>
 <section class="p-wrap section" id="skills"><h2>All ${ids.length} skills</h2>
-<p class="intro">Each link leads to the skill itself. It’s plain text, so you can read what your agent will read.</p>
+<p class="intro">A skill is a text file. Follow a link and you can read what your agent reads.</p>
 <div class="find" hidden><label class="search">${icon('search')}<input type="search" aria-label="Search skills" placeholder="Search"></label>
 <div class="pills filters" role="group" aria-label="Show skills for">${groups.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join('')}</div></div>
 <div class="list">${groups.map(([, items], i) => items.map(([name, does]) => `<a data-group="${i}" href="${repo}/blob/main/${paths.get(name)}"><strong>${name}</strong><span>${does}</span></a>`).join('')).join('')}</div>
@@ -85,7 +85,7 @@ const page = (guide = false) => {
   const start = guide ? '../index.html' : '';
   const canonical = site + (guide ? 'guides/' : '');
   const title = guide ? 'Collie guides: build something small' : 'Collie: your guide for software projects';
-  const info = guide ? 'Small projects to try with Collie, each with a prompt to start and one to check the result.' : `Say what you want to build or fix, and Collie picks the right one of its ${ids.length} skills. For Claude Code, Codex and other coding agents.`;
+  const info = guide ? 'Six things to try with Collie, each with a prompt to start and one to check the result.' : `Tell Collie what you want to build or what’s broken, and it picks the right one of its ${ids.length} skills. For Claude Code, Codex and other coding agents.`;
   const alt = 'Collie, a border collie folded from paper, next to the words: Your guide for software projects.';
   return `<!doctype html>
 <html lang="en"><head>

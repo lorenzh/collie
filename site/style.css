@@ -285,6 +285,11 @@ pre {
 .came-back p {
   margin: 4px 0 0;
 }
+.came-back .where {
+  margin-top: 12px;
+  color: var(--p-soft);
+  font-size: 0.9375rem;
+}
 .copy {
   display: inline-flex;
   align-items: center;
