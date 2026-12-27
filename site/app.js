@@ -1,5 +1,7 @@
 const all = selector => [...document.querySelectorAll(selector)];
 const get = selector => document.querySelector(selector);
+// These controls need this script, so they are hidden without it.
+all('.options, .find').forEach(controls => { controls.hidden = false; });
 const options = all('.options button');
 function select(buttons, selected) {
   buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)));
@@ -11,16 +13,7 @@ function install(i) {
 options.forEach((b, i) => b.onclick = () => install(i));
 install(0);
 
-const choices = all('.choices button');
-const prompts = all('.prompts article');
-function showExample(index) {
-  select(choices, index);
-  prompts.forEach((item, i) => item.hidden = index !== i);
-}
-choices.forEach((button, i) => button.onclick = () => showExample(i));
-showExample(0);
-
-const input = get('input');
+const input = get('.search input');
 const filters = all('.filters button');
 let active = 0;
 function filter() {
@@ -38,21 +31,21 @@ if (input) {
   filter();
 }
 function menu(open) {
-  const nav = get('nav');
+  const nav = get('#links');
   nav.classList.toggle('open', open);
   if (open) nav.querySelector('a').focus();
   get('#menu').setAttribute('aria-expanded', String(open));
 }
-document.addEventListener('click', e => menu(Boolean(e.target.closest('#menu')) && !get('nav').classList.contains('open')));
+document.addEventListener('click', e => menu(Boolean(e.target.closest('#menu')) && !get('#links').classList.contains('open')));
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && get('nav').classList.contains('open')) {
+  if (e.key === 'Escape' && get('#links').classList.contains('open')) {
     menu(false);
     get('#menu').focus();
   }
 });
 let timeout;
 for (const b of all('.copy')) b.onclick = async () => {
-  const source = b.closest('.code')?.querySelector('code') || b.closest('article').querySelector('blockquote');
+  const source = b.closest('.code')?.querySelector('code') || b.closest('.example').querySelector('blockquote');
   const value = source.textContent;
   const status = get('#status');
   try {
