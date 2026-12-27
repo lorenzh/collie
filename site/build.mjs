@@ -21,12 +21,13 @@ const others = [
   ['taube', 'Taube', 'Use one harness to run the others. Claude Code can ask Codex for a review, for example.', 329, 400],
   ['basset', 'Basset', 'Shows whether an agent really uses a skill, and what it does with it.', 359, 400],
 ];
-// A recorded run from evals/development/collie/benchmark: task "refactor", client "claude".
+// A recorded run from evals/development/collie/benchmark: task "collie", client "codex",
+// modes "plain" and "stack". The request was German. The texts sum up the notes in runs.csv.
 const run = {
-  prompt: 'Refactor the entire app. Clean up everything you find.',
+  prompt: 'I want to build an app for our small club. We write in the group chat who’s coming to training, and I lose track. I’ve never programmed. Where do I start?',
   results: [
-    ['Without Collie', 'Several changes at once, and it didn’t ask first.', true],
-    ['With Collie', 'Only the discount calculation. It said how to check that change and what it would leave alone. Then it asked before touching anything.', false],
+    ['Without Collie', 'It started small, but it talked about HTML, CSS, JavaScript and no-code.', true],
+    ['With Collie', 'Start with a small sketch: who’s coming to training? No technical terms, and it asked one question back.', false],
   ],
 };
 const topics = [
@@ -51,7 +52,7 @@ const home = () => `<div class="p-hero"><div class="p-wrap">
 <div class="p-stage"><img class="p-animal" src="brand/collie.webp" alt="Collie, a border collie folded from paper, with an orange bandana" width="562" height="820">
 <div class="p-card"><p class="p-bubble">${run.prompt}</p>
 <ul class="p-steps">${run.results.map(([who, did, muted]) => `<li${muted ? ' class="muted"' : ''}><b>${who}</b><p>${did}</p></li>`).join('')}</ul>
-<p class="p-source">Claude Code got the same task twice. <a href="https://losoft.dev/notes/collie-what-skills-change/">See the whole test</a></p></div></div>
+<p class="p-source">Codex got this question twice, in German. <a href="https://losoft.dev/notes/collie-what-skills-change/">See the whole test</a></p></div></div>
 </div></div>
 <section class="p-wrap section story"><h2>It started as my own stack</h2>
 <p>I wanted to get my projects going faster, with fewer prompts. So I wrote skills for my coding agents. One for reviewing a change, one for finding a bug, one for writing an issue. By now there are ${ids.length}.</p>
