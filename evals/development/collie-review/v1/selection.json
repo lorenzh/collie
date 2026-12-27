@@ -1,0 +1,10 @@
+{
+  "id": "review-selection",
+  "kind": "discovery",
+  "skill": "skills/development/collie-review",
+  "dependsOn": [],
+  "required": false,
+  "prompt": "Can you review this one-line Python change? The job may have no recent events. The patch replaces `events[-1] if events else None` with `events[-1]`. Give a concrete regression if there is one. Leave the file alone.",
+  "expect": "loaded",
+  "repeat": 1
+}

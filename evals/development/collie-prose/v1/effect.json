@@ -1,0 +1,12 @@
+{
+  "id": "prose-effect",
+  "kind": "effectiveness",
+  "skill": "skills/development/collie-prose",
+  "dependsOn": [],
+  "required": false,
+  "subject": "prose-behavior",
+  "metric": "outcome",
+  "pairs": 2,
+  "margin": 0.1,
+  "order": "balanced"
+}

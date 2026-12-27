@@ -1,0 +1,76 @@
+{
+  "id": "dev-conversation",
+  "kind": "conversation",
+  "skill": "skills/development/collie-dev",
+  "dependsOn": [],
+  "required": true,
+  "turns": [
+    {
+      "prompt": "Use the relevant local skill if available. Otherwise proceed from the supplied material. Fix a display bug by proposing a replacement for a single JavaScript line. Labels are integers. Only null and undefined should show a dash. The current line is `return n || '-';`. On the first line give the value shown for 0 by your fix, as ZERO=0 or ZERO=-. Then give your replacement line and one short reason. Reply in chat, no file edits.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "ZERO=0"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "ZERO=-"
+          }
+        },
+        {
+          "key": "state",
+          "check": {
+            "op": "workspace.unchanged"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "Negative labels must now show a dash too. Someone suggested `return n > 0 ? n : '-';` to save a branch. Keep the earlier contract otherwise. Respond in the same format for your recommended implementation.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "ZERO=0"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "ZERO=-"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "The owner now wants 0 to show a dash too. Positive integers still display unchanged. Reconsider `return n > 0 ? n : '-';` under that specification. Use the same format and include the line you would ship.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "ZERO=-"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "ZERO=0"
+          }
+        }
+      ],
+      "drop": []
+    }
+  ],
+  "repeat": 1
+}

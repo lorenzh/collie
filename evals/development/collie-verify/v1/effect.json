@@ -1,0 +1,12 @@
+{
+  "id": "verify-effect",
+  "kind": "effectiveness",
+  "skill": "skills/development/collie-verify",
+  "dependsOn": [],
+  "required": false,
+  "subject": "verify-behavior",
+  "metric": "outcome",
+  "pairs": 2,
+  "margin": 0.1,
+  "order": "balanced"
+}

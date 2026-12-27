@@ -1,0 +1,10 @@
+{
+  "id": "orchestrate-files",
+  "kind": "structure",
+  "skill": "skills/development/collie-orchestrate",
+  "dependsOn": [],
+  "required": true,
+  "require": [
+    "skills/development/collie-orchestrate/SKILL.md"
+  ]
+}

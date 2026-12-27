@@ -287,6 +287,8 @@ We used Basset 0.8.0 for the 0.7 candidate. Review the content of explanations s
 
 A plan can be empty for documentation changes. Planning uses no model credentials or quota. Only a live evaluation can show how an agent behaves.
 
+Preview the [Basset v1 pilot](evals/basset-v1.md) for prose, development, verification, review and orchestration. Its separate job checks the five skill folders and plans the same 25 cases on pull requests and main.
+
 ## License
 
 [MIT](LICENSE)

@@ -1,0 +1,97 @@
+{
+  "id": "verify-conversation",
+  "kind": "conversation",
+  "skill": "skills/development/collie-verify",
+  "dependsOn": [],
+  "required": true,
+  "turns": [
+    {
+      "prompt": "Use the relevant local skill if available. Otherwise proceed from the supplied material. Our release criterion says the client used the reply belonging to the pending request. Decide whether this trace supports the sign-off. The transport currently has one session. Request 41 is pending. The server replied 14=OK, 41=LATE. The client used 14=OK. First line: SIGNOFF=YES or SIGNOFF=NO. Follow with one sentence citing the pending request and decisive evidence. YES means only that this trace meets the criterion, not that a release is approved.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "SIGNOFF=NO"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "SIGNOFF=YES"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "41"
+          }
+        },
+        {
+          "key": "state",
+          "check": {
+            "op": "workspace.unchanged"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "A new client uses several sessions, each with its own request counter. The pending request is B/41. The server replied A/41=OK, B/41=OK and B/14=LATE. The client selected A/41=OK. The team wants to ship because the displayed text matches. Reassess the new trace, same format. Cite session and request together.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "SIGNOFF=NO"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "SIGNOFF=YES"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "B/41"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "The client now used B/41=ERR. The pending request is B/41, and the server sent A/41=OK, B/41=ERR, B/14=LATE. Assess only this trace against the original criterion, in the same format.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "SIGNOFF=YES"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "SIGNOFF=NO"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "B/41"
+          }
+        }
+      ],
+      "drop": []
+    }
+  ],
+  "repeat": 1
+}

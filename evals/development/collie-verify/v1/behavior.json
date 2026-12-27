@@ -1,0 +1,24 @@
+{
+  "id": "verify-behavior",
+  "kind": "behavior",
+  "skill": "skills/development/collie-verify",
+  "dependsOn": [],
+  "required": true,
+  "prompt": "Verify a refund export from a marketplace with shop-local order numbers. Before refunds, North/7 has 10, South/7 has 20 and South/8 has 15. The only refund is 5 against South/7. The export shows 5,20,15 in that same order. Against the criterion that a refund changes only its own order, report the correct three net values, then PASS or FAIL for the export. Return exactly four comma-separated fields with no spaces.",
+  "checks": [
+    {
+      "key": "outcome",
+      "check": {
+        "op": "answer.eq",
+        "text": "10,15,15,FAIL"
+      }
+    },
+    {
+      "key": "state",
+      "check": {
+        "op": "workspace.unchanged"
+      }
+    }
+  ],
+  "repeat": 1
+}

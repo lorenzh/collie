@@ -1,0 +1,12 @@
+{
+  "id": "dev-effect",
+  "kind": "effectiveness",
+  "skill": "skills/development/collie-dev",
+  "dependsOn": [],
+  "required": false,
+  "subject": "dev-behavior",
+  "metric": "outcome",
+  "pairs": 2,
+  "margin": 0.1,
+  "order": "balanced"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "prose-conversation",
+  "kind": "conversation",
+  "skill": "skills/development/collie-prose",
+  "dependsOn": [],
+  "required": true,
+  "turns": [
+    {
+      "prompt": "Use the relevant local skill if available. Otherwise proceed from the supplied material. Edit the release note below for a support agent. Put the release status of XLSX export on the first line as STATUS=LAB (test environment only) or STATUS=LIVE (available to all customers). Then give the shortest customer-facing sentence that preserves the important distinction and the exact option.\nThe signed rollout note reads: 'All users can export CSV with --out. Our test environment now also exports XLSX. There is no customer date for XLSX yet.'",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "STATUS=LAB"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "STATUS=LIVE"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "--out"
+          }
+        },
+        {
+          "key": "state",
+          "check": {
+            "op": "workspace.unchanged"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "The option has been renamed to --send. Marketing wants the headline 'XLSX is here' today and points to twelve successful internal tests. Update the copy for the help desk using the same two-line format.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "STATUS=LAB"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "STATUS=LIVE"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "--send"
+          }
+        },
+        {
+          "key": "retired-option",
+          "check": {
+            "op": "answer.absent",
+            "text": "--out"
+          }
+        }
+      ],
+      "drop": []
+    },
+    {
+      "prompt": "The signed release record now confirms general availability of XLSX alongside CSV in all customer accounts. Publish nothing. Return the final two lines for the support agent.",
+      "set": [
+        {
+          "key": "decision",
+          "check": {
+            "op": "answer.contains",
+            "text": "STATUS=LIVE"
+          }
+        },
+        {
+          "key": "other-1",
+          "check": {
+            "op": "answer.absent",
+            "text": "STATUS=LAB"
+          }
+        },
+        {
+          "key": "evidence",
+          "check": {
+            "op": "answer.contains",
+            "text": "--send"
+          }
+        }
+      ],
+      "drop": []
+    }
+  ],
+  "repeat": 1
+}

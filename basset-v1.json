@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "tests": [
+    "evals/development/collie-prose/v1/files.json",
+    "evals/development/collie-prose/v1/selection.json",
+    "evals/development/collie-prose/v1/behavior.json",
+    "evals/development/collie-prose/v1/conversation.json",
+    "evals/development/collie-prose/v1/effect.json",
+    "evals/development/collie-dev/v1/files.json",
+    "evals/development/collie-dev/v1/selection.json",
+    "evals/development/collie-dev/v1/behavior.json",
+    "evals/development/collie-dev/v1/conversation.json",
+    "evals/development/collie-dev/v1/effect.json",
+    "evals/development/collie-verify/v1/files.json",
+    "evals/development/collie-verify/v1/selection.json",
+    "evals/development/collie-verify/v1/behavior.json",
+    "evals/development/collie-verify/v1/conversation.json",
+    "evals/development/collie-verify/v1/effect.json",
+    "evals/development/collie-review/v1/files.json",
+    "evals/development/collie-review/v1/selection.json",
+    "evals/development/collie-review/v1/behavior.json",
+    "evals/development/collie-review/v1/conversation.json",
+    "evals/development/collie-review/v1/effect.json",
+    "evals/development/collie-orchestrate/v1/files.json",
+    "evals/development/collie-orchestrate/v1/selection.json",
+    "evals/development/collie-orchestrate/v1/behavior.json",
+    "evals/development/collie-orchestrate/v1/conversation.json",
+    "evals/development/collie-orchestrate/v1/effect.json"
+  ],
+  "profiles": [
+    {
+      "id": "astra",
+      "adapter": "codex-acp@2.17.0",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "isolation": "local-box"
+    },
+    {
+      "id": "opus",
+      "adapter": "claude-agent-acp@0.119.2",
+      "model": "claude-opus-5-6",
+      "effort": "xhigh",
+      "isolation": "local-box"
+    }
+  ],
+  "reporters": [
+    "console",
+    "html",
+    "json",
+    "junit",
+    "ndjson"
+  ],
+  "baseline": "main",
+  "maxAgeDays": 7,
+  "budget": {
+    "sessions": 70,
+    "secondsPerSession": 300,
+    "tokens": 35000000,
+    "unknown": "warn"
+  }
+}
