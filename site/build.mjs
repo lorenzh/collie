@@ -133,3 +133,9 @@ for (const guide of [false, true]) {
 writeFileSync('dist/de.html', `<!doctype html><html lang="en"><meta charset="utf-8"><title>Redirecting…</title>
 <script>location.replace((location.protocol==='file:'?'index.html':'./')+location.search+location.hash)</script>
 <noscript><meta http-equiv="refresh" content="0;url=./"></noscript><a href="./">Continue in English</a></html>`);
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', 'guides/'].map(path => `<url><loc>${site}${path}</loc></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
