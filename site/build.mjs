@@ -20,6 +20,7 @@ const icon = n => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strok
 const others = [
   ['taube', 'Taube', 'Use one harness to run the others. Claude Code can ask Codex for a review, for example.', 329, 400],
   ['basset', 'Basset', 'Shows whether an agent really uses a skill, and what it does with it.', 359, 400],
+  ['seal', 'Seal', 'An MCP server that lets your AI agent slice, print and calibrate on your 3D printer.', 664, 820],
 ];
 // A recorded run from evals/development/collie/benchmark: task "collie", client "codex",
 // modes "plain" and "stack". The request was German. The texts sum up the notes in runs.csv.
@@ -37,7 +38,7 @@ const topics = [
   ['How do I update or remove it?', 'Installed with <code>npx skills</code>? Run <code>npx skills update</code>. For a plugin, refresh the marketplace and update Collie in your agent. Before you remove it, ask collie-setup to take its rule out of your project, if you added one.'],
 ];
 const family = base => `<nav class="p-family" aria-label="Projects by Lorenz Hilpert"><a href="https://losoft.dev/">losoft.dev</a><ul>
-${['Collie', 'Basset', 'Taube'].map(name => {
+${['Collie', 'Basset', 'Taube', 'Seal'].map(name => {
     const id = name.toLowerCase();
     const own = name === 'Collie';
     return `<li><a href="${own ? base + 'index.html' : `https://${id}.losoft.dev/`}"${own ? ' aria-current="true"' : ''}><img src="${base}brand/${id}-logo.webp" alt="" width="22" height="22">${name}</a></li>`;
