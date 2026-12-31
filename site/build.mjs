@@ -20,7 +20,7 @@ const icon = n => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strok
 const others = [
   ['taube', 'Taube', 'Use one harness to run the others. Claude Code can ask Codex for a review, for example.', 329, 400],
   ['basset', 'Basset', 'Shows whether an agent really uses a skill, and what it does with it.', 359, 400],
-  ['seal', 'Seal', 'An MCP server that lets your AI agent slice, print and calibrate on your 3D printer.', 664, 820],
+  ['seal', 'Seal', 'The 3D printing app for your AI agent. It slices your model and prepares the print.', 664, 820],
 ];
 // A recorded run from evals/development/collie/benchmark: task "collie", client "codex",
 // modes "plain" and "stack". The request was German. The texts sum up the notes in runs.csv.
