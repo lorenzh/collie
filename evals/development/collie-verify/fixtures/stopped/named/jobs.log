@@ -1,0 +1,6 @@
+2026-12-30T14:02:10Z job=118 event=started trigger=schedule
+2026-12-30T14:02:11Z job=119 event=queued trigger=schedule
+2026-12-30T14:20:41Z job=118 event=stop_requested via=web auth=session user=jon
+2026-12-30T14:20:42Z job=118 event=stopped reason=stop_requested exit=143
+2026-12-30T14:20:43Z job=119 event=started trigger=schedule
+2026-12-30T14:51:07Z job=119 event=finished exit=0

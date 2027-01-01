@@ -1,6 +1,6 @@
 # Release checklist
 
-Build the checklist from project requirements. Keep evidence for each step, including steps completed before this session. Omit irrelevant stages.
+Build the checklist from project requirements and the change's risks. Keep evidence for each step, including steps completed before this session. Omit irrelevant stages.
 
 ## Before the trigger
 
