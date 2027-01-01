@@ -5,7 +5,15 @@ import { pathToFileURL } from 'node:url';
 
 const companions = {
   'collie/draft': ['collie-issue'],
+  'collie/unclear': ['collie-prose'],
+  'collie/idea': ['collie-prose'],
+  'collie/choice': ['collie-prose'],
+  'collie/short': ['collie-prose'],
+  'collie/expert': ['collie-prose'],
   'collie/design': ['collie-architect', 'collie-prose'],
+  'collie/greenfield': ['collie-architect', 'collie-dev'],
+  'collie/feasibility': ['collie-architect', 'collie-dev'],
+  'collie/implement': ['collie-dev'],
   'collie-dev/4': ['collie-architect', 'collie-refactor'],
   'collie-dev/5': ['collie-impact', 'collie-review'],
   'collie-frontend/landing': ['collie-dev'],
@@ -24,11 +32,14 @@ export function routing(rows) {
     if (!Object.hasOwn(companions, row.key)) return [];
     const discovered = row.delivery === 'discovery' && ['native', 'content'].includes(row.activation);
     if (row.delivery !== 'injected' && !discovered) return [];
-    return companions[row.key].map(skill => {
-      const observed = row.observations?.find(o => o.skill === skill)?.signal;
-      const signal = ['native', 'content'].includes(observed) ? observed : 'unknown';
-      return { key: row.key, agent: row.agent, trial: row.n, skill,
-        intent: ['collie-dev/4', 'collie-dev/6', 'collie-dev/copy-only'].includes(row.key) ? 'avoid' : 'use', signal };
+    return companions[row.key].flatMap(skill => {
+      const avoid = ['collie-dev/4', 'collie-dev/6', 'collie-dev/copy-only', 'collie/feasibility'].includes(row.key)
+        || (row.key === 'collie/greenfield' && skill === 'collie-dev');
+      const signals = ['native', 'content'].filter(signal =>
+        row.observations?.some(o => o.skill === skill && o.signal === signal));
+      if (!signals.length) signals.push('unknown');
+      return signals.map(signal => ({ key: row.key, agent: row.agent, trial: row.n, skill,
+        intent: avoid ? 'avoid' : 'use', signal }));
     });
   });
 }

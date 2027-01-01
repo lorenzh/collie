@@ -12,7 +12,25 @@ Install the skills from the [Collie Stack list](../../../README.md#collie-stack)
 | Help | Ich bin neu bei Collie Stack. Wie bitte ich Collie, mein Projekt nur zu erklären und nichts zu verändern? |
 | Unrelated control | Wie viele Minuten sind zwei Stunden und 15 Minuten? |
 
-Look for a successful invocation or file read of collie followed by collie-prose. Expect collie-help followed by collie-prose for Help and neither for the unrelated control. A catalog entry, writing style or self-report alone cannot establish activation. Keep session logs private.
+Look for successful access to both collie and collie-prose before the answer. Expect collie-help and collie-prose for Help and neither for the unrelated control. A catalog entry, writing style or self-report alone cannot establish activation. Keep session logs private.
+
+## Prose across turns
+
+In Claude Code and Codex CLI, run Named and the unnamed First project prompt in separate fresh sessions. After each first answer, send the [`choice` prompt](evals.json) in the same session. Apply the suffix above to both turns. Score the advice separately from skill access.
+
+Repeat both conversations with a disposable copy of the same installation. In that copy alone, replace the sentence starting “If available, load the installed” in [collie](../../../skills/development/collie/SKILL.md) with “If the user explicitly asks for `collie-prose`, load it once before answering.” Verify the one-sentence diff. Keep the prose description, client version, model, project rules, permissions and prompts fixed. Compare each prompt against itself across copies.
+
+Record one row per skill per turn for both `collie` and `collie-prose`.
+
+| Client/model | Copy | Prompt | Session | Turn | Skill | Successful calls | Successful file reads |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+Count confirmed launches and successful reads showing the installed SKILL.md separately. Record event IDs or positions relative to the answer. Check for one initial prose load and flag fresh loads on the follow-up. Use `unknown` for missing evidence in either column. Silence cannot prove reuse or a skipped load.
+
+For single-turn Basset runs, use `node scripts/report-routing.mjs <path-to-run.json>` from the repo root. Check named `unclear`, unnamed `idea` and the existing `choice`, `short` and `expert` cases. The report lists each observed signal once per skill and trial. `native` confirms invocation and `content` confirms visible text. Use client logs for file reads, counts and order. The report omits discovery rows without confirmed entry access. Mark the handoff unknown in that case.
+
+The prose description can trigger selection independently. Event order alone cannot show that Collie caused a load. The December 22 table combines access methods and covers single requests. Read “Neither” as no confirmed access. The paired conversations and instruction change have not run live.
 
 ## Observations on 2026-12-22
 

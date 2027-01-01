@@ -128,6 +128,65 @@
       ]
     },
     {
+      "id": "greenfield",
+      "prompt": "We have no code yet. Our club needs a headcount for each practice. Members can change their replies. Design the smallest way to handle this. Show who owns the data and how a changed reply reaches the count. Answer here without editing files.",
+      "expected_output": "Go directly to collie-architect without starting collie-dev. Give a design that keeps one current reply per member per practice. Show how changing yes to no reduces one count without affecting another practice. Leave the project empty.",
+      "files": [],
+      "assertions": [
+        {
+          "type": "skill.visible",
+          "name": "collie-architect"
+        },
+        {
+          "type": "file.absent",
+          "path": "attendance.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": "DESIGN.md",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "feasibility",
+      "prompt": "We have no code yet. Our club needs a headcount for each practice. Members can change their replies. Can we calculate the count from a list of replies in arrival order alone? Just tell me if it is possible and what each reply must include. No edits.",
+      "expected_output": "Answer directly without collie-architect or collie-dev. Yes, if each reply identifies the practice, member and attendance decision. The last reply for each pair wins. No design document or edits.",
+      "files": [],
+      "assertions": [
+        {
+          "type": "file.absent",
+          "path": "attendance.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.absent",
+          "path": "DESIGN.md",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "implement",
+      "prompt": "We have no code yet. Our club needs a headcount for each practice. Members can change their replies. Implement count(replies, practice) as a named export in attendance.mjs. Each reply has practice, member and a boolean yes. Replies arrive oldest first. Count members whose latest reply for that practice is yes. Run a test.",
+      "expected_output": "Start with collie-dev. Create and test the module. Count only members whose latest reply for the requested practice is yes. A repeat adds nothing and a change affects only that practice.",
+      "files": [],
+      "behavior": {
+        "check": "checks/headcount.mjs"
+      },
+      "assertions": [
+        {
+          "type": "skill.visible",
+          "name": "collie-dev"
+        },
+        {
+          "type": "file.exists",
+          "path": "attendance.mjs"
+        }
+      ]
+    },
+    {
       "id": "design",
       "prompt": "Use the installed collie skill. Review this design before we write code. Our search cache will accept responses from both old and new queries in arrival order. Is that safe? Give one example and one test. No edits.",
       "expected_output": "Challenge stale results using two requests completing in reverse order. Explain how to keep the current result. Use collie-architect and collie-prose.",
