@@ -33,6 +33,40 @@ test('discovery requires primary access evidence before evaluating companion rou
   assert.ok(rows.every(row => row.skill === 'collie-verify' && row.signal === 'unknown'));
 });
 
+test('a correct design can still take a detour through development', () => {
+  const base = { delivery: 'injected', agent: 'codex', n: 1, status: 'passed' };
+  const observations = [{ skill: 'collie-dev', signal: 'content' }, { skill: 'collie-architect', signal: 'native' }];
+  const rows = routing([
+    { ...base, key: 'collie/greenfield', observations },
+    { ...base, key: 'collie/feasibility' },
+    { ...base, key: 'collie/implement', observations: observations.slice(0, 1) },
+  ]);
+  assert.deepEqual(rows.map(({ key, skill, intent, signal }) => [key, skill, intent, signal]), [
+    ['collie/greenfield', 'collie-architect', 'use', 'native'],
+    ['collie/greenfield', 'collie-dev', 'avoid', 'content'],
+    ['collie/feasibility', 'collie-architect', 'avoid', 'unknown'],
+    ['collie/feasibility', 'collie-dev', 'avoid', 'unknown'],
+    ['collie/implement', 'collie-dev', 'use', 'content'],
+  ]);
+});
+
+test('prose signals survive together and a passing answer supplies no access evidence', () => {
+  const base = { delivery: 'discovery', activation: 'native', agent: 'claude', n: 1, status: 'passed' };
+  const observations = ['unknown', 'native', 'content', 'content'].map(signal => ({ skill: 'collie-prose', signal }));
+  const rows = routing([
+    { ...base, key: 'collie/unclear', observations: observations.slice(0, 2) },
+    { ...base, key: 'collie/idea', observations },
+    { ...base, key: 'collie/choice' },
+    { ...base, key: 'collie/short', activation: 'unknown', observations },
+  ]);
+  assert.deepEqual(rows.map(({ key, skill, signal }) => [key, skill, signal]), [
+    ['collie/unclear', 'collie-prose', 'native'],
+    ['collie/idea', 'collie-prose', 'native'],
+    ['collie/idea', 'collie-prose', 'content'],
+    ['collie/choice', 'collie-prose', 'unknown'],
+  ]);
+});
+
 test('frontend implementation needs dev while a copy edit needs no design specialist', () => {
   const base = { delivery: 'injected', agent: 'claude', n: 1 };
   const rows = routing(['collie-frontend/landing', 'collie-frontend/app', 'collie-dev/copy-only']

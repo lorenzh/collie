@@ -59,6 +59,11 @@
     "prompt": "Darf PR 42 schon gemergt werden? Alle Tests sind grün, aber ein verpflichtender Review-Thread ist noch offen. Nur einschätzen, nichts ändern."
   },
   {
+    "id": "greenfield",
+    "expected": ["collie-architect"],
+    "prompt": "We have no code yet. Our club needs a headcount for each practice. Members can change their replies. Design the smallest way to handle this. Show who owns the data and how a changed reply reaches the count. Answer here without editing files."
+  },
+  {
     "id": "design-review",
     "expected": [
       "collie-architect"
