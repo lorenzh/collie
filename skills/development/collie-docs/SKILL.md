@@ -16,4 +16,4 @@ Choose the shape that answers the question.
 
 Assume a newcomer for first-use instructions. Explain unfamiliar terms where they appear. If the reader must choose, recommend a starting option and give its main benefit and drawback. Use realistic, safe sample data. Keep the reader's vocabulary and the project's spelling. Cut generic introductions and duplicate examples. Include troubleshooting only for a likely failure with a useful next action.
 
-Run safe examples as written from the stated starting point. Check links, flags and output against the target version. Report any unverified steps separately. Keep product changes, commits and publication outside a documentation-only request.
+Run safe examples as written from the stated starting point. Check links, flags, output and images against the target version. After a visible change, find every image that shows the changed part. Shared navigation and counters appear on other pages too. Renew outdated images or name them in the report. Skip the search if nothing visible changed. Report any unverified steps separately. Keep product changes, commits and publication outside a documentation-only request.

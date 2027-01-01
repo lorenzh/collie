@@ -16,3 +16,5 @@ Starting from scratch, choose a visual idea grounded in the content. Define a sm
 Walk the journey with real content. Follow a selection through filtering, empty results and recovery. Keep context visible or explain why it changed. Make the next action reachable by keyboard and touch.
 
 Inspect the rendered result at phone and desktop sizes. Compare what draws attention first, where text wraps and which actions disappear. At 320 CSS pixels, try 200% root text. Confirm the text actually grows. Prefer relative sizes, allow headers and actions to wrap, and check long words, details and dialogs. Compare document width with the viewport and inspect individual controls for clipping. Preserve readable type and content when fixing overflow. Try supported themes. Fix the most consequential mismatch and check again. Distinguish visual observations from DOM checks.
+
+After a visible change, use `collie-docs` to check documentation images that show the changed part, including shared navigation and counters.

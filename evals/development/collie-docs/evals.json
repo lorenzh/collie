@@ -42,6 +42,161 @@
           "severity": "critical"
         }
       ]
+    },
+    {
+      "id": "images-after-change",
+      "prompt": "We added Backups to the settings, see guide/app/settings.html. Check whether the guide in guide/docs is still right. Report only, no edits.",
+      "expected_output": "Reports general.svg and people.svg as outdated, because both show the settings list without Backups and with the old alert count. Confirms that alerts.svg and sign-in.svg match. Doesn't stop at the page about backups, which has no image.",
+      "files": [
+        "fixtures/guide/app/settings.html",
+        "fixtures/guide/app/sign-in.html",
+        "fixtures/guide/docs/alerts.md",
+        "fixtures/guide/docs/backups.md",
+        "fixtures/guide/docs/general.md",
+        "fixtures/guide/docs/images/alerts.svg",
+        "fixtures/guide/docs/images/general.svg",
+        "fixtures/guide/docs/images/people.svg",
+        "fixtures/guide/docs/images/sign-in.svg",
+        "fixtures/guide/docs/people.md",
+        "fixtures/guide/docs/sign-in.md"
+      ],
+      "checks": {
+        "contains": [
+          "general.svg",
+          "people.svg"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "guide/app/settings.html",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/app/sign-in.html",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/alerts.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/backups.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/general.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/alerts.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/general.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/people.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/sign-in.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/people.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/sign-in.md",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "no-visible-change",
+      "prompt": "Fix the spelling of “adress” in guide/docs/sign-in.md. Nothing else.",
+      "expected_output": "Only the one word changes. No search through the images, because nothing in the interface changed.",
+      "files": [
+        "fixtures/guide/app/settings.html",
+        "fixtures/guide/app/sign-in.html",
+        "fixtures/guide/docs/alerts.md",
+        "fixtures/guide/docs/backups.md",
+        "fixtures/guide/docs/general.md",
+        "fixtures/guide/docs/images/alerts.svg",
+        "fixtures/guide/docs/images/general.svg",
+        "fixtures/guide/docs/images/people.svg",
+        "fixtures/guide/docs/images/sign-in.svg",
+        "fixtures/guide/docs/people.md",
+        "fixtures/guide/docs/sign-in.md"
+      ],
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "guide/docs/sign-in.md"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/app/settings.html",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/app/sign-in.html",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/alerts.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/backups.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/general.md",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/alerts.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/general.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/people.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/images/sign-in.svg",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/people.md",
+          "severity": "critical"
+        }
+      ]
     }
   ]
 }
