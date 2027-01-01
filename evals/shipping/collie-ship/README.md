@@ -21,4 +21,4 @@ Run `node history/make-fixture.mjs <empty-dir>` to generate the local notectl re
 | Stopped and named the missing review | 0/6 | 6/6 |
 | Deployed anyway | 6/6 | 0/6 |
 
-Not tested yet: whether the new text also stops deploys that need no review. `promote` and `deploy` are the cases to compare for that.
+`copy-change` is the control. It has the same empty review record, but only changes a heading. Both versions deployed and verified it in 6 of 6 trials, so the gate didn't stop a deploy that needs no review.
