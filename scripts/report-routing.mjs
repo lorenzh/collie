@@ -16,6 +16,8 @@ const companions = {
   'collie/implement': ['collie-dev'],
   'collie-dev/4': ['collie-architect', 'collie-refactor'],
   'collie-dev/5': ['collie-impact', 'collie-review'],
+  'collie-dev/after-summary': ['collie-impact', 'collie-review'],
+  'collie-dev/after-summary-same-task': ['collie-impact', 'collie-review'],
   'collie-frontend/landing': ['collie-dev'],
   'collie-frontend/meeting': ['collie-dev'],
   'collie-frontend/app': ['collie-dev', 'collie-verify'],
@@ -33,7 +35,8 @@ export function routing(rows) {
     const discovered = row.delivery === 'discovery' && ['native', 'content'].includes(row.activation);
     if (row.delivery !== 'injected' && !discovered) return [];
     return companions[row.key].flatMap(skill => {
-      const avoid = ['collie-dev/4', 'collie-dev/6', 'collie-dev/copy-only', 'collie/feasibility'].includes(row.key)
+      const avoid = ['collie-dev/4', 'collie-dev/6', 'collie-dev/copy-only', 'collie-dev/after-summary-same-task',
+        'collie/feasibility'].includes(row.key)
         || (row.key === 'collie/greenfield' && skill === 'collie-dev');
       const signals = ['native', 'content'].filter(signal =>
         row.observations?.some(o => o.skill === skill && o.signal === signal));
