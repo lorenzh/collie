@@ -1,0 +1,39 @@
+name: Snyk skill scan
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: snyk
+    timeout-minutes: 15
+    env:
+      SCANNER_VERSION: '0.7.5'
+    steps:
+      # Actions expression comparisons ignore case.
+      - run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check skill files and install Snyk Agent Scan
+        id: install
+        shell: bash
+        run: |
+          # Reject symlinks and submodules before sharing any skill files.
+          git ls-files --stage -- skills | awk '$1 !~ /^100(644|755)$/ {exit 1}'
+          python3 -m venv "$RUNNER_TEMP/snyk"
+          "$RUNNER_TEMP/snyk/bin/python" -m pip install "snyk-agent-scan==$SCANNER_VERSION"
+          test "$("$RUNNER_TEMP/snyk/bin/snyk-agent-scan" --version)" = "$SCANNER_VERSION"
+      - name: Scan all skills and write the summary
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        env:
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          shopt -s nullglob globstar dotglob
+          node scripts/scan-skills.mjs skills/**/SKILL.md

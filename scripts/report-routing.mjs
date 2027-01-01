@@ -19,7 +19,7 @@ const companions = {
   'collie-frontend/landing': ['collie-dev'],
   'collie-frontend/meeting': ['collie-dev'],
   'collie-frontend/app': ['collie-dev', 'collie-verify'],
-  'collie-dev/copy-only': ['collie-frontend', 'collie-verify'],
+  'collie-dev/copy-only': ['collie-frontend', 'collie-verify', 'collie-review'],
   'collie-dev/6': ['collie-verify'],
   'collie-dev/new-project': ['collie-verify'],
   'collie-dev/7': ['collie-debug'],
