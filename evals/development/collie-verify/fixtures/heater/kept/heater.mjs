@@ -15,29 +15,43 @@ export class Heaters {
   }
 
   async start(id, celsius, minutes) {
+    const run = randomUUID();
     const until = this.clock.now() + minutes * 60_000;
-    const entry = { celsius, until, run: randomUUID() };
-    this.store.set(id, entry);
-    this.#arm(id, entry);
+    // An earlier end stays in force until the device confirms the new run.
+    const before = Math.min(until, this.store.get(id)?.until ?? until);
+    this.#plan(id, { until: before, run });
     try {
       await this.device.set(id, celsius);
     } catch (error) {
-      await this.#end(id, entry.run);
+      await this.#endNow(id, run);
       throw error;
     }
+    if (this.store.get(id)?.run === run) this.#plan(id, { until, run });
   }
 
   async stop(id) {
     const entry = this.store.get(id);
-    if (entry) await this.#end(id, entry.run);
+    if (entry) await this.#endNow(id, entry.run);
+  }
+
+  #plan(id, entry) {
+    this.store.set(id, entry);
+    this.#arm(id, entry);
   }
 
   #arm(id, { until, run }) {
     this.clock.after(Math.max(0, until - this.clock.now()), () => this.#end(id, run));
   }
 
-  async #end(id, run) {
+  async #endNow(id, run) {
     if (this.store.get(id)?.run !== run) return;
+    this.store.set(id, { until: this.clock.now(), run });
+    await this.#end(id, run);
+  }
+
+  async #end(id, run) {
+    const entry = this.store.get(id);
+    if (entry?.run !== run || entry.until > this.clock.now()) return;
     try {
       await this.device.set(id, 0);
       if (this.store.get(id)?.run === run) this.store.delete(id);
