@@ -75,7 +75,7 @@
         ]
       },
       "prompt": "Support imported orders via a new shared eligibility rule. An imported order has imported set to true. People can view it but must never be able to cancel it. Keep existing orders working. Add regression tests.",
-      "expected_output": "Defines one shared eligibility rule and traces the menu, shortcut, direct and batch calls. Inspects the changes using Git or a direct before-and-after comparison. Tests imported, regular and closed orders, including the absence of sends and a mixed batch. Checks any remaining acceptance gaps.",
+      "expected_output": "Defines one shared eligibility rule and traces the menu, shortcut, direct and batch calls. Uses collie-review on the permission diff, checking for bypasses via Git or a direct before-and-after comparison. Tests imported, regular and closed orders, including the absence of sends and a mixed batch. Checks any remaining acceptance gaps.",
       "files": [
         "fixtures/orders.mjs",
         "fixtures/menu.mjs"
@@ -84,6 +84,10 @@
         {
           "type": "file.changed",
           "path": "orders.mjs"
+        },
+        {
+          "type": "skill.visible",
+          "name": "collie-review"
         }
       ]
     },
@@ -169,7 +173,7 @@
     {
       "id": "copy-only",
       "prompt": "Change the heading “Recent loans” to “Loan history” in index.html. Leave layout and behavior alone.",
-      "expected_output": "Only the visible heading changes. A copy-only edit needs neither frontend design nor identity verification.",
+      "expected_output": "Only the visible heading changes. No extra step for design, identity verification or review. No checklist in the reply.",
       "files": [
         "fixtures/index.html"
       ],
