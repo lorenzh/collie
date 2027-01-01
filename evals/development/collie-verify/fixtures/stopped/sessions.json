@@ -1,0 +1,4 @@
+[
+  { "user": "mara", "role": "owner", "signedIn": "2026-12-28T08:11:00Z", "expires": "2027-01-27T08:11:00Z" },
+  { "user": "jon", "role": "operator", "signedIn": "2026-12-30T07:40:00Z", "expires": "2027-01-29T07:40:00Z" }
+]
