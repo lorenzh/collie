@@ -76,3 +76,15 @@ test('frontend implementation needs dev while a copy edit needs no design, verif
     ['collie-frontend', 'avoid'], ['collie-verify', 'avoid'], ['collie-review', 'avoid'],
   ]);
 });
+
+test('a new task after a summary needs its specialists while a question about finished work does not', () => {
+  const base = { delivery: 'injected', agent: 'claude', n: 1 };
+  const rows = routing([
+    { ...base, key: 'collie-dev/after-summary', observations: [{ skill: 'collie-review', signal: 'native' }] },
+    { ...base, key: 'collie-dev/after-summary-same-task' },
+  ]);
+  assert.deepEqual(rows.map(({ skill, intent, signal }) => [skill, intent, signal]), [
+    ['collie-impact', 'use', 'unknown'], ['collie-review', 'use', 'native'],
+    ['collie-impact', 'avoid', 'unknown'], ['collie-review', 'avoid', 'unknown'],
+  ]);
+});

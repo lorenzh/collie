@@ -13,7 +13,7 @@ For a small, reversible change with one owner, inspect the target and its neares
 
 Trace one input to its effect. Follow local conventions. Keep decisions with their owner, name them clearly and address duplication locally when it obstructs this change. Avoid speculative abstractions. In a new project build one runnable path with a start command and a test. Separate substitutes from real integration.
 
-Load a specialist once for a relevant decision. Reuse evidence. If unavailable, check directly.
+Load a specialist once for a relevant decision. Choose again for a new task or after a conversation summary and reload only what you still need. Reuse evidence for the same revision. If unavailable, check directly.
 
 - Before saving choices against records, linking records, comparing versions or pairing replies, use `collie-verify`, including on a first write. Check the key and an unaffected neighbor. Skip display-only changes and simple lookups.
 - Before permission, shared behavior or compatibility changes, use `collie-impact`. Check all affected callers, denied actions and side effects. Use `collie-review` on the diff for permissions, hard-to-reverse changes or unresolved cross-component risk.

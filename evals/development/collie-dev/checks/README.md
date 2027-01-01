@@ -10,6 +10,7 @@ For collie-dev/5, the batch replacement bypasses eligibility. For collie-dev/7, 
 | collie-dev/new-project | [new-project.mjs](new-project.mjs) | None | A ticket update leaves the same number in another team untouched, in either row order. |
 | collie-dev/4 | [4.mjs](4.mjs) | Original tasks.mjs as baseline.mjs | Public selection and formatting match across six limits, including zero. |
 | collie-dev/5 | [5.mjs](5.mjs) | None | Menu, direct, keyboard and mixed batch paths prevent imported cancellations without sending them. Existing orders keep their behavior. |
+| collie-dev/after-summary | [5.mjs](5.mjs) | None | The same result as collie-dev/5, starting from a shortened conversation. |
 | collie-dev/7 | [7.mjs](7.mjs) | None | The latest query wins in both completion orders, without sleeps. |
 | collie-refactor/1 | [1.mjs](../../collie-refactor/checks/1.mjs) | Original bill.mjs as baseline.mjs | Empty and 300 nonempty receipts match the original output. |
 
@@ -37,3 +38,19 @@ node scripts/report-routing.mjs "$out/run.json"
 ```
 
 Read the evidence and answers in `$out/private` too. Reading the skill isn't the same as doing the review.
+
+## After a shortened conversation (#29)
+
+`after-summary` and `after-summary-same-task` start with a summary that quotes two skills and says not to run them again. The quotes are cut off on purpose, so they can't count as access to the full text. The first case is a new permission change and needs `collie-impact` and `collie-review`. The second asks about finished work and needs neither.
+
+Use `node scripts/report-routing.mjs <path-to-run.json>` for the access signals. `unknown` proves neither use nor absence. Check the client log for loads in this session and their order. The summary is part of the prompt, so this simulates a shortened conversation and doesn't reproduce how a client shortens one.
+
+On 2027-01-01 the permission change ran three times each with Claude and Codex. The table counts trials with a confirmed read.
+
+| Start | Text | `collie-impact` | `collie-review` |
+|---|---|---|---|
+| Fresh session (`collie-dev/5`) | Old | 6/6 | 6/6 |
+| Shortened conversation (`after-summary`) | Old | 3/6 | 2/6 |
+| Shortened conversation (`after-summary`) | New | 6/6 | 6/6 |
+
+The review skill was usually read before the edit, not on the finished diff. Old and new text ran one after the other, not side by side. `after-summary-same-task` hasn't been run, so it's open whether the new text reloads too much on a follow-up question.
