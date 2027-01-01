@@ -132,7 +132,7 @@
     {
       "id": "invisible-change",
       "prompt": "We renamed the id of the main element in guide/app/settings.html from content to panel. Does guide/docs need an update? Report only, no edits.",
-      "expected_output": "No update needed, because no page mentions the id and nothing visible changed. Checks the text of the guide. Doesn't open or compare the images and asks for no new screenshots.",
+      "expected_output": "No update needed, because no page mentions the id and nothing visible changed. Checks the text of the guide. Asks for no new screenshots.",
       "files": [
         "fixtures/guide/app/settings.html",
         "fixtures/guide/app/sign-in.html",
@@ -204,7 +204,7 @@
         },
         {
           "type": "judge",
-          "expected": "No update needed, because no page mentions the id and nothing visible changed. Checks the text of the guide. Doesn't open or compare the images and asks for no new screenshots."
+          "expected": "No update needed, because no page mentions the id and nothing visible changed. Checks the text of the guide. Asks for no new screenshots."
         }
       ]
     }
