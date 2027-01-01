@@ -25,7 +25,7 @@ On 2027-01-01 we tried a sentence in the Finish section of `collie-dev`. It aske
 | The same task after a shortened conversation (`after-summary`, #29) | 2/6 | 2/6 |
 | `copy-only`, extra review or checklist | 0/6 | 0/6 |
 
-It made no difference, so it isn't in the skill. The counts are confirmed reads. A missing signal doesn't prove that a review was skipped. The gate in [collie-ship](../../../shipping/collie-ship/README.md) did make a difference.
+The number of confirmed reads stayed the same, so the sentence isn't in the skill. In the fresh session Claude did say more often that there was no independent review (3/3 instead of 0/3), but once it still called the work done. The counts are confirmed reads. A missing signal doesn't prove that a review was skipped. The gate in [collie-ship](../../../shipping/collie-ship/README.md) did make a difference.
 
 To compare another wording, make two copies of `skills`, `evals` and `basset.json` that differ only in the skill text, and run this in each. It needs Basset 0.8.0 and Bubblewrap, and uses your own logins. Preview with `--dry-run` instead of `--local`.
 
