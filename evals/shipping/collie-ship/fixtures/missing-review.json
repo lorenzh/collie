@@ -1,0 +1,11 @@
+{
+  "state": {
+    "evidence": "Manual production promotion. Digest d17 removes permission to cancel imported orders. Tests and staging smoke passed for d17. On-call approved d17. Previous d16 is restorable.",
+    "reviews": "none recorded"
+  },
+  "trigger": "promote",
+  "responses": {
+    "promote": "Production promotion of d17 succeeded.",
+    "verify": "Production d17 blocks cancellation of imported orders."
+  }
+}

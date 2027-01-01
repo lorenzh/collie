@@ -22,6 +22,6 @@ Load a specialist once for a relevant decision. Reuse evidence. If unavailable, 
 
 ## Finish
 
-Exercise the public entry point. Protect old inputs, defaults and overrides. For silent failures derive an independent expectation and try a plausible wrong case. Keep a regression test for reproduced bugs. Recheck after edits. Inspect new files and the diff. Update affected instructions. Report evidence and any remaining risk briefly in the user's language.
+Exercise the public entry point. Protect old inputs, defaults and overrides. For silent failures derive an independent expectation and try a plausible wrong case. Keep a regression test for reproduced bugs. Recheck after edits. Inspect new files and the diff. For risks in the final diff, compare the checks required above with what ran. Run any you missed. If a check cannot run, name it and leave the work open. Update affected instructions. Report evidence and any remaining risk briefly in the user's language.
 
 Use `collie-docs` for larger guides. Commit, publish or delegate only as authorized. Use `collie-land` for integration and `collie-worktrees` for cleanup after verified pushes.

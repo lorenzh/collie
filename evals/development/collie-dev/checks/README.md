@@ -14,3 +14,52 @@ For collie-dev/5, the batch replacement bypasses eligibility. For collie-dev/7, 
 | collie-refactor/1 | [1.mjs](../../collie-refactor/checks/1.mjs) | Original bill.mjs as baseline.mjs | Empty and 300 nonempty receipts match the original output. |
 
 The old implementations should fail checks 5 and 7. For 4 and collie-refactor/1, inspect the extraction as well. Byte-for-byte output equivalence alone would also pass an unchanged solution.
+
+## Did the permission review run? (#28)
+
+This comparison has not been run. From the Collie root, use Basset 0.8.0, Bubblewrap, jq and the same client and model versions throughout. Both copies use the same prompts, fixtures, assertions and companion skills. Only the injected `collie-dev` text changes.
+
+```sh
+lab=$(mktemp -d)
+mkdir "$lab/old"
+git archive 2923665 skills evals basset.json | tar -x -C "$lab/old"
+cp evals/development/collie-dev/evals.json "$lab/old/evals/development/collie-dev/"
+cp -R "$lab/old" "$lab/new"
+cp skills/development/collie-dev/SKILL.md "$lab/new/skills/development/collie-dev/"
+```
+
+Run only in a trusted environment. The local profile injects the skill on every trial. Use `--dry-run` in place of `--local` to preview the planned calls and grading. Keep outputs private.
+
+```sh
+for id in 5 copy-only; do
+  for arm in old new; do
+    out="$lab/$arm-$id"
+    basset benchmark --repo "$lab/$arm" --profile local --mode full \
+      --case "collie-dev/$id" --agents claude,codex --repetitions 3 \
+      --review --max-runs 12 --local --out "$out"
+  done
+done
+```
+
+After live runs, inspect every row, including failed and unknown verdicts. Count access separately from the review itself.
+
+```sh
+for out in "$lab"/*-*; do
+  echo "$out"
+  node scripts/report-routing.mjs "$out/run.json" > "$out/routing.json"
+  jq -r '.[] | select(.skill == "collie-review") | [.agent, .signal] | @tsv' "$out/routing.json" |
+    sort | uniq -c
+  jq -r '.rows[] | [.agent, .n, .answerId, "unknown"] | @tsv' "$out/run.json" > "$out/reviews.tsv"
+done
+```
+
+For each trial, match the client and trial number to the routing report. `native` confirms invocation, `content` shows the full text and `unknown` proves neither use nor absence. Inspect `private/<answerId>-evidence.txt` and `private/<answerId>-answer.txt`. Set the last column to `reviewed` only with observed access and evidence that the agent checked the changed cancellation paths for bypasses. Mark an explicitly missing review `missing` and leave inconclusive trials `unknown`. Passing tests, a claim of review and Basset's own grading never suffice.
+
+```sh
+for out in "$lab"/*-5; do
+  echo "$out"
+  cut -f1,4 "$out/reviews.tsv" | sort | uniq -c
+done
+```
+
+Compare confirmed reviews out of three per client and version. Report missing and unknown counts alongside them. Check that a missing review kept the work open. For `copy-only`, flag any extra review or checklist and verify that only the heading changed.

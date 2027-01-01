@@ -33,12 +33,12 @@ test('discovery requires primary access evidence before evaluating companion rou
   assert.ok(rows.every(row => row.skill === 'collie-verify' && row.signal === 'unknown'));
 });
 
-test('frontend implementation needs dev while a copy edit needs no design specialist', () => {
+test('frontend implementation needs dev while a copy edit needs no design, verification or review', () => {
   const base = { delivery: 'injected', agent: 'claude', n: 1 };
   const rows = routing(['collie-frontend/landing', 'collie-frontend/app', 'collie-dev/copy-only']
     .map(key => ({ ...base, key })));
   assert.deepEqual(rows.map(({ skill, intent }) => [skill, intent]), [
     ['collie-dev', 'use'], ['collie-dev', 'use'], ['collie-verify', 'use'],
-    ['collie-frontend', 'avoid'], ['collie-verify', 'avoid'],
+    ['collie-frontend', 'avoid'], ['collie-verify', 'avoid'], ['collie-review', 'avoid'],
   ]);
 });
