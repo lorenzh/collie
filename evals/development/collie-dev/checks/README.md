@@ -17,7 +17,7 @@ The old implementations should fail checks 5 and 7. For 4 and collie-refactor/1,
 
 ## Did the permission review run? (#28)
 
-This comparison has not been run. From the Collie root, use Basset 0.8.0, Bubblewrap, jq and the same client and model versions throughout. Both copies use the same prompts, fixtures, assertions and companion skills. Only the injected `collie-dev` text changes.
+From the Collie root, use Basset 0.8.0, Bubblewrap, jq and the same client and model versions throughout. Both copies use the same prompts, fixtures, assertions and companion skills. Only the injected `collie-dev` text changes.
 
 ```sh
 lab=$(mktemp -d)
@@ -63,3 +63,16 @@ done
 ```
 
 Compare confirmed reviews out of three per client and version. Report missing and unknown counts alongside them. Check that a missing review kept the work open. For `copy-only`, flag any extra review or checklist and verify that only the heading changed.
+
+### Result on 2027-01-01
+
+Three trials per client and version, 24 in total.
+
+| Case | Old text | New text |
+|---|---|---|
+| `5`, `collie-review` text read | 6/6 | 6/6 |
+| `copy-only`, extra review or checklist | 0/6 | 0/6 |
+
+The old text already reaches the maximum, so case 5 can't show an improvement. It starts in a fresh session with one short task, while the skipped review in #28 happened in a long one. The new text adds no steps to a small edit.
+
+Reading the skill isn't the same as a separate review. With the new text, Claude said in all three trials that no independent or separate review took place, with the old text in none. In one of those trials it still presented the work as done, which the new rule forbids.
