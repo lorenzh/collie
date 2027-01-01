@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" font-family="sans-serif" font-size="14">
+  <title>Sign in</title>
+  <text x="200" y="50">Email</text>
+  <text x="200" y="80">Password</text>
+  <text x="200" y="110">Sign in</text>
+</svg>
