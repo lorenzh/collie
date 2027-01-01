@@ -62,8 +62,8 @@ function validFiles(files) {
     files.some(file => file.name === 'SKILL.md' && file.type === 'instruction');
 }
 
-// One explicit manifest per response. Accept the manifest or its directory as
-// the display path. Never render scanner paths, evidence or diagnostics.
+// One explicit manifest per response. Version 0.7.5 reports the folder above the
+// skill as the path. Never render scanner paths, evidence or diagnostics.
 function results(files, home, stdout) {
   let response;
   try {
@@ -89,7 +89,7 @@ function results(files, home, stdout) {
     const skill = row.skill_risks[0];
     const file = targets.get(skill?.name);
     const path = home && row.path.startsWith('~/') ? resolve(home, row.path.slice(2)) : resolve(row.path);
-    if (!file || counts.has(file) || (path !== resolve(file) && path !== resolve(dirname(file)))) {
+    if (!file || counts.has(file) || path !== resolve(dirname(dirname(file)))) {
       return 'Unexpected or duplicate skill';
     }
     if (!onlyFields(skill, ['name', 'files', 'risk_indexes']) ||

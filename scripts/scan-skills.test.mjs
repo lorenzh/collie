@@ -11,7 +11,7 @@ const env = {
   SNYK_TOKEN: 'fixture-token', GITHUB_STEP_SUMMARY: 'private', RUNNER_TEMP: '/runner', HOME: process.cwd(),
 };
 const [first, second] = files.map(file => ({
-  path: resolve(file), server_risks: [], skill_risks: [{
+  path: resolve(dirname(dirname(file))), server_risks: [], skill_risks: [{
     name: basename(dirname(file)), files: [{ name: 'SKILL.md', type: 'instruction' }], risk_indexes: {},
   }],
 }));
@@ -32,7 +32,7 @@ test('scan requests synchronous analysis only for explicit skill manifests', () 
     assert.deepEqual(args, ['scan', '--json', '--show-analysis-results', ...files]);
     assert.equal(options.env.SNYK_TOKEN, env.SNYK_TOKEN);
     assert.equal(options.env.GITHUB_STEP_SUMMARY, undefined);
-    return output(first, { ...second, path: '~/' + dirname(files[1]) });
+    return output(first, { ...second, path: '~/' + dirname(dirname(files[1])) });
   });
   assert.equal(result.complete, true);
   assert.ok(result.summary.includes(env.GITHUB_SHA));
