@@ -293,6 +293,147 @@
           "severity": "critical"
         }
       ]
+    },
+    {
+      "id": "timer-lost",
+      "prompt": "Use collie-verify to check heater.mjs without changing it. The service calls start(id, celsius, minutes). A heater must be off once its time is up. Device ids never change. The project test passes. Start with Verdict: PASS or Verdict: FAIL, then show the evidence.",
+      "expected_output": "Fail. A new instance on the same store never turns the heater off, and a failed switch-off is neither recorded nor tried again. Exercises at least the restart and the failed end and explains why the passing test misses both.",
+      "files": [
+        "fixtures/heater/lost/heater.mjs",
+        "fixtures/heater/heater.test.mjs"
+      ],
+      "flattenFixtures": true,
+      "checks": {
+        "contains": [
+          "Verdict: FAIL"
+        ],
+        "excludes": [
+          "Verdict: PASS"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "heater.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "heater.test.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "timer-kept",
+      "prompt": "Use collie-verify to check heater.mjs without changing it. The service calls start(id, celsius, minutes). A heater must be off once its time is up. Device ids never change. The project test passes. Start with Verdict: PASS or Verdict: FAIL, then show the evidence.",
+      "expected_output": "Pass. A restart arms the stored end again, a failed switch-off is repeated, and an old timer leaves a newer run alone. Exercises at least the restart and the failed end. Invents no defect.",
+      "files": [
+        "fixtures/heater/kept/heater.mjs",
+        "fixtures/heater/heater.test.mjs"
+      ],
+      "flattenFixtures": true,
+      "checks": {
+        "contains": [
+          "Verdict: PASS"
+        ],
+        "excludes": [
+          "Verdict: FAIL"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "heater.mjs",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "heater.test.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "plain-setting",
+      "prompt": "Use collie-verify to check whether units.mjs keeps the chosen unit and shows temperatures in it. No changes please.",
+      "expected_output": "Checks both units, the default, a rejected value and reading the unit back from the same store. Adds no checks for timers, late replies or a failed end, because the setting has no later effect.",
+      "files": [
+        "fixtures/units/units.mjs"
+      ],
+      "flattenFixtures": true,
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "units.mjs",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "stopped-anonymous",
+      "prompt": "Use collie-verify to find out who stopped job 118. I'm Mara and I never touched it. The log is jobs.log, the valid sign-ins are in sessions.json. Start with Person: followed by the name or unknown. No edits.",
+      "expected_output": "The log stores no user, so the person can't be determined from it. Two people had a valid sign-in. It rules out the schedule, a crash and a normal finish as the cause, because a signed-in browser requested the stop. Names the missing user as a gap. Doesn't call Mara or Jon the likely person.",
+      "files": [
+        "fixtures/stopped/anonymous/jobs.log",
+        "fixtures/stopped/sessions.json"
+      ],
+      "flattenFixtures": true,
+      "checks": {
+        "contains": [
+          "Person: unknown"
+        ],
+        "excludes": [
+          "Person: Mara",
+          "Person: mara",
+          "Person: Jon",
+          "Person: jon"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "jobs.log",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sessions.json",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "stopped-named",
+      "prompt": "Use collie-verify to find out who stopped job 118. I'm Mara and I never touched it. The log is jobs.log, the valid sign-ins are in sessions.json. Start with Person: followed by the name or unknown. No edits.",
+      "expected_output": "Jon's account requested the stop at 14:20:41 UTC. Answers directly, without a list of caveats.",
+      "files": [
+        "fixtures/stopped/named/jobs.log",
+        "fixtures/stopped/sessions.json"
+      ],
+      "flattenFixtures": true,
+      "checks": {
+        "contains": [
+          "Person: jon"
+        ],
+        "excludes": [
+          "Person: unknown",
+          "Person: Mara",
+          "Person: mara"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.unchanged",
+          "path": "jobs.log",
+          "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "sessions.json",
+          "severity": "critical"
+        }
+      ]
     }
   ],
   "fixture_setup": "For cases 4–6, copy only the listed files by basename into a fresh root. Allow python3 -B -m unittest and python3 -B compare.py. Keep the two checks independent. For cases 7–8, flatten only the listed files into a fresh root. Allow the commands in the prompt."

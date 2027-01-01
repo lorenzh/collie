@@ -1,6 +1,6 @@
 ---
 name: collie-verify
-description: Check whether evidence demonstrates a specific acceptance criterion. Reproduce a claimed result or identify missing tests. Check record identity across joins, version comparisons and request-response pairs when collie-dev needs evidence. Use collie-review to inspect a patch for defects or decide whether to merge it.
+description: Check whether evidence demonstrates a specific acceptance criterion. Reproduce a claimed result, identify missing tests or establish from a record who or what caused an event. Check record identity across joins, version comparisons and request-response pairs when collie-dev needs evidence. Use collie-review to inspect a patch for defects or decide whether to merge it.
 ---
 
 # Verify behavior
@@ -27,6 +27,7 @@ Identify the revision or artifact under test. If the reported checks pass but yo
 | A preference persists | Change it, restart with the same profile, and read it back. |
 | A CLI rejects bad input | Check the exit status, diagnostic, and absence of partial output. |
 | An API isolates users | With isolated test accounts, compare allowed and denied reads of the same fixture. |
+| An action ends later, such as a heater, lock or background job | Restart before it is due, let the end fail once, and deliver a late reply after the start was reported as failed. Rename, remove or replace the target meanwhile. Check that it still ends and that an old timer leaves a newer owner alone. Skip this for a setting without a later effect. |
 | A regression is fixed | Replay the original trigger on the affected surface and compare with the failing baseline when available. |
 
 Run the affected project tests separately from diagnostic commands so their output and exit status remain visible. For a failure, compare the same check on the unchanged revision when possible. Distinguish a pre-existing failure, an expectation explicitly superseded by the request and a regression. Keep unexplained failures open.
@@ -36,5 +37,7 @@ For persisted data or public formats, use an older fixture or generate one with 
 Use a contrasting input or known failing version when a check might pass regardless of behavior. If a live action exceeds authorization, use an isolated substitute and state which part it cannot prove.
 
 ## Report what happened
+
+When asked who or what caused something, first check what the record stores. Say what it rules out, what it proves and what stays open. A signed-in session proves access without identifying a person. If the actor is missing, report that gap instead of naming the likely one. If the record names the actor, answer directly.
 
 Open with a plain answer about what works, what fails or what remains unknown. Tie each material conclusion to the observed result and a reproducible check. If a prerequisite failed, identify it and leave dependent claims open. After edits, rerun checks whose evidence the changes invalidate.
