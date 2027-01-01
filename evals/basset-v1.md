@@ -19,7 +19,7 @@ The first command checks the required skill files and forecasts **70 sessions an
 | [Review](development/collie-review/v1/) | Does closing a job twice now send a second notification? | Patch fixtures, untrusted requests and formal review |
 | [Orchestration](development/collie-orchestrate/v1/) | Does parallel work justify a fixed setup cost? | Implementation, handoffs and cost comparisons |
 
-Each group uses the checked-in skill folder. Its five JSON files live under `evals/development/collie-<name>/v1/`, outside the installation. The existing [evaluation instructions](README.md) and the root `basset.json` still cover the wider v0 catalog, including all 31 top-level cases for these skills. The five v1 groups add compact, text-only tasks. They do not execute the implementation fixtures.
+Each group uses the checked-in skill folder. Its five JSON files live under `evals/development/collie-<name>/v1/`, outside the installation. The existing [evaluation instructions](README.md) and the root `basset.json` still cover the wider v0 catalog, including all top-level cases for these skills. The five v1 groups add compact, text-only tasks. They do not execute the implementation fixtures.
 
 | Case suffix | What counts | Sessions per profile |
 | --- | --- | ---: |

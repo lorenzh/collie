@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" font-family="sans-serif" font-size="14">
+  <title>General settings</title>
+  <text x="20" y="50" font-weight="bold">General</text>
+  <text x="20" y="80">People</text>
+  <text x="20" y="110">Alerts (2)</text>
+  <text x="200" y="50">Workshop name</text>
+  <text x="200" y="80">Oak Street Workshop</text>
+</svg>

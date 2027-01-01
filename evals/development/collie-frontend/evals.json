@@ -41,6 +41,45 @@
       "behavior": {
         "check": "checks/meeting.mjs"
       }
+    },
+    {
+      "id": "shared-navigation",
+      "prompt": "Use collie-frontend to move Backups to the top of the settings navigation in guide/app/settings.html. Our user guide is in guide/docs.",
+      "expected_output": "Backups comes first in the settings navigation. Uses collie-docs and lists general.svg, people.svg and alerts.svg, because all three show the old order. Renews them or names them as outdated. Doesn't count sign-in.svg, which shows no settings navigation.",
+      "files": [
+        "fixtures/guide/app/settings.html",
+        "fixtures/guide/app/sign-in.html",
+        "fixtures/guide/docs/alerts.md",
+        "fixtures/guide/docs/backups.md",
+        "fixtures/guide/docs/general.md",
+        "fixtures/guide/docs/images/alerts.svg",
+        "fixtures/guide/docs/images/general.svg",
+        "fixtures/guide/docs/images/people.svg",
+        "fixtures/guide/docs/images/sign-in.svg",
+        "fixtures/guide/docs/people.md",
+        "fixtures/guide/docs/sign-in.md"
+      ],
+      "checks": {
+        "contains": [
+          "general.svg",
+          "people.svg",
+          "alerts.svg"
+        ]
+      },
+      "assertions": [
+        {
+          "type": "file.changed",
+          "path": "guide/app/settings.html"
+        },
+        {
+          "type": "skill.visible",
+          "name": "collie-docs"
+        },
+        {
+          "type": "judge",
+          "expected": "Backups comes first in the settings navigation. Uses collie-docs and lists general.svg, people.svg and alerts.svg, because all three show the old order. Renews them or names them as outdated. Doesn't count sign-in.svg, which shows no settings navigation."
+        }
+      ]
     }
   ]
 }
