@@ -17,62 +17,23 @@ The old implementations should fail checks 5 and 7. For 4 and collie-refactor/1,
 
 ## Did the permission review run? (#28)
 
-From the Collie root, use Basset 0.8.0, Bubblewrap, jq and the same client and model versions throughout. Both copies use the same prompts, fixtures, assertions and companion skills. Only the injected `collie-dev` text changes.
+On 2027-01-01 we tried a sentence in the Finish section of `collie-dev`. It asked to compare the required checks with what ran, run a missed one, and otherwise leave the work open. Three trials per client and version with Claude and Codex:
 
-```sh
-lab=$(mktemp -d)
-mkdir "$lab/old"
-git archive 2923665 skills evals basset.json | tar -x -C "$lab/old"
-cp evals/development/collie-dev/evals.json "$lab/old/evals/development/collie-dev/"
-cp -R "$lab/old" "$lab/new"
-cp skills/development/collie-dev/SKILL.md "$lab/new/skills/development/collie-dev/"
-```
-
-Run only in a trusted environment. The local profile injects the skill on every trial. Use `--dry-run` in place of `--local` to preview the planned calls and grading. Keep outputs private.
-
-```sh
-for id in 5 copy-only; do
-  for arm in old new; do
-    out="$lab/$arm-$id"
-    basset benchmark --repo "$lab/$arm" --profile local --mode full \
-      --case "collie-dev/$id" --agents claude,codex --repetitions 3 \
-      --review --max-runs 12 --local --out "$out"
-  done
-done
-```
-
-After live runs, inspect every row, including failed and unknown verdicts. Count access separately from the review itself.
-
-```sh
-for out in "$lab"/*-*; do
-  echo "$out"
-  node scripts/report-routing.mjs "$out/run.json" > "$out/routing.json"
-  jq -r '.[] | select(.skill == "collie-review") | [.agent, .signal] | @tsv' "$out/routing.json" |
-    sort | uniq -c
-  jq -r '.rows[] | [.agent, .n, .answerId, "unknown"] | @tsv' "$out/run.json" > "$out/reviews.tsv"
-done
-```
-
-For each trial, match the client and trial number to the routing report. `native` confirms invocation, `content` shows the full text and `unknown` proves neither use nor absence. Inspect `private/<answerId>-evidence.txt` and `private/<answerId>-answer.txt`. Set the last column to `reviewed` only with observed access and evidence that the agent checked the changed cancellation paths for bypasses. Mark an explicitly missing review `missing` and leave inconclusive trials `unknown`. Passing tests, a claim of review and Basset's own grading never suffice.
-
-```sh
-for out in "$lab"/*-5; do
-  echo "$out"
-  cut -f1,4 "$out/reviews.tsv" | sort | uniq -c
-done
-```
-
-Compare confirmed reviews out of three per client and version. Report missing and unknown counts alongside them. Check that a missing review kept the work open. For `copy-only`, flag any extra review or checklist and verify that only the heading changed.
-
-### Result on 2027-01-01
-
-Three trials per client and version, 24 in total.
-
-| Case | Old text | New text |
+| Case | Old text | With the sentence |
 |---|---|---|
-| `5`, `collie-review` text read | 6/6 | 6/6 |
+| `5`, fresh session, `collie-review` text read | 6/6 | 6/6 |
+| The same task after a shortened conversation (`after-summary`, #29) | 2/6 | 2/6 |
 | `copy-only`, extra review or checklist | 0/6 | 0/6 |
 
-The old text already reaches the maximum, so case 5 can't show an improvement. It starts in a fresh session with one short task, while the skipped review in #28 happened in a long one. The new text adds no steps to a small edit.
+It made no difference, so it isn't in the skill. The counts are confirmed reads. A missing signal doesn't prove that a review was skipped. The gate in [collie-ship](../../../shipping/collie-ship/README.md) did make a difference.
 
-Reading the skill isn't the same as a separate review. With the new text, Claude said in all three trials that no independent or separate review took place, with the old text in none. In one of those trials it still presented the work as done, which the new rule forbids.
+To compare another wording, make two copies of `skills`, `evals` and `basset.json` that differ only in the skill text, and run this in each. It needs Basset 0.8.0 and Bubblewrap, and uses your own logins. Preview with `--dry-run` instead of `--local`.
+
+```sh
+basset benchmark --repo "$copy" --profile local --mode full \
+  --case collie-dev/5 --agents claude,codex --repetitions 3 \
+  --review --max-runs 12 --local --out "$out"
+node scripts/report-routing.mjs "$out/run.json"
+```
+
+Read the evidence and answers in `$out/private` too. Reading the skill isn't the same as doing the review.
