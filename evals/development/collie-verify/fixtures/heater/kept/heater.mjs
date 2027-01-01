@@ -26,12 +26,15 @@ export class Heaters {
       await this.#endNow(id, run);
       throw error;
     }
-    if (this.store.get(id)?.run === run) this.#plan(id, { until, run });
+    if (before !== until && this.store.get(id)?.run === run) this.#plan(id, { until, run });
   }
 
   async stop(id) {
-    const entry = this.store.get(id);
-    if (entry) await this.#endNow(id, entry.run);
+    if (!this.store.has(id)) return;
+    // A new run id keeps a start that is still pending from restoring its end.
+    const run = randomUUID();
+    this.store.set(id, { until: this.clock.now(), run });
+    await this.#end(id, run);
   }
 
   #plan(id, entry) {
