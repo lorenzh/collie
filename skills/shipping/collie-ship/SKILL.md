@@ -15,7 +15,7 @@ Read project rules, release docs, automation triggers and environment protection
 
 ## Establish readiness
 
-Match the candidate against the requested scope. Check the project's requirements, including reviews, tests, documentation and compatibility. Use the [release checklist](references/checklist.md) for multi-step releases and the [Changesets checks](references/changesets.md) for generated version PRs. Record evidence for each applicable gate. Missing, stale, failed or pending required checks block promotion. For a go or hold decision, answer for that revision only. Keep an older build as a recovery option, never a shortcut around pending checks.
+Match the candidate against the requested scope. Check the project's requirements, including reviews, tests, documentation and compatibility. Treat risk-based checks, such as review of a permission change, as required gates and name any that are missing. Use the [release checklist](references/checklist.md) for multi-step releases and the [Changesets checks](references/changesets.md) for generated version PRs. Record evidence for each applicable gate. Missing, stale, failed or pending required checks block promotion. For a go or hold decision, answer for that revision only. Keep an older build as a recovery option, never a shortcut around pending checks.
 
 Identify the previous working artifact and recovery path. Flag irreversible migrations or incompatible rollback before proceeding.
 
