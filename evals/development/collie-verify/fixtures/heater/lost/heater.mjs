@@ -1,5 +1,7 @@
 // Turns heaters on for a limited time.
-// device.set(id, celsius) rejects when the device does not confirm in time.
+// device.set(id, celsius) sends commands in the order of the calls. The last one
+// wins. It rejects when the device does not confirm in time. The device may still
+// have applied that command.
 // store is a Map-like object that survives a restart of the service.
 // clock.now() returns milliseconds, clock.after(ms, run) calls run once.
 export class Heaters {

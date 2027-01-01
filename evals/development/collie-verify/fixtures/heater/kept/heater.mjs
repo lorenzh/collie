@@ -1,5 +1,9 @@
+import { randomUUID } from "node:crypto";
+
 // Turns heaters on for a limited time.
-// device.set(id, celsius) rejects when the device does not confirm in time.
+// device.set(id, celsius) sends commands in the order of the calls. The last one
+// wins. It rejects when the device does not confirm in time. The device may still
+// have applied that command.
 // store is a Map-like object that survives a restart of the service.
 // clock.now() returns milliseconds, clock.after(ms, run) calls run once.
 const RETRY = 30_000;
@@ -12,10 +16,15 @@ export class Heaters {
 
   async start(id, celsius, minutes) {
     const until = this.clock.now() + minutes * 60_000;
-    const entry = { celsius, until, run: crypto.randomUUID() };
+    const entry = { celsius, until, run: randomUUID() };
     this.store.set(id, entry);
     this.#arm(id, entry);
-    await this.device.set(id, celsius);
+    try {
+      await this.device.set(id, celsius);
+    } catch (error) {
+      await this.#end(id, entry.run);
+      throw error;
+    }
   }
 
   async stop(id) {

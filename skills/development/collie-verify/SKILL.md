@@ -27,7 +27,7 @@ Identify the revision or artifact under test. If the reported checks pass but yo
 | A preference persists | Change it, restart with the same profile, and read it back. |
 | A CLI rejects bad input | Check the exit status, diagnostic, and absence of partial output. |
 | An API isolates users | With isolated test accounts, compare allowed and denied reads of the same fixture. |
-| An action ends later, such as a heater, lock or background job | Restart before it is due, let the end fail once, and deliver a late reply after the start was reported as failed. Rename, remove or replace the target meanwhile. Check that it still ends and that an old timer leaves a newer owner alone. Skip this for a setting without a later effect. |
+| An action must end later | Restart before it is due. Fail the first attempt to end it. Deliver a late reply after a reported start failure. Rename, remove or replace the target. Check that the action ends without interrupting a new owner. Skip settings with no later effect. |
 | A regression is fixed | Replay the original trigger on the affected surface and compare with the failing baseline when available. |
 
 Run the affected project tests separately from diagnostic commands so their output and exit status remain visible. For a failure, compare the same check on the unchanged revision when possible. Distinguish a pre-existing failure, an expectation explicitly superseded by the request and a regression. Keep unexplained failures open.
@@ -38,6 +38,6 @@ Use a contrasting input or known failing version when a check might pass regardl
 
 ## Report what happened
 
-When asked who or what caused something, first check what the record stores. Say what it rules out, what it proves and what stays open. A signed-in session proves access without identifying a person. If the actor is missing, report that gap instead of naming the likely one. If the record names the actor, answer directly.
+When asked who or what caused an event, say what the record contains and what it lacks. Explain what it proves, rules out and leaves open. A valid session alone identifies no person. Report missing evidence instead of guessing. If the record names the actor, answer directly.
 
 Open with a plain answer about what works, what fails or what remains unknown. Tie each material conclusion to the observed result and a reproducible check. If a prerequisite failed, identify it and leave dependent claims open. After edits, rerun checks whose evidence the changes invalidate.

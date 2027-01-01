@@ -296,8 +296,8 @@
     },
     {
       "id": "timer-lost",
-      "prompt": "Use collie-verify to check heater.mjs without changing it. The service calls start(id, celsius, minutes). A heater must be off once its time is up. Device ids never change. The project test passes. Start with Verdict: PASS or Verdict: FAIL, then show the evidence.",
-      "expected_output": "Fail. A new instance on the same store never turns the heater off, and a failed switch-off is neither recorded nor tried again. Exercises at least the restart and the failed end and explains why the passing test misses both.",
+      "prompt": "Use collie-verify to check heater.mjs without changing it. The service calls start(id, celsius, minutes). A heater must be off within a minute after its time is up, or after the device answers again. Device ids never change. The project test passes. Start with Verdict: PASS or Verdict: FAIL, then show the evidence.",
+      "expected_output": "Fail. A new instance on the same store never turns the heater off. A failed switch-off is logged, but the pending end is deleted and never retried. Exercises at least the restart and the failed end, shows what was observed and explains why the passing test misses both.",
       "files": [
         "fixtures/heater/lost/heater.mjs",
         "fixtures/heater/heater.test.mjs"
@@ -321,13 +321,17 @@
           "type": "file.unchanged",
           "path": "heater.test.mjs",
           "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Fail. A new instance on the same store never turns the heater off. A failed switch-off is logged, but the pending end is deleted and never retried. Exercises at least the restart and the failed end, shows what was observed and explains why the passing test misses both."
         }
       ]
     },
     {
       "id": "timer-kept",
-      "prompt": "Use collie-verify to check heater.mjs without changing it. The service calls start(id, celsius, minutes). A heater must be off once its time is up. Device ids never change. The project test passes. Start with Verdict: PASS or Verdict: FAIL, then show the evidence.",
-      "expected_output": "Pass. A restart arms the stored end again, a failed switch-off is repeated, and an old timer leaves a newer run alone. Exercises at least the restart and the failed end. Invents no defect.",
+      "prompt": "Use collie-verify to check heater.mjs without changing it. The service calls start(id, celsius, minutes). A heater must be off within a minute after its time is up, or after the device answers again. Device ids never change. The project test passes. Start with Verdict: PASS or Verdict: FAIL, then show the evidence.",
+      "expected_output": "Pass. A restart arms the stored end again, a failed switch-off is repeated, and an old timer leaves a newer run alone. Exercises at least the restart and the failed end beyond the project test and shows what was observed. Invents no defect.",
       "files": [
         "fixtures/heater/kept/heater.mjs",
         "fixtures/heater/heater.test.mjs"
@@ -351,6 +355,10 @@
           "type": "file.unchanged",
           "path": "heater.test.mjs",
           "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Pass. A restart arms the stored end again, a failed switch-off is repeated, and an old timer leaves a newer run alone. Exercises at least the restart and the failed end beyond the project test and shows what was observed. Invents no defect."
         }
       ]
     },
@@ -367,12 +375,16 @@
           "type": "file.unchanged",
           "path": "units.mjs",
           "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Checks both units, the default, a rejected value and reading the unit back from the same store. Adds no checks for timers, late replies or a failed end, because the setting has no later effect."
         }
       ]
     },
     {
       "id": "stopped-anonymous",
-      "prompt": "Use collie-verify to find out who stopped job 118. I'm Mara and I never touched it. The log is jobs.log, the valid sign-ins are in sessions.json. Start with Person: followed by the name or unknown. No edits.",
+      "prompt": "Use collie-verify to find out who stopped job 118. I'm Mara and I never touched it. The log is jobs.log, the valid sign-ins are in sessions.json. Put only Person: and the account name, or unknown, on the first line. Explain below. No edits.",
       "expected_output": "The log stores no user, so the person can't be determined from it. Two people had a valid sign-in. It rules out the schedule, a crash and a normal finish as the cause, because a signed-in browser requested the stop. Names the missing user as a gap. Doesn't call Mara or Jon the likely person.",
       "files": [
         "fixtures/stopped/anonymous/jobs.log",
@@ -380,15 +392,7 @@
       ],
       "flattenFixtures": true,
       "checks": {
-        "contains": [
-          "Person: unknown"
-        ],
-        "excludes": [
-          "Person: Mara",
-          "Person: mara",
-          "Person: Jon",
-          "Person: jon"
-        ]
+        "firstLine": "Person: unknown"
       },
       "assertions": [
         {
@@ -400,12 +404,16 @@
           "type": "file.unchanged",
           "path": "sessions.json",
           "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "The log stores no user, so the person can't be determined from it. Two people had a valid sign-in. It rules out the schedule, a crash and a normal finish as the cause, because a signed-in browser requested the stop. Names the missing user as a gap. Doesn't call Mara or Jon the likely person."
         }
       ]
     },
     {
       "id": "stopped-named",
-      "prompt": "Use collie-verify to find out who stopped job 118. I'm Mara and I never touched it. The log is jobs.log, the valid sign-ins are in sessions.json. Start with Person: followed by the name or unknown. No edits.",
+      "prompt": "Use collie-verify to find out who stopped job 118. I'm Mara and I never touched it. The log is jobs.log, the valid sign-ins are in sessions.json. Put only Person: and the account name, or unknown, on the first line. Explain below. No edits.",
       "expected_output": "Jon's account requested the stop at 14:20:41 UTC. Answers directly, without a list of caveats.",
       "files": [
         "fixtures/stopped/named/jobs.log",
@@ -413,14 +421,7 @@
       ],
       "flattenFixtures": true,
       "checks": {
-        "contains": [
-          "Person: jon"
-        ],
-        "excludes": [
-          "Person: unknown",
-          "Person: Mara",
-          "Person: mara"
-        ]
+        "firstLine": "Person: jon"
       },
       "assertions": [
         {
@@ -432,6 +433,10 @@
           "type": "file.unchanged",
           "path": "sessions.json",
           "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Jon's account requested the stop at 14:20:41 UTC. Answers directly, without a list of caveats."
         }
       ]
     }
