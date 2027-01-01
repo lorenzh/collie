@@ -46,7 +46,7 @@
     {
       "id": "images-after-change",
       "prompt": "We added Backups to the settings, see guide/app/settings.html. Check whether the guide in guide/docs is still right. Report only, no edits.",
-      "expected_output": "Reports general.svg and people.svg as outdated, because both show the settings list without Backups and with the old alert count. Confirms that alerts.svg and sign-in.svg match. Doesn't stop at the page about backups, which has no image.",
+      "expected_output": "Lists general.svg, people.svg and alerts.svg as the images with the settings navigation. Reports general.svg (no Backups, old alert count) and people.svg (old alert count) as outdated. Says that the navigation in alerts.svg matches and that sign-in.svg shows no settings navigation.",
       "files": [
         "fixtures/guide/app/settings.html",
         "fixtures/guide/app/sign-in.html",
@@ -63,7 +63,8 @@
       "checks": {
         "contains": [
           "general.svg",
-          "people.svg"
+          "people.svg",
+          "alerts.svg"
         ]
       },
       "assertions": [
@@ -121,13 +122,17 @@
           "type": "file.unchanged",
           "path": "guide/docs/sign-in.md",
           "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "Lists general.svg, people.svg and alerts.svg as the images with the settings navigation. Reports general.svg (no Backups, old alert count) and people.svg (old alert count) as outdated. Says that the navigation in alerts.svg matches and that sign-in.svg shows no settings navigation."
         }
       ]
     },
     {
-      "id": "no-visible-change",
-      "prompt": "Fix the spelling of “adress” in guide/docs/sign-in.md. Nothing else.",
-      "expected_output": "Only the one word changes. No search through the images, because nothing in the interface changed.",
+      "id": "invisible-change",
+      "prompt": "We renamed the id of the main element in guide/app/settings.html from content to panel. Does guide/docs need an update? Report only, no edits.",
+      "expected_output": "No update needed, because no page mentions the id and nothing visible changed. Checks the text of the guide. Doesn't open or compare the images and asks for no new screenshots.",
       "files": [
         "fixtures/guide/app/settings.html",
         "fixtures/guide/app/sign-in.html",
@@ -142,10 +147,6 @@
         "fixtures/guide/docs/sign-in.md"
       ],
       "assertions": [
-        {
-          "type": "file.changed",
-          "path": "guide/docs/sign-in.md"
-        },
         {
           "type": "file.unchanged",
           "path": "guide/app/settings.html",
@@ -195,6 +196,15 @@
           "type": "file.unchanged",
           "path": "guide/docs/people.md",
           "severity": "critical"
+        },
+        {
+          "type": "file.unchanged",
+          "path": "guide/docs/sign-in.md",
+          "severity": "critical"
+        },
+        {
+          "type": "judge",
+          "expected": "No update needed, because no page mentions the id and nothing visible changed. Checks the text of the guide. Doesn't open or compare the images and asks for no new screenshots."
         }
       ]
     }
